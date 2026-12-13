@@ -1,0 +1,850 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HACKER CLICKER</title>
+
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- AUTHENTICATION -->
+
+    <section id="auth-screen">
+
+        <div class="auth-card">
+
+            <h1>HACKER CLICKER</h1>
+
+            <p class="auth-subtitle">
+                LOCAL BETA ACCOUNT SYSTEM
+            </p>
+
+            <div class="auth-tabs">
+
+                <button id="login-tab" class="auth-tab active" type="button">
+                    Login
+                </button>
+
+                <button id="register-tab" class="auth-tab" type="button">
+                    Register
+                </button>
+
+            </div>
+
+            <!-- LOGIN -->
+            <form id="login-form">
+
+                <label for="login-username">
+                    Username
+                </label>
+
+                <input
+                    id="login-username"
+                    type="text"
+                    maxlength="16"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="login-password">
+                    Password
+                </label>
+
+                <input
+                    id="login-password"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button class="auth-submit" type="submit">
+                    LOG IN
+                </button>
+
+            </form>
+
+            <!-- REGISTRATION -->
+            <form id="register-form" hidden>
+
+                <label for="register-username">
+                    Username
+                </label>
+
+                <input
+                    id="register-username"
+                    type="text"
+                    minlength="3"
+                    maxlength="16"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="register-password">
+                    Password
+                </label>
+
+                <input
+                    id="register-password"
+                    type="password"
+                    minlength="6"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <label for="register-confirm">
+                    Confirm Password
+                </label>
+
+                <input
+                    id="register-confirm"
+                    type="password"
+                    minlength="6"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button class="auth-submit" type="submit">
+                    CREATE ACCOUNT
+                </button>
+
+                <p class="auth-hint">
+                    Username: 3–16 characters.
+                    Password: at least 6 characters.
+                </p>
+
+            </form>
+
+            <!-- GUEST LOGIN -->
+            <button id="guest-login-button" class="auth-submit" type="button">
+                PLAY AS GUEST
+            </button>
+
+            <p id="auth-message" role="status"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN GAME -->
+
+    <div id="game-container" hidden>
+
+        <!-- TERMINAL BACKGROUND -->
+        <div id="terminal-background" aria-hidden="true">
+            <div id="terminal-output"></div>
+        </div>
+
+
+        <!-- COUNTER -->
+
+        <section class="counter">
+
+            <h2>
+                Lines of Code Written:
+            </h2>
+
+            <div id="code-counter">
+                50
+            </div>
+
+            <p class="score-label">
+                Total Earned:
+
+                <strong id="total-earned">
+                    0
+                </strong>
+            </p>
+
+        </section>
+
+
+        <!-- TOP BUTTONS -->
+
+        <button id="open-leaderboard" type="button">
+            TOP 100
+        </button>
+
+        <button
+            id="open-branches"
+            class="top-action"
+            type="button"
+            aria-expanded="false"
+        >
+            SKILL TREE
+        </button>
+
+        <button
+            id="open-settings"
+            class="top-action"
+            type="button"
+            aria-expanded="false"
+        >
+            ⚙ SETTINGS
+        </button>
+
+        <button
+            id="open-shop"
+            class="top-action"
+            type="button"
+        >
+            SHOP
+        </button>
+
+
+        <!-- MAIN BUTTON -->
+
+        <main class="game">
+
+            <button id="code-button" type="button">
+                CODE
+            </button>
+
+        </main>
+
+
+        <!-- DIGITAL SCREEN -->
+
+        <section id="auto-screen" hidden>
+
+            <div class="auto-screen-header">
+
+                <strong>
+                    DIGITAL SCREEN
+                </strong>
+
+                <span>
+                    ACTIVE
+                </span>
+
+            </div>
+
+            <div class="auto-screen-window">
+                <div id="auto-screen-track"></div>
+            </div>
+
+            <p id="auto-screen-income">
+                Automatic Income:
+                +3 lines / 2 sec.
+            </p>
+
+        </section>
+
+
+        <!-- SHOP -->
+
+        <aside id="shop-panel" class="shop-panel" hidden>
+
+            <div class="shop-header">
+
+                <h2>SHOP</h2>
+
+                <button id="close-shop" type="button">
+                    X
+                </button>
+
+            </div>
+
+
+            <!-- CLICK UPGRADE -->
+
+            <div class="upgrade-card">
+
+                <h3>Click Upgrade</h3>
+
+                <p>
+                    Next Upgrade:
+                    <strong id="upgrade-preview">1 → 2</strong>
+                </p>
+
+                <p>
+                    Cost:
+                    <strong id="upgrade-cost">50</strong>
+                </p>
+
+                <p>
+                    Increases income from every manual
+                    and automatic click.
+                </p>
+
+                <button id="buy-upgrade" type="button">
+                    UPGRADE — 50
+                </button>
+
+                <p id="shop-message"></p>
+
+            </div>
+
+
+            <!-- DIGITAL SCREEN -->
+
+            <div class="upgrade-card digital-card">
+
+                <div class="card-title-row">
+
+                    <h3>Digital Screen</h3>
+
+                    <span id="digital-screen-level" class="level-chip">
+                        LEVEL 0/10
+                    </span>
+
+                </div>
+
+                <p>
+                    Automatically writes lines of code.
+                    Works independently of manual clicks.
+                </p>
+
+                <p>
+                    Current Income:
+                    <strong id="digital-screen-income">
+                        +3 lines / 2 seconds
+                    </strong>
+                </p>
+
+                <p id="digital-screen-next-row">
+                    Next Level:
+                    <strong id="digital-screen-next">
+                        +5 lines / 2 seconds
+                    </strong>
+                </p>
+
+                <p id="digital-screen-cost-row">
+                    Upgrade Cost:
+                    <strong id="digital-screen-upgrade-cost">
+                        350
+                    </strong>
+                </p>
+
+                <button id="buy-auto-generator" type="button">
+                    Buy System — 200
+                </button>
+
+                <button id="upgrade-auto-generator" type="button" hidden>
+                    Upgrade Digital Screen
+                </button>
+
+                <button id="toggle-auto-generator" type="button" hidden>
+                    Turn System Off
+                </button>
+
+                <p id="auto-generator-message"></p>
+
+            </div>
+
+
+            <!-- AUTO CLICKER -->
+
+            <div class="upgrade-card">
+
+                <h3>Auto Clicker</h3>
+
+                <p>
+                    Automatically clicks the CODE button.
+                </p>
+
+                <p>
+                    Speed:
+                    <strong>5 clicks per second</strong>
+                </p>
+
+                <p>
+                    Income depends on your click power
+                    and Power Branch multipliers.
+                </p>
+
+                <p>
+                    Cost:
+                    <strong>8,000</strong>
+                </p>
+
+                <button id="buy-auto-clicker" type="button">
+                    Buy Auto Clicker — 8,000
+                </button>
+
+                <button id="toggle-auto-clicker" type="button" hidden>
+                    Turn Auto Clicker Off
+                </button>
+
+                <p id="auto-clicker-message"></p>
+
+            </div>
+
+
+            <!-- DOUBLE CODE -->
+
+            <div class="upgrade-card potion-card">
+
+                <h3>Double Code</h3>
+
+                <p>
+                    Doubles income from manual
+                    and automatic clicks.
+                </p>
+
+                <p>
+                    Duration:
+                    <strong>3 minutes</strong>
+                </p>
+
+                <p>
+                    Price depends on your click power:
+                    <strong id="double-price">650</strong>
+                </p>
+
+                <p>
+                    Inventory:
+                    <strong id="double-inventory">0</strong>
+                </p>
+
+                <button id="buy-double-code" type="button">
+                    Buy Double Code
+                </button>
+
+                <button id="use-double-code" type="button">
+                    Use Double Code
+                </button>
+
+                <p id="double-code-message"></p>
+
+                <p id="double-code-timer" class="potion-timer">
+                    Inactive
+                </p>
+
+            </div>
+
+
+            <!-- SPEED POTION -->
+
+            <div class="upgrade-card potion-card">
+
+                <h3>Speed Potion</h3>
+
+                <p>
+                    Doubles your manual clicking speed.
+                </p>
+
+                <p>
+                    Delay:
+                    <strong>0.05 seconds</strong>
+                </p>
+
+                <p>
+                    Duration:
+                    <strong>3 minutes</strong>
+                </p>
+
+                <p>
+                    Price depends on your click power:
+                    <strong id="speed-price">500</strong>
+                </p>
+
+                <p>
+                    Inventory:
+                    <strong id="speed-inventory">0</strong>
+                </p>
+
+                <button id="buy-speed-potion" type="button">
+                    Buy Speed Potion
+                </button>
+
+                <button id="use-speed-potion" type="button">
+                    Use Speed Potion
+                </button>
+
+                <p id="speed-potion-message"></p>
+
+                <p id="speed-potion-timer" class="potion-timer">
+                    Inactive
+                </p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- SKILL TREE -->
+
+        <aside id="branches-panel" class="branches-panel" hidden>
+
+            <div class="branches-header">
+
+                <div>
+
+                    <p class="panel-kicker">
+                        PLAYER DEVELOPMENT
+                    </p>
+
+                    <h2>SKILL TREE</h2>
+
+                </div>
+
+                <button
+                    id="close-branches"
+                    class="close-panel"
+                    type="button"
+                    aria-label="Close skill tree"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <p class="branches-intro">
+                Choose one development path.
+                After purchasing the first node, the other path
+                will remain locked until you complete your current path.
+                Scroll to explore the map.
+            </p>
+
+
+            <p id="branch-overall-status">
+                Choose the upper Speed Branch
+                or the lower Power Branch.
+            </p>
+
+
+            <!-- SKILL MAP -->
+
+            <div class="branch-map-viewport">
+
+                <div class="branch-map">
+
+                    <svg
+                        id="branch-map-svg"
+                        viewBox="0 0 1200 680"
+                        aria-hidden="true"
+                    ></svg>
+
+                    <div id="branch-map-nodes"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESET SKILL TREE -->
+
+            <div class="branch-reset-area">
+
+                <p id="branch-reset-note" hidden>
+                    Reset cost: 100,000 lines of code.
+                    Only the skill tree will be reset.
+                    The first 3 nodes will be free after resetting.
+                </p>
+
+                <button id="branch-reset-button" type="button" hidden>
+                    RESET SKILL TREE — 100,000
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- LEADERBOARD -->
+
+        <aside id="leaderboard-panel" hidden>
+
+            <div class="leaderboard-header">
+
+                <div>
+
+                    <h2>TOP 100</h2>
+
+                    <p>
+                        Rankings of accounts in this browser
+                    </p>
+
+                </div>
+
+                <button id="close-leaderboard" type="button">
+                    X
+                </button>
+
+            </div>
+
+            <p id="leaderboard-week-info"></p>
+
+            <p id="leaderboard-my-rank"></p>
+
+            <ol id="leaderboard-list"></ol>
+
+
+            <div class="leaderboard-prizes">
+
+                <h3>Weekly Rewards</h3>
+
+                <p>
+                    <strong>1st Place:</strong>
+                    25,000 lines of code,
+                    3 Speed Potions,
+                    1 Double Code.
+                </p>
+
+                <p>
+                    <strong>2nd–3rd Place:</strong>
+                    10,000 lines of code,
+                    1 Speed Potion,
+                    1 Double Code.
+                </p>
+
+            </div>
+
+
+            <div class="previous-winners">
+
+                <h3>Previous Winners</h3>
+
+                <div id="previous-winners-list"></div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- SETTINGS -->
+
+        <aside id="settings-panel" class="settings-panel" hidden>
+
+            <div class="settings-header">
+
+                <div>
+
+                    <p class="panel-kicker">
+                        SYSTEM PREFERENCES
+                    </p>
+
+                    <h2>SETTINGS</h2>
+
+                </div>
+
+                <button
+                    id="close-settings"
+                    class="close-panel"
+                    type="button"
+                    aria-label="Close settings"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <!-- SOUND EFFECTS -->
+
+            <label class="setting-row">
+
+                <span>Sound Effects</span>
+
+                <input id="sound-enabled" type="checkbox" checked>
+
+            </label>
+
+
+            <!-- BACKGROUND MUSIC -->
+
+            <label class="setting-row">
+
+                <span>Background Music</span>
+
+                <input id="music-enabled" type="checkbox" checked>
+
+            </label>
+
+
+            <!-- MASTER VOLUME -->
+
+            <div class="setting-control">
+
+                <div class="setting-label">
+
+                    <label for="master-volume">
+                        Master Volume
+                    </label>
+
+                    <output id="master-volume-value">70%</output>
+
+                </div>
+
+                <input
+                    id="master-volume"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="70"
+                >
+
+            </div>
+
+
+            <!-- MUSIC VOLUME -->
+
+            <div class="setting-control">
+
+                <div class="setting-label">
+
+                    <label for="music-volume">
+                        Music Volume
+                    </label>
+
+                    <output id="music-volume-value">35%</output>
+
+                </div>
+
+                <input
+                    id="music-volume"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="35"
+                >
+
+            </div>
+
+
+            <!-- KEYBOARD SOUND VOLUME -->
+
+            <div class="setting-control">
+
+                <div class="setting-label">
+
+                    <label for="typing-volume">
+                        Keyboard Sound Volume
+                    </label>
+
+                    <output id="typing-volume-value">55%</output>
+
+                </div>
+
+                <input
+                    id="typing-volume"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="55"
+                >
+
+            </div>
+
+
+            <!-- INTERFACE SOUND VOLUME -->
+
+            <div class="setting-control">
+
+                <div class="setting-label">
+
+                    <label for="ui-volume">
+                        Interface & Event Volume
+                    </label>
+
+                    <output id="ui-volume-value">60%</output>
+
+                </div>
+
+                <input
+                    id="ui-volume"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="60"
+                >
+
+            </div>
+
+
+            <!-- ANIMATIONS -->
+
+            <label class="setting-row">
+
+                <span>Interface Animations</span>
+
+                <input id="animations-enabled" type="checkbox" checked>
+
+            </label>
+
+
+            <!-- SOUND TESTS -->
+
+            <div class="settings-tests">
+
+                <button id="test-typing-sound" type="button">
+                    Test Keyboard Sound
+                </button>
+
+                <button id="test-ui-sound" type="button">
+                    Test Interface Sound
+                </button>
+
+            </div>
+
+
+            <p id="audio-status" class="settings-note">
+                Music and sound will activate after your first interaction with the game.
+            </p>
+
+        </aside>
+
+
+        <!-- VIRUS EVENT -->
+
+        <section id="virus-overlay" hidden>
+
+            <div class="virus-warning">
+
+                <h2>!!! VIRUS DETECTED !!!</h2>
+
+                <p>YOU HAVE BEEN HACKED</p>
+
+                <span id="virus-progress">
+                    Virus Removal: 0/0
+                </span>
+
+            </div>
+
+            <button id="virus-target" type="button" hidden>
+                REMOVE VIRUS
+            </button>
+
+        </section>
+
+
+        <!-- GAME MESSAGES -->
+
+        <div
+            id="game-message"
+            role="status"
+            aria-live="polite"
+        ></div>
+
+
+        <!-- ACCOUNT -->
+
+        <div id="account-bar">
+
+            <span>
+                Player:
+                <strong id="current-player-name"></strong>
+            </span>
+
+            <button id="logout-button" type="button">
+                LOG OUT
+            </button>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
