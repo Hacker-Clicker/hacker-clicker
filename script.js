@@ -6,16 +6,14 @@
 // ============================================
 
 
-// ===========================================
-// 1. ОСНОВНЫЕ НАСТРОЙКИ
+// ============================================
+// 1.
 // ============================================
 
 const KEYS = {
     accounts: "hc_local_accounts_v1",
     currentUser: "hc_local_current_user_v1",
     savePrefix: "hc_local_save_v1_",
-    week: "hc_local_week_v1",
-    winners: "hc_local_winners_v1",
     audioSettings: "hc_local_audio_settings_v1"
 };
 
@@ -394,7 +392,7 @@ const MAX_STORAGE_LEVEL = STORAGE_LEVELS.length - 1;
 
 
 // ============================================
-// 2. УЛУЧШЕНИЯ КЛИКА
+// 2.
 // ============================================
 
 const UPGRADES = [
@@ -426,7 +424,7 @@ const UPGRADES = [
 
 
 // ============================================
-// 3. ДЕРЕВО ПРОКАЧКИ
+// 3.
 // ============================================
 
 const BRANCH_RESET_COST = 25000000;
@@ -504,7 +502,7 @@ const BRANCH_DECORATIONS = [
 
 
 // ============================================
-// 4. МУЗЫКА И ЗВУКИ
+// 4.
 // ============================================
 
 const DEFAULT_AUDIO_SETTINGS = {
@@ -536,14 +534,14 @@ const MUSIC_BASS = [
 
 
 // ============================================
-// 5. HTML-ЭЛЕМЕНТЫ
+// 5. HTML-
 // ============================================
 
 const $ = id => document.getElementById(id);
 
 
 // ============================================
-// 5.1. АВТОМАТИЧЕСКАЯ ПОДГОТОВКА CPU HTML
+// 5.1.   CPU HTML
 // ============================================
 
 function ensureCpuMarkup() {
@@ -596,7 +594,7 @@ function ensureCpuMarkup() {
 
         status.id = "cpu-status-message";
         status.className = "computer-status-message";
-        status.textContent = "CPU работает нормально.";
+        status.textContent = "CPU is running normally.";
 
         ramBar.parentElement.insertAdjacentElement(
             "afterend",
@@ -609,8 +607,8 @@ function ensureCpuMarkup() {
         );
     }
 
-    // Перемещаем кнопку вируса внутрь CPU.
-    // Поэтому отдельная правка HTML не требуется.
+    // CPU.
+    // HTML  .
 
     const virusTarget = $("virus-target");
     const cpuSlot = $("pc-cpu");
@@ -667,7 +665,7 @@ function ensureHardwareMarkup() {
                     <div id="temperature-fill"></div>
                 </div>
                 <p id="temperature-status-message">
-                    Установи CPU, чтобы включить монитор температуры.
+                    Install a CPU to activate the temperature monitor.
                 </p>
             `;
 
@@ -831,7 +829,7 @@ ensureHardwareMarkup();
 
 
 // ============================================
-// 5.2. ОБЪЕКТ HTML-ЭЛЕМЕНТОВ
+// 5.2.  HTML-
 // ============================================
 
 const el = {
@@ -859,7 +857,6 @@ const el = {
 
     codeCounter: $("code-counter"),
     totalEarned: $("total-earned"),
-    rewardBankBalance: $("reward-bank-balance"),
     counter: document.querySelector(".counter"),
     codeButton: $("code-button"),
 
@@ -937,14 +934,6 @@ const el = {
     speedMessage: $("speed-potion-message"),
     speedTimer: $("speed-potion-timer"),
     speedPrice: $("speed-price"),
-
-    openLeaderboard: $("open-leaderboard"),
-    closeLeaderboard: $("close-leaderboard"),
-    leaderboardPanel: $("leaderboard-panel"),
-    leaderboardList: $("leaderboard-list"),
-    leaderboardRank: $("leaderboard-my-rank"),
-    leaderboardWeekInfo: $("leaderboard-week-info"),
-    previousWinners: $("previous-winners-list"),
 
     gameMessage: $("game-message"),
 
@@ -1033,7 +1022,7 @@ const el = {
 
 
 // ============================================
-// 6. УДАЛЕНИЕ СТАРОГО AUTO CLICKER
+// 6.   AUTO CLICKER
 // ============================================
 
 function removeAutoClickerMarkup() {
@@ -1066,7 +1055,7 @@ function removeAutoClickerMarkup() {
 
 
 // ============================================
-// 7. ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ
+// 7.
 // ============================================
 
 let accounts = {};
@@ -1117,17 +1106,15 @@ let ramFullMessageShown = false;
 
 
 // ============================================
-// 8. НАЧАЛЬНОЕ СОСТОЯНИЕ
+// 8.
 // ============================================
 
 function defaultState() {
     return {
         balance: STARTING_BALANCE,
         rewardBank: 0,
-        lastWeeklyReward: null,
 
         totalEarned: 0,
-        weeklyEarned: 0,
 
         clickPower: 1,
         nextUpgradeIndex: 0,
@@ -1173,7 +1160,7 @@ function defaultState() {
 
 
 // ============================================
-// 9. ОБЩИЕ ФУНКЦИИ
+// 9.
 // ============================================
 
 function normalizeUsername(value) {
@@ -1211,7 +1198,7 @@ function formatCooldown(milliseconds) {
         (milliseconds / 1000)
             .toFixed(3)
             .replace(".", ",") +
-        " сек."
+        " sec."
     );
 }
 
@@ -1245,7 +1232,7 @@ function setText(element, value) {
 
 
 // ============================================
-// 10. RAM И STORAGE — ХАРАКТЕРИСТИКИ
+// 10. RAM  STORAGE —
 // ============================================
 
 function getRamLevel() {
@@ -1443,7 +1430,7 @@ function getNextStorageLevel() {
 
 
 // ============================================
-// 11. ПОКУПКА RAM
+// 11.  RAM
 // ============================================
 
 function buyRamUpgrade() {
@@ -1453,7 +1440,7 @@ function buyRamUpgrade() {
 
     if (!nextRam) {
         showMessage(
-            "RAM уже прокачана до максимального уровня."
+            "RAM is already at the maximum level."
         );
 
         return;
@@ -1463,7 +1450,7 @@ function buyRamUpgrade() {
         const missing = nextRam.cost - getWalletBalance();
 
         showMessage(
-            `Не хватает ${formatNumber(missing)} CODE.`
+            `Not enough ${formatNumber(missing)} CODE.`
         );
 
         return;
@@ -1479,13 +1466,13 @@ function buyRamUpgrade() {
     saveGame();
 
     showMessage(
-        `RAM обновлена! Новая вместимость: ${formatNumber(getRamCapacity())} CODE.`
+        `RAM upgraded! New capacity: ${formatNumber(getRamCapacity())} CODE.`
     );
 }
 
 
 // ============================================
-// 12. ПОКУПКА SSD / HDD
+// 12.  SSD / HDD
 // ============================================
 
 function buyStorageUpgrade() {
@@ -1495,7 +1482,7 @@ function buyStorageUpgrade() {
 
     if (!nextStorage) {
         showMessage(
-            "Накопитель уже достиг максимального уровня."
+            "Storage is already at the maximum level."
         );
 
         return;
@@ -1505,7 +1492,7 @@ function buyStorageUpgrade() {
         const missing = nextStorage.cost - getWalletBalance();
 
         showMessage(
-            `Не хватает ${formatNumber(missing)} CODE.`
+            `Not enough ${formatNumber(missing)} CODE.`
         );
 
         return;
@@ -1521,13 +1508,13 @@ function buyStorageUpgrade() {
     saveGame();
 
     showMessage(
-        `${nextStorage.name} установлен! Вместимость RAM увеличена до ${formatNumber(getRamCapacity())} CODE.`
+        `${nextStorage.name} installed! RAM capacity increased to ${formatNumber(getRamCapacity())} CODE.`
     );
 }
 
 
 // ============================================
-// 12.1. УСТАНОВКА MOTHERBOARD
+// 12.1.  MOTHERBOARD
 // ============================================
 
 function buyMotherboard() {
@@ -1535,12 +1522,12 @@ function buyMotherboard() {
 
     const next = getNextComponentLevel(MOTHERBOARD_LEVELS, getMotherboardLevel());
     if (!next) {
-        showMessage("Материнская плата достигла максимального уровня.");
+        showMessage("The motherboard is already at the maximum level.");
         return;
     }
 
     if (getWalletBalance() < next.cost) {
-        showMessage(`Не хватает ${formatNumber(next.cost - getWalletBalance())} CODE для ${next.name}.`);
+        showMessage(`Not enough ${formatNumber(next.cost - getWalletBalance())} CODE for ${next.name}.`);
         return;
     }
 
@@ -1551,35 +1538,35 @@ function buyMotherboard() {
 
     render();
     saveGame();
-    showMessage(`${next.name} установлена! Бонус дохода ×${next.incomeMultiplier.toFixed(2)}.`);
+    showMessage(`${next.name} installed! Income bonus ×${next.incomeMultiplier.toFixed(2)}.`);
 }
 
 
 // ============================================
-// 12.2. CPU — ПОКУПКА И ПРОКАЧКА
+// 12.2. CPU —
 // ============================================
 
 function buyCpu() {
     if (!state) return;
 
     if (!hasMotherboard()) {
-        showMessage("Сначала установи материнскую плату.");
+        showMessage("Install a motherboard first.");
         return;
     }
 
     const next = getNextComponentLevel(CPU_LEVELS, getCpuLevel());
     if (!next) {
-        showMessage("CPU достиг максимального уровня.");
+        showMessage("CPU is already at the maximum level.");
         return;
     }
 
     if (getMotherboardLevel() < next.motherboardRequirement) {
-        showMessage(`Для ${next.name} нужна материнская плата уровня ${next.motherboardRequirement}.`);
+        showMessage(`${next.name} requires motherboard level ${next.motherboardRequirement}.`);
         return;
     }
 
     if (getWalletBalance() < next.cost) {
-        showMessage(`Не хватает ${formatNumber(next.cost - getWalletBalance())} CODE для ${next.name}.`);
+        showMessage(`Not enough ${formatNumber(next.cost - getWalletBalance())} CODE for ${next.name}.`);
         return;
     }
 
@@ -1596,35 +1583,35 @@ function buyCpu() {
 
     render();
     saveGame();
-    showMessage(`${next.name} установлен! Множитель дохода CPU ×${next.incomeMultiplier.toFixed(2)}.`);
+    showMessage(`${next.name} installed! CPU income multiplier ×${next.incomeMultiplier.toFixed(2)}.`);
 }
 
 
 // ============================================
-// 12.3. GPU — ПОКУПКА И ПРОКАЧКА
+// 12.3. GPU —
 // ============================================
 
 function buyGpu() {
     if (!state) return;
 
     if (!hasCpu()) {
-        showMessage("Для установки GPU сначала нужны MOTHERBOARD и CPU.");
+        showMessage("Install a MOTHERBOARD and CPU before installing a GPU.");
         return;
     }
 
     const next = getNextComponentLevel(GPU_LEVELS, getGpuLevel());
     if (!next) {
-        showMessage("GPU достиг максимального уровня.");
+        showMessage("GPU is already at the maximum level.");
         return;
     }
 
     if (getMotherboardLevel() < next.motherboardRequirement) {
-        showMessage(`Для ${next.name} нужна материнская плата уровня ${next.motherboardRequirement}.`);
+        showMessage(`${next.name} requires motherboard level ${next.motherboardRequirement}.`);
         return;
     }
 
     if (getWalletBalance() < next.cost) {
-        showMessage(`Не хватает ${formatNumber(next.cost - getWalletBalance())} CODE для ${next.name}.`);
+        showMessage(`Not enough ${formatNumber(next.cost - getWalletBalance())} CODE for ${next.name}.`);
         return;
     }
 
@@ -1635,35 +1622,35 @@ function buyGpu() {
 
     render();
     saveGame();
-    showMessage(`${next.name} установлена! Общий GPU-множитель ×${next.incomeMultiplier.toFixed(2)}.`);
+    showMessage(`${next.name} installed! Total GPU multiplier ×${next.incomeMultiplier.toFixed(2)}.`);
 }
 
 
 // ============================================
-// 12.4. COOLING — ПОКУПКА И ПРОКАЧКА
+// 12.4. COOLING —
 // ============================================
 
 function buyCooling() {
     if (!state) return;
 
     if (!hasCpu()) {
-        showMessage("Для установки охлаждения сначала нужны MOTHERBOARD и CPU.");
+        showMessage("Install a MOTHERBOARD and CPU before installing cooling.");
         return;
     }
 
     const next = getNextComponentLevel(COOLING_LEVELS, getCoolingLevel());
     if (!next) {
-        showMessage("Система охлаждения достигла максимального уровня.");
+        showMessage("Cooling system is already at the maximum level.");
         return;
     }
 
     if (getMotherboardLevel() < next.motherboardRequirement) {
-        showMessage(`Для ${next.name} нужна материнская плата уровня ${next.motherboardRequirement}.`);
+        showMessage(`${next.name} requires motherboard level ${next.motherboardRequirement}.`);
         return;
     }
 
     if (getWalletBalance() < next.cost) {
-        showMessage(`Не хватает ${formatNumber(next.cost - getWalletBalance())} CODE для ${next.name}.`);
+        showMessage(`Not enough ${formatNumber(next.cost - getWalletBalance())} CODE for ${next.name}.`);
         return;
     }
 
@@ -1674,12 +1661,12 @@ function buyCooling() {
 
     render();
     saveGame();
-    showMessage(`${next.name} установлена! Охлаждение усилено до ${next.coolingRate}°C/сек.`);
+    showMessage(`${next.name} installed! Cooling increased to ${next.coolingRate}°C/sec.`);
 }
 
 
 // ============================================
-// 12.5. АКТИВНОЕ ОХЛАЖДЕНИЕ
+// 12.5.
 // ============================================
 
 function activateCooling() {
@@ -1691,7 +1678,7 @@ function activateCooling() {
 
     if (cooldownRemaining > 0) {
         showMessage(
-            `Активное охлаждение перезаряжается: ${Math.ceil(cooldownRemaining / 1000)} сек.`
+            `Active cooling is recharging: ${Math.ceil(cooldownRemaining / 1000)} sec.`
         );
         return;
     }
@@ -1710,12 +1697,12 @@ function activateCooling() {
     saveGame();
 
     playToggleSound();
-    showMessage(`TURBO COOLING: -${cooling.activeReduction}°C и усиленное охлаждение на ${cooling.activeDuration / 1000} сек.!`);
+    showMessage(`TURBO COOLING: -${cooling.activeReduction}°C and boosted cooling for ${cooling.activeDuration / 1000} sec!`);
 }
 
 
 // ============================================
-// 13. ОБНОВЛЕНИЕ КОМПЬЮТЕРА
+// 13.
 // ============================================
 
 function renderComputer() {
@@ -1903,12 +1890,12 @@ function renderComputer() {
     if (isRamFull()) {
         setText(
             el.computerStatusMessage,
-            "RAM заполнена. Купи новую память или потрать CODE."
+            "RAM is full. Upgrade your memory or spend some CODE."
         );
     } else {
         setText(
             el.computerStatusMessage,
-            "Компьютер работает нормально. Свободное место есть."
+            "The computer is running normally. Free space is available."
         );
     }
 
@@ -1943,14 +1930,14 @@ function renderComputer() {
             el.buyRamUpgrade.hidden = false;
 
             el.buyRamUpgrade.textContent =
-                `УЛУЧШИТЬ RAM — ${formatNumber(nextRam.cost)} CODE`;
+                `UPGRADE RAM — ${formatNumber(nextRam.cost)} CODE`;
 
             el.buyRamUpgrade.disabled =
                 getWalletBalance() < nextRam.cost;
 
         } else {
             el.buyRamUpgrade.textContent =
-                "МАКСИМАЛЬНЫЙ УРОВЕНЬ";
+                "MAX LEVEL";
 
             el.buyRamUpgrade.disabled = true;
         }
@@ -1959,15 +1946,15 @@ function renderComputer() {
     if (el.ramShopMessage) {
         if (!nextRam) {
             el.ramShopMessage.textContent =
-                "Достигнут максимальный уровень RAM.";
+                "RAM has reached the maximum level.";
 
         } else if (getWalletBalance() < nextRam.cost) {
             el.ramShopMessage.textContent =
-                `Не хватает ${formatNumber(nextRam.cost - getWalletBalance())} CODE.`;
+                `Not enough ${formatNumber(nextRam.cost - getWalletBalance())} CODE.`;
 
         } else {
             el.ramShopMessage.textContent =
-                "Улучшение RAM доступно для покупки.";
+                "RAM upgrade is available for purchase.";
         }
     }
 
@@ -2217,7 +2204,7 @@ function renderComputer() {
 
 
 // ============================================
-// 14. CPU — ОТОБРАЖЕНИЕ
+// 14. CPU —
 // ============================================
 
 function renderCpu() {
@@ -2288,26 +2275,26 @@ function renderCpu() {
         setText(
             el.cpuStatusMessage,
             hasMotherboard()
-                ? "Установи CPU через COMPONENT SHOP, чтобы включить монитор загрузки."
-                : "Сначала установи MOTHERBOARD, затем CPU."
+                ? "Install a CPU in the COMPONENT SHOP to activate the load monitor."
+                : "Install a MOTHERBOARD first, then a CPU."
         );
 
     } else if (virusActive) {
         setText(
             el.cpuStatusMessage,
-            "ВНИМАНИЕ! В CPU ОБНАРУЖЕН ВИРУС! Открой MY COMPUTER и нажми на процессор 3 раза."
+            "WARNING! A VIRUS HAS BEEN DETECTED IN THE CPU! Open MY COMPUTER and click the processor 3 times."
         );
 
     } else if (percentage >= 60) {
         setText(
             el.cpuStatusMessage,
-            "Высокая загрузка CPU. При 85% будет запущен вирус!"
+            "High CPU usage. A virus will activate at 85%!"
         );
 
     } else {
         setText(
             el.cpuStatusMessage,
-            "CPU работает нормально."
+            "CPU is running normally."
         );
     }
 
@@ -2316,7 +2303,7 @@ function renderCpu() {
 
 
 // ============================================
-// 14.1. ТЕМПЕРАТУРА И ПЕРЕГРЕВ
+// 14.1.
 // ============================================
 
 function renderTemperature() {
@@ -2356,15 +2343,15 @@ function renderTemperature() {
     }
 
     if (!hasCpu()) {
-        setText(el.temperatureStatusMessage, "Установи CPU, чтобы включить монитор температуры.");
+        setText(el.temperatureStatusMessage, "Install a CPU to activate the temperature monitor.");
     } else if (temperature >= TEMPERATURE_CRITICAL) {
-        setText(el.temperatureStatusMessage, "CRITICAL: перегрев! Доход снижен на 50%. Срочно охлади компьютер.");
+        setText(el.temperatureStatusMessage, "CRITICAL: overheating! Income reduced by 50%. Cool down the computer immediately.");
     } else if (temperature >= TEMPERATURE_HOT) {
-        setText(el.temperatureStatusMessage, "ВЫСОКАЯ ТЕМПЕРАТУРА: доход снижен на 30%.");
+        setText(el.temperatureStatusMessage, "HIGH TEMPERATURE: income reduced by 30%.");
     } else if (temperature >= TEMPERATURE_WARM) {
-        setText(el.temperatureStatusMessage, "Компьютер нагревается. Доход снижен на 10%.");
+        setText(el.temperatureStatusMessage, "The computer is heating up. Income reduced by 10%.");
     } else {
-        setText(el.temperatureStatusMessage, "Температура в норме. Производительность не снижена.");
+        setText(el.temperatureStatusMessage, "Temperature is normal. Performance is unaffected.");
     }
 
     if (el.activateCooling) {
@@ -2398,7 +2385,7 @@ function renderTemperature() {
 
 
 // ============================================
-// 14.2. ДОБАВЛЕНИЕ И УБЫВАНИЕ ТЕПЛА
+// 14.2.
 // ============================================
 
 function addHeat(amount) {
@@ -2413,11 +2400,11 @@ function addHeat(amount) {
     );
 
     if (previousTemperature < TEMPERATURE_WARM && state.temperature >= TEMPERATURE_WARM) {
-        showMessage("PC WARMING UP — температура достигла 70°C.");
+        showMessage("PC WARMING UP — temperature has reached 70°C.");
     } else if (previousTemperature < TEMPERATURE_HOT && state.temperature >= TEMPERATURE_HOT) {
-        showMessage("WARNING: HIGH TEMPERATURE — доход снижен на 30%!");
+        showMessage("WARNING: HIGH TEMPERATURE — income reduced by 30%!");
     } else if (previousTemperature < TEMPERATURE_CRITICAL && state.temperature >= TEMPERATURE_CRITICAL) {
-        showMessage("CRITICAL OVERHEATING — доход снижен вдвое!");
+        showMessage("CRITICAL OVERHEATING — income cut in half!");
         playErrorSound();
     }
 }
@@ -2460,7 +2447,7 @@ function readJson(key, fallback) {
         return raw ? JSON.parse(raw) : fallback;
 
     } catch (error) {
-        console.error("Ошибка чтения данных:", error);
+        console.error("Data read error:", error);
         return fallback;
     }
 }
@@ -2472,7 +2459,7 @@ function saveAccounts() {
             JSON.stringify(accounts)
         );
     } catch (error) {
-        console.error("Ошибка сохранения аккаунтов:", error);
+        console.error("Account save error:", error);
     }
 }
 
@@ -2485,8 +2472,8 @@ function saveGame() {
             JSON.stringify(state)
         );
     } catch (error) {
-        console.error("Ошибка сохранения игры:", error);
-        showMessage("Не удалось сохранить прогресс.");
+        console.error("Game save error:", error);
+        showMessage("Could not save progress.");
     }
 }
 
@@ -2506,7 +2493,6 @@ function loadGame(usernameKey) {
         "balance",
         "rewardBank",
         "totalEarned",
-        "weeklyEarned",
         "clickPower",
         "cpuLoad",
         "temperature",
@@ -2526,20 +2512,6 @@ function loadGame(usernameKey) {
 
     fresh.rewardBank = Math.max(0, Number(fresh.rewardBank) || 0);
 
-    if (
-        saved.lastWeeklyReward &&
-        typeof saved.lastWeeklyReward === "object" &&
-        Number.isFinite(Number(saved.lastWeeklyReward.amount)) &&
-        Number(saved.lastWeeklyReward.amount) >= 0
-    ) {
-        fresh.lastWeeklyReward = {
-            week: String(saved.lastWeeklyReward.week || ""),
-            place: Math.max(1, Math.min(3, Number(saved.lastWeeklyReward.place) || 1)),
-            amount: Number(saved.lastWeeklyReward.amount),
-            paid: saved.lastWeeklyReward.paid === true,
-            notified: saved.lastWeeklyReward.notified === true
-        };
-    }
 
     fresh.cpuLoad = Math.min(
         100,
@@ -2724,14 +2696,14 @@ function loadGame(usernameKey) {
         fresh.storageLevel = 0;
     }
 
-    // Старые поля Auto Clicker намеренно не загружаются.
+    // Auto Clicker   .
 
     return fresh;
 }
 
 
 // ============================================
-// 16. ХЕШИРОВАНИЕ ПАРОЛЕЙ
+// 16.
 // ============================================
 
 function bytesToHex(bytes) {
@@ -2763,7 +2735,7 @@ function createSalt() {
 async function hashPassword(password, saltHex) {
     if (!crypto.subtle) {
         throw new Error(
-            "Запусти игру через VS Code Live Server."
+            "Run the game using VS Code Live Server."
         );
     }
 
@@ -2803,7 +2775,7 @@ function constantTimeEqual(a, b) {
 
 
 // ============================================
-// 17. ЦЕНЫ ЗЕЛИЙ
+// 17.
 // ============================================
 
 function getDoubleCodeCost() {
@@ -2876,7 +2848,7 @@ function saveAudioSettings() {
 
     } catch (error) {
         console.warn(
-            "Ошибка сохранения настроек звука:",
+            "Audio settings save error:",
             error
         );
     }
@@ -2915,8 +2887,8 @@ function renderAudioSettings() {
 
     el.audioStatus.textContent =
         window.AudioContext || window.webkitAudioContext
-            ? "Ambient-музыка и звуки создаются игрой."
-            : "Этот браузер не поддерживает Web Audio API.";
+            ? "Ambient music and sound effects are generated by the game."
+            : "This browser does not support the Web Audio API.";
 }
 
 
@@ -3231,7 +3203,7 @@ function stopBackgroundMusic() {
 
 
 // ============================================
-// 22. ЗВУКОВЫЕ ЭФФЕКТЫ
+// 22.
 // ============================================
 
 function playTone({
@@ -3353,7 +3325,7 @@ function playNoiseClick({
 
 
 // ============================================
-// 23. ЗВУК КЛИКА
+// 23.
 // ============================================
 
 function playTypingSound() {
@@ -3394,7 +3366,7 @@ function playTypingSound() {
 
 
 // ============================================
-// 24. ЗВУКИ ИНТЕРФЕЙСА
+// 24.
 // ============================================
 
 function playUiSound() {
@@ -3523,13 +3495,12 @@ function stopVirusAlarm() {
 
 
 // ============================================
-// 25. ЗВУКИ КНОПОК
+// 25.
 // ============================================
 
 function playButtonSound(id) {
     const buttonSounds = {
         "open-shop": [523, 659],
-        "open-leaderboard": [587, 784],
         "open-settings": [659, 784],
         "open-branches": [784, 988],
 
@@ -3537,7 +3508,6 @@ function playButtonSound(id) {
         "open-parts-shop": [440, 659],
 
         "close-shop": [440, 392],
-        "close-leaderboard": [494, 392],
         "close-settings": [523, 392],
         "close-branches": [587, 440],
 
@@ -3588,7 +3558,7 @@ function playButtonSound(id) {
 
 
 // ============================================
-// 26. УПРАВЛЕНИЕ ЗВУКОМ
+// 26.
 // ============================================
 
 function updateAudioSettingFromControls() {
@@ -3673,7 +3643,7 @@ document.addEventListener(
 
 
 // ============================================
-// 27. АВТОРИЗАЦИЯ
+// 27.
 // ============================================
 
 function showAuthMode(mode) {
@@ -3698,7 +3668,7 @@ el.registerTab.addEventListener("click", () => {
 
 
 // ============================================
-// 28. ГОСТЕВОЙ ВХОД
+// 28.
 // ============================================
 
 el.guestLoginButton.addEventListener("click", () => {
@@ -3712,7 +3682,7 @@ el.guestLoginButton.addEventListener("click", () => {
 
 
 // ============================================
-// 29. РЕГИСТРАЦИЯ
+// 29.
 // ============================================
 
 el.registerForm.addEventListener("submit", async event => {
@@ -3728,25 +3698,25 @@ el.registerForm.addEventListener("submit", async event => {
 
     if (!/^[\p{L}\p{N}_-]{3,16}$/u.test(displayName)) {
         el.authMessage.textContent =
-            "Имя должно содержать 3–16 символов.";
+            "Username must be 3–16 characters long.";
         return;
     }
 
     if (password.length < 6 || password.length > 128) {
         el.authMessage.textContent =
-            "Пароль должен содержать 6–128 символов.";
+            "Password must be 6–128 characters long.";
         return;
     }
 
     if (password !== repeatedPassword) {
         el.authMessage.textContent =
-            "Пароли не совпадают.";
+            "Passwords do not match.";
         return;
     }
 
     if (accounts[usernameKey]) {
         el.authMessage.textContent =
-            "Это имя уже занято.";
+            "This username is already taken.";
         return;
     }
 
@@ -3765,7 +3735,7 @@ el.registerForm.addEventListener("submit", async event => {
         );
 
         if (accounts[usernameKey]) {
-            throw new Error("Это имя уже занято.");
+            throw new Error("This username is already taken.");
         }
 
         accounts[usernameKey] = {
@@ -3782,7 +3752,7 @@ el.registerForm.addEventListener("submit", async event => {
 
     } catch (error) {
         el.authMessage.textContent =
-            error.message || "Ошибка регистрации.";
+            error.message || "Registration error.";
 
     } finally {
         submit.disabled = false;
@@ -3791,7 +3761,7 @@ el.registerForm.addEventListener("submit", async event => {
 
 
 // ============================================
-// 30. ВХОД
+// 30.
 // ============================================
 
 el.loginForm.addEventListener("submit", async event => {
@@ -3807,7 +3777,7 @@ el.loginForm.addEventListener("submit", async event => {
 
     if (!account) {
         el.authMessage.textContent =
-            "Аккаунт не найден.";
+            "Account not found.";
         return;
     }
 
@@ -3825,7 +3795,7 @@ el.loginForm.addEventListener("submit", async event => {
 
         if (!constantTimeEqual(enteredHash, account.passwordHash)) {
             el.authMessage.textContent =
-                "Неверное имя или пароль.";
+                "Incorrect username or password.";
             return;
         }
 
@@ -3834,7 +3804,7 @@ el.loginForm.addEventListener("submit", async event => {
 
     } catch (error) {
         el.authMessage.textContent =
-            error.message || "Ошибка входа.";
+            error.message || "Login error.";
 
     } finally {
         submit.disabled = false;
@@ -3843,7 +3813,7 @@ el.loginForm.addEventListener("submit", async event => {
 
 
 // ============================================
-// 31. ЗАПУСК СЕССИИ
+// 31.
 // ============================================
 
 function startSession(usernameKey) {
@@ -3886,17 +3856,16 @@ function startSession(usernameKey) {
     startGameLoops();
     render();
 
-    // Если CPU сохранился перегруженным,
-    // событие вируса запускается снова.
+    // CPU  ,
+    // .
     checkCpuVirus();
 
-    notifyWeeklyRewardIfNeeded();
     saveGame();
 }
 
 
 // ============================================
-// 32. ВЫХОД ИЗ АККАУНТА
+// 32.
 // ============================================
 
 function logout() {
@@ -3927,14 +3896,14 @@ function logout() {
     showAuthMode("login");
 
     el.authMessage.textContent =
-        "Сессия завершена.";
+        "You have been logged out.";
 }
 
 el.logoutButton.addEventListener("click", logout);
 
 
 // ============================================
-// 33. ЗАРАБОТОК И ПОКУПКА
+// 33.
 // ============================================
 
 function getWalletBalance() {
@@ -3978,10 +3947,6 @@ function earn(amount, addDigit = false) {
         state.totalEarned + actualAmount
     );
 
-    state.weeklyEarned = roundNumber(
-        state.weeklyEarned + actualAmount
-    );
-
     if (addDigit) {
         addTerminalDigit();
     }
@@ -4014,7 +3979,7 @@ function spend(amount) {
 
 
 // ============================================
-// 34. МНОЖИТЕЛИ И ЗЕЛЬЯ
+// 34.
 // ============================================
 
 function isDoubleActive() {
@@ -4074,7 +4039,7 @@ function getManualClickCooldown() {
 
 
 // ============================================
-// 35. DIGITAL SCREEN — ТЕКУЩИЙ ДОХОД
+// 35. DIGITAL SCREEN —
 // ============================================
 
 function getDigitalScreenReward() {
@@ -4090,7 +4055,7 @@ function getDigitalScreenReward() {
 
 
 // ============================================
-// 36. ДЕРЕВО ПРОКАЧКИ — СОЗДАНИЕ
+// 36.   —
 // ============================================
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -4238,15 +4203,15 @@ function buildBranchMap() {
 
 
 // ============================================
-// 37. ОБНОВЛЕНИЕ ДЕРЕВА
+// 37.
 // ============================================
 
 function getBranchNodeTitle(path, index) {
     const isSpeed = path === "speed";
 
     const effect = isSpeed
-        ? `Задержка: ${formatCooldown(SPEED_BRANCH_COOLDOWNS[index])}`
-        : `Множитель клика: ×${formatNumber(POWER_BRANCH_MULTIPLIERS[index])}`;
+        ? `Cooldown: ${formatCooldown(SPEED_BRANCH_COOLDOWNS[index])}`
+        : `Click multiplier: ×${formatNumber(POWER_BRANCH_MULTIPLIERS[index])}`;
 
     const cost = isSpeed
         ? SPEED_BRANCH_COSTS[index]
@@ -4255,9 +4220,9 @@ function getBranchNodeTitle(path, index) {
     const free = state.branchFreeUpgrades > 0;
 
     return (
-        `Уровень ${index + 1}\n` +
+        `Level ${index + 1}\n` +
         `${effect}\n` +
-        `Цена: ${free ? "БЕСПЛАТНО" : formatNumber(cost)}`
+        `Cost: ${free ? "FREE" : formatNumber(cost)}`
     );
 }
 
@@ -4292,7 +4257,7 @@ function updateBranchMap() {
 
             if (purchased) {
                 button.textContent = "✓";
-                button.title = "Уровень открыт";
+                button.title = "Level unlocked";
 
             } else {
                 button.textContent = String(index + 1);
@@ -4300,8 +4265,8 @@ function updateBranchMap() {
                 button.title = available
                     ? getBranchNodeTitle(path, index)
                     : pathLocked
-                        ? "Эта ветка закрыта до сброса"
-                        : "Сначала открой предыдущий узел";
+                        ? "This branch is locked until the tree is reset."
+                        : "Unlock the previous node first.";
             }
         });
 
@@ -4316,7 +4281,7 @@ function updateBranchMap() {
 
 
 // ============================================
-// 38. ПОКУПКА УЗЛА
+// 38.
 // ============================================
 
 function buyBranchNode(path, index) {
@@ -4332,7 +4297,7 @@ function buyBranchNode(path, index) {
         state.branchPath !== path
     ) {
         showMessage(
-            "Сначала заверши выбранную ветку и сбрось её."
+            "Complete the selected branch and reset it first."
         );
 
         return false;
@@ -4355,7 +4320,7 @@ function buyBranchNode(path, index) {
 
     if (!isFree && getWalletBalance() < cost) {
         showMessage(
-            `Не хватает ${formatNumber(cost - getWalletBalance())} строк кода.`
+            `Not enough ${formatNumber(cost - getWalletBalance())} lines of code.`
         );
 
         return false;
@@ -4378,18 +4343,18 @@ function buyBranchNode(path, index) {
 
     if (path === "speed") {
         showMessage(
-            `Скорость улучшена! Задержка: ${formatCooldown(SPEED_BRANCH_COOLDOWNS[index])}`
+            `Speed upgraded! Cooldown: ${formatCooldown(SPEED_BRANCH_COOLDOWNS[index])}`
         );
 
     } else {
         showMessage(
-            `Сила клика увеличена до ×${formatNumber(POWER_BRANCH_MULTIPLIERS[index])}!`
+            `Click power increased to ×${formatNumber(POWER_BRANCH_MULTIPLIERS[index])}!`
         );
     }
 
     if (state.branchLevel === BRANCH_LEVELS) {
         showMessage(
-            `Ветка полностью прокачана! Теперь доступен сброс за ${formatNumber(BRANCH_RESET_COST)} CODE.`
+            `Branch fully upgraded! You can now reset it for ${formatNumber(BRANCH_RESET_COST)} CODE.`
         );
     }
 
@@ -4398,7 +4363,7 @@ function buyBranchNode(path, index) {
 
 
 // ============================================
-// 39. СБРОС ДЕРЕВА
+// 39.
 // ============================================
 
 function resetBranches() {
@@ -4412,7 +4377,7 @@ function resetBranches() {
 
     if (!spend(BRANCH_RESET_COST)) {
         showMessage(
-            `Для сброса нужно ${formatNumber(BRANCH_RESET_COST)} строк кода.`
+            `You need ${formatNumber(BRANCH_RESET_COST)} CODE to reset.`
         );
 
         return;
@@ -4428,7 +4393,7 @@ function resetBranches() {
     saveGame();
 
     showMessage(
-        "Дерево сброшено! Первые 3 узла нового пути бесплатны."
+        "Skill tree reset! The first 3 nodes on the new path are free."
     );
 }
 
@@ -4439,7 +4404,7 @@ el.branchResetButton.addEventListener(
 
 
 // ============================================
-// 40. ИНФОРМАЦИЯ О ДЕРЕВЕ
+// 40.
 // ============================================
 
 function renderBranches() {
@@ -4456,25 +4421,25 @@ function renderBranches() {
     if (!hasPath) {
         if (state.branchFreeUpgrades > 0) {
             el.branchOverallStatus.textContent =
-                `Выбери один путь. Бесплатных улучшений после сброса: ${state.branchFreeUpgrades}.`;
+                `Choose a path. Free upgrades remaining after reset: ${state.branchFreeUpgrades}.`;
 
         } else {
             el.branchOverallStatus.textContent =
-                "Выбери верхнюю ветку скорости или нижнюю ветку силы.";
+                "Choose the upper Speed branch or the lower Power branch.";
         }
 
     } else if (maxReached) {
         el.branchOverallStatus.textContent =
-            `Ветка ${state.branchPath === "speed" ? "СКОРОСТИ" : "СИЛЫ"} полностью прокачана! Можно сбросить дерево и выбрать другой путь.`;
+            `Branch ${state.branchPath === "speed" ? "SPEED" : "POWER"} fully upgraded! You can reset the skill tree and choose another path.`;
 
     } else {
         const pathName =
             state.branchPath === "speed"
-                ? "СКОРОСТИ"
-                : "СИЛЫ";
+                ? "SPEED"
+                : "POWER";
 
         el.branchOverallStatus.textContent =
-            `Выбран путь ${pathName}. Открыто узлов: ${state.branchLevel}/${BRANCH_LEVELS}.`;
+            `Path selected: ${pathName}. Nodes unlocked: ${state.branchLevel}/${BRANCH_LEVELS}.`;
     }
 
     el.branchResetButton.hidden = !maxReached;
@@ -4486,16 +4451,16 @@ function renderBranches() {
 
     if (maxReached) {
         el.branchResetButton.textContent =
-            `СБРОСИТЬ ДЕРЕВО — ${formatNumber(BRANCH_RESET_COST)}`;
+            `RESET SKILL TREE — ${formatNumber(BRANCH_RESET_COST)}`;
 
         el.branchResetNote.textContent =
-            `Сброс стоит ${formatNumber(BRANCH_RESET_COST)} строк кода. Сбросится только дерево навыков. Баланс, магазин, зелья, Digital Screen и остальной прогресс сохранятся. После сброса первые 3 узла будут бесплатными.`;
+            `Reset costs ${formatNumber(BRANCH_RESET_COST)} CODE. Only the skill tree will reset. Your balance, shop, potions, Digital Screen, and all other progress will be kept. The first 3 nodes after the reset will be free.`;
     }
 }
 
 
 // ============================================
-// 41. ТЕРМИНАЛ
+// 41.
 // ============================================
 
 function addTerminalDigit() {
@@ -4578,7 +4543,7 @@ function renderTerminal() {
 
 
 // ============================================
-// 42. ВИЗУАЛ DIGITAL SCREEN
+// 42.  DIGITAL SCREEN
 // ============================================
 
 function createAutoScreenStream() {
@@ -4601,7 +4566,7 @@ function createAutoScreenStream() {
 
 
 // ============================================
-// 43. ЭФФЕКТ КЛИКА
+// 43.
 // ============================================
 
 function spawnClickFeedback(amount) {
@@ -4655,7 +4620,7 @@ function spawnClickFeedback(amount) {
 
 
 // ============================================
-// 44. CPU — ЗАГРУЗКА
+// 44. CPU —
 // ============================================
 
 function addCpuLoad(amount) {
@@ -4720,7 +4685,7 @@ function clearVirusTimers() {
 function updateVirusProgress() {
     setText(
         el.virusProgress,
-        `Удаление вируса: ${virusHits}/${VIRUS_HITS_REQUIRED}`
+        `Virus removal: ${virusHits}/${VIRUS_HITS_REQUIRED}`
     );
 
     setText(
@@ -4749,7 +4714,7 @@ function startVirusEvent() {
     saveGame();
 
     showMessage(
-        "CPU OVERLOAD! Открой MY COMPUTER и удали вирус!"
+        "CPU OVERLOAD! Open MY COMPUTER and remove the virus!"
     );
 
     clearVirusTimers();
@@ -4820,7 +4785,7 @@ function failVirusEvent() {
     playErrorSound();
 
     showMessage(
-        `SYSTEM FAILURE — потеряно ${formatNumber(loss)} CODE.`
+        `SYSTEM FAILURE — ${formatNumber(loss)} CODE lost.`
     );
 }
 
@@ -4831,7 +4796,7 @@ el.virusTarget.addEventListener(
 
 
 // ============================================
-// 46. РУЧНОЙ КЛИК
+// 46.
 // ============================================
 
 function performGameClick() {
@@ -4846,7 +4811,7 @@ function performGameClick() {
     if (actualEarned <= 0) {
         if (!ramFullMessageShown) {
             showMessage(
-                "RAM заполнена! Установи новую память или потрать CODE."
+                "RAM is full! Install new memory or spend some CODE."
             );
 
             ramFullMessageShown = true;
@@ -4896,7 +4861,7 @@ el.codeButton.addEventListener("click", () => {
 
 
 // ============================================
-// 47. ИГРОВОЙ ЦИКЛ
+// 47.
 // ============================================
 
 let lastLoopTime = Date.now();
@@ -4982,7 +4947,7 @@ function stopGameLoops() {
 
 
 // ============================================
-// 48. ПОКУПКА УЛУЧШЕНИЙ КЛИКА
+// 48.
 // ============================================
 
 el.buyUpgrade.addEventListener("click", () => {
@@ -5000,13 +4965,13 @@ el.buyUpgrade.addEventListener("click", () => {
     saveGame();
 
     showMessage(
-        `Сила клика увеличена до ${formatNumber(state.clickPower)}!`
+        `Click power increased to ${formatNumber(state.clickPower)}!`
     );
 });
 
 
 // ============================================
-// 49. DIGITAL SCREEN — ПОКУПКА
+// 49. DIGITAL SCREEN —
 // ============================================
 
 el.buyGenerator.addEventListener("click", () => {
@@ -5028,13 +4993,13 @@ el.buyGenerator.addEventListener("click", () => {
     saveGame();
 
     showMessage(
-        "DIGITAL SCREEN установлен! Теперь он приносит строки кода."
+        "DIGITAL SCREEN installed! It now generates lines of code."
     );
 });
 
 
 // ============================================
-// 50. DIGITAL SCREEN — ПРОКАЧКА
+// 50. DIGITAL SCREEN —
 // ============================================
 
 el.upgradeGenerator.addEventListener("click", () => {
@@ -5056,13 +5021,13 @@ el.upgradeGenerator.addEventListener("click", () => {
     saveGame();
 
     showMessage(
-        `DIGITAL SCREEN улучшен до уровня ${state.digitalScreenLevel}!`
+        `DIGITAL SCREEN upgraded to level ${state.digitalScreenLevel}!`
     );
 });
 
 
 // ============================================
-// 51. DIGITAL SCREEN — ВКЛЮЧЕНИЕ
+// 51. DIGITAL SCREEN —
 // ============================================
 
 el.toggleGenerator.addEventListener("click", () => {
@@ -5085,7 +5050,7 @@ el.toggleGenerator.addEventListener("click", () => {
 
 
 // ============================================
-// 52. DOUBLE CODE — ПОКУПКА
+// 52. DOUBLE CODE —
 // ============================================
 
 el.buyDouble.addEventListener("click", () => {
@@ -5101,13 +5066,13 @@ el.buyDouble.addEventListener("click", () => {
     saveGame();
 
     showMessage(
-        `Double Code куплено за ${formatNumber(cost)}.`
+        `Double Code purchased for ${formatNumber(cost)}.`
     );
 });
 
 
 // ============================================
-// 53. DOUBLE CODE — ИСПОЛЬЗОВАНИЕ
+// 53. DOUBLE CODE —
 // ============================================
 
 el.useDouble.addEventListener("click", () => {
@@ -5128,13 +5093,13 @@ el.useDouble.addEventListener("click", () => {
     saveGame();
 
     showMessage(
-        "Double Code активировано на 3 минуты!"
+        "Double Code activated for 3 minutes!"
     );
 });
 
 
 // ============================================
-// 54. SPEED POTION — ПОКУПКА
+// 54. SPEED POTION —
 // ============================================
 
 el.buySpeed.addEventListener("click", () => {
@@ -5150,13 +5115,13 @@ el.buySpeed.addEventListener("click", () => {
     saveGame();
 
     showMessage(
-        `Speed Potion куплено за ${formatNumber(cost)}.`
+        `Speed Potion purchased for ${formatNumber(cost)}.`
     );
 });
 
 
 // ============================================
-// 55. SPEED POTION — ИСПОЛЬЗОВАНИЕ
+// 55. SPEED POTION —
 // ============================================
 
 el.useSpeed.addEventListener("click", () => {
@@ -5177,13 +5142,13 @@ el.useSpeed.addEventListener("click", () => {
     saveGame();
 
     showMessage(
-        "Speed Potion активировано на 3 минуты!"
+        "Speed Potion activated for 3 minutes!"
     );
 });
 
 
 // ============================================
-// 56. ОБНОВЛЕНИЕ DIGITAL SCREEN
+// 56.  DIGITAL SCREEN
 // ============================================
 
 function renderDigitalScreen() {
@@ -5199,13 +5164,13 @@ function renderDigitalScreen() {
     const nextCost = DIGITAL_SCREEN_UPGRADE_COSTS[level];
 
     el.digitalScreenLevel.textContent =
-        `УРОВЕНЬ ${level}/${DIGITAL_SCREEN_MAX_LEVEL}`;
+        `LEVEL ${level}/${DIGITAL_SCREEN_MAX_LEVEL}`;
 
     el.digitalScreenIncome.textContent =
-        `+${formatNumber(reward)} строк / 2 секунды`;
+        `+${formatNumber(reward)} lines / 2 seconds`;
 
     el.autoScreenIncome.textContent =
-        `Автоматический доход: +${formatNumber(reward)} строк / 2 сек.`;
+        `Passive income: +${formatNumber(reward)} lines / 2 sec.`;
 
     el.buyGenerator.hidden = purchased;
 
@@ -5214,7 +5179,7 @@ function renderDigitalScreen() {
         getWalletBalance() < AUTO_GENERATOR_COST;
 
     el.buyGenerator.textContent =
-        `Купить систему — ${formatNumber(AUTO_GENERATOR_COST)}`;
+        `BUY SYSTEM — ${formatNumber(AUTO_GENERATOR_COST)}`;
 
     el.upgradeGenerator.hidden = !purchased;
     el.toggleGenerator.hidden = !purchased;
@@ -5224,13 +5189,13 @@ function renderDigitalScreen() {
         el.digitalScreenCostRow.hidden = false;
 
         el.digitalScreenNext.textContent =
-            `+${formatNumber(nextReward)} строк / 2 секунды`;
+            `+${formatNumber(nextReward)} lines / 2 seconds`;
 
         el.digitalScreenUpgradeCost.textContent =
             formatNumber(nextCost);
 
         el.upgradeGenerator.textContent =
-            `УЛУЧШИТЬ ДО УРОВНЯ ${level + 1} — ${formatNumber(nextCost)}`;
+            `UPGRADE TO LEVEL ${level + 1} — ${formatNumber(nextCost)}`;
 
         el.upgradeGenerator.disabled =
             !purchased ||
@@ -5241,33 +5206,33 @@ function renderDigitalScreen() {
         el.digitalScreenCostRow.hidden = true;
 
         el.upgradeGenerator.textContent =
-            "МАКСИМАЛЬНЫЙ УРОВЕНЬ";
+            "MAX LEVEL";
 
         el.upgradeGenerator.disabled = true;
     }
 
     el.toggleGenerator.textContent =
         state.autoGeneratorActive
-            ? "Выключить систему"
-            : "Включить систему";
+            ? "Turn system off"
+            : "Turn system on";
 
     el.toggleGenerator.disabled = virusActive;
 
     if (!purchased) {
         el.generatorMessage.textContent =
-            `Стоимость системы: ${formatNumber(AUTO_GENERATOR_COST)} строк кода. Она приносит +3 строки каждые 2 секунды.`;
+            `System cost: ${formatNumber(AUTO_GENERATOR_COST)} CODE. Generates +3 lines every 2 seconds.`;
 
     } else if (level >= DIGITAL_SCREEN_MAX_LEVEL) {
         el.generatorMessage.textContent =
             state.autoGeneratorActive
-                ? "Максимальный уровень: +500 строк каждые 2 секунды."
-                : "Максимальный уровень достигнут. Система выключена.";
+                ? "Maximum level: +500 lines every 2 seconds."
+                : "Maximum level reached. System is turned off.";
 
     } else {
         el.generatorMessage.textContent =
             state.autoGeneratorActive
-                ? `Система включена. Уровень ${level}/${DIGITAL_SCREEN_MAX_LEVEL}.`
-                : "Система выключена. Её можно улучшать даже в выключенном состоянии.";
+                ? `System enabled. Level ${level}/${DIGITAL_SCREEN_MAX_LEVEL}.`
+                : "System disabled. You can still upgrade it while it is off.";
     }
 
     el.autoScreen.hidden =
@@ -5276,7 +5241,7 @@ function renderDigitalScreen() {
 
 
 // ============================================
-// 57. ОБНОВЛЕНИЕ ЗЕЛИЙ
+// 57.
 // ============================================
 
 function updatePotionUI() {
@@ -5307,19 +5272,19 @@ function updatePotionUI() {
 
     el.doubleMessage.textContent =
         doubleActive
-            ? "Доход за клики удвоен!"
-            : "Зелье не активно.";
+            ? "Click income doubled!"
+            : "Potion is not active.";
 
     el.doubleTimer.textContent =
         doubleActive
-            ? `Осталось: ${formatTime(state.doubleEndsAt - now)}`
-            : "Не активно";
+            ? `Time left: ${formatTime(state.doubleEndsAt - now)}`
+            : "Inactive";
 
     el.doublePrice.textContent =
         formatNumber(doubleCost);
 
     el.buyDouble.textContent =
-        `Купить Double Code — ${formatNumber(doubleCost)}`;
+        `BUY DOUBLE CODE — ${formatNumber(doubleCost)}`;
 
     el.useDouble.disabled =
         state.doublePotions <= 0 ||
@@ -5327,8 +5292,8 @@ function updatePotionUI() {
 
     el.useDouble.textContent =
         doubleActive
-            ? "Уже активно"
-            : "Использовать Double Code";
+            ? "Already active"
+            : "USE DOUBLE CODE";
 
     el.buyDouble.disabled =
         getWalletBalance() < doubleCost;
@@ -5338,19 +5303,19 @@ function updatePotionUI() {
 
     el.speedMessage.textContent =
         speedActive
-            ? "Скорость ручных кликов увеличена!"
-            : "Зелье не активно.";
+            ? "Manual click speed increased!"
+            : "Potion is not active.";
 
     el.speedTimer.textContent =
         speedActive
-            ? `Осталось: ${formatTime(state.speedEndsAt - now)}`
-            : "Не активно";
+            ? `Time left: ${formatTime(state.speedEndsAt - now)}`
+            : "Inactive";
 
     el.speedPrice.textContent =
         formatNumber(speedCost);
 
     el.buySpeed.textContent =
-        `Купить Speed Potion — ${formatNumber(speedCost)}`;
+        `BUY SPEED POTION — ${formatNumber(speedCost)}`;
 
     el.useSpeed.disabled =
         state.speedPotions <= 0 ||
@@ -5358,8 +5323,8 @@ function updatePotionUI() {
 
     el.useSpeed.textContent =
         speedActive
-            ? "Уже активно"
-            : "Использовать Speed Potion";
+            ? "Already active"
+            : "USE SPEED POTION";
 
     el.buySpeed.disabled =
         getWalletBalance() < speedCost;
@@ -5367,7 +5332,7 @@ function updatePotionUI() {
 
 
 // ============================================
-// 58. ОБНОВЛЕНИЕ ИНТЕРФЕЙСА
+// 58.
 // ============================================
 
 function render() {
@@ -5379,14 +5344,9 @@ function render() {
     el.totalEarned.textContent =
         formatNumber(state.totalEarned);
 
-    setText(
-        el.rewardBankBalance,
-        formatNumber(state.rewardBank || 0)
-    );
-
     el.codeButton.disabled = virusActive;
 
-    // Улучшения клика.
+    // .
 
     const upgrade =
         UPGRADES[state.nextUpgradeIndex];
@@ -5402,22 +5362,22 @@ function render() {
             getWalletBalance() < upgrade.cost;
 
         el.buyUpgrade.textContent =
-            `УЛУЧШИТЬ — ${formatNumber(upgrade.cost)}`;
+            `UPGRADE — ${formatNumber(upgrade.cost)}`;
 
         el.shopMessage.textContent =
             getWalletBalance() >= upgrade.cost
-                ? "Достаточно строк для покупки."
-                : `Не хватает ${formatNumber(upgrade.cost - getWalletBalance())} строк кода.`;
+                ? "Enough lines available to purchase."
+                : `Not enough ${formatNumber(upgrade.cost - getWalletBalance())} lines of code.`;
 
     } else {
         el.upgradePreview.textContent =
-            "Все улучшения куплены";
+            "All upgrades purchased";
 
         el.upgradeCost.textContent = "—";
         el.buyUpgrade.disabled = true;
 
         el.shopMessage.textContent =
-            "Все доступные улучшения клика куплены.";
+            "All available click upgrades have been purchased.";
     }
 
     renderDigitalScreen();
@@ -5430,274 +5390,11 @@ function render() {
 
 
 // ============================================
-// 59. НЕДЕЛЬНЫЙ РЕЙТИНГ
-// ============================================
-
-function getWeekKey(date = new Date()) {
-    const monday = new Date(Date.UTC(
-        date.getUTCFullYear(),
-        date.getUTCMonth(),
-        date.getUTCDate()
-    ));
-
-    const day = (monday.getUTCDay() + 6) % 7;
-
-    monday.setUTCDate(
-        monday.getUTCDate() - day
-    );
-
-    return monday.toISOString().slice(0, 10);
-}
-
-function getLeaderboardEntries() {
-    const entries = Object.keys(accounts).map(key => {
-        const saved = readJson(
-            accountSaveKey(key),
-            defaultState()
-        );
-
-        return {
-            key,
-            username: accounts[key].displayName,
-            weeklyEarned: Number(saved.weeklyEarned) || 0,
-            totalEarned: Number(saved.totalEarned) || 0
-        };
-    });
-
-    entries.sort((a, b) =>
-        b.weeklyEarned - a.weeklyEarned ||
-        b.totalEarned - a.totalEarned ||
-        a.username.localeCompare(b.username)
-    );
-
-    return entries;
-}
-
-
-// ============================================
-// 60. НЕДЕЛЬНЫЕ НАГРАДЫ
-// ============================================
-
-function notifyWeeklyRewardIfNeeded() {
-    if (!state || !state.lastWeeklyReward || state.lastWeeklyReward.notified) {
-        return false;
-    }
-
-    const paid = state.lastWeeklyReward;
-    state.lastWeeklyReward.notified = true;
-    saveGame();
-    showMessage(`Недельная награда за место #${paid.place}: +${formatNumber(paid.amount)} CODE зачислено в бонусный кошелёк!`);
-    return true;
-}
-
-function calculateWeeklyPrize(score, place) {
-    const rates = {
-        1: { rate: 0.02, minimum: 500, maximum: 5000000, speed: 3, double: 1 },
-        2: { rate: 0.01, minimum: 300, maximum: 2500000, speed: 1, double: 1 },
-        3: { rate: 0.005, minimum: 150, maximum: 1000000, speed: 1, double: 1 }
-    };
-
-    const tier = rates[place];
-    if (!tier || score < 1000) return null;
-
-    const amount = Math.min(
-        tier.maximum,
-        Math.max(tier.minimum, Math.floor(score * tier.rate))
-    );
-
-    return {
-        amount,
-        speed: tier.speed,
-        double: tier.double
-    };
-}
-
-function checkWeekRollover() {
-    const currentWeek = getWeekKey();
-    const previousWeek = localStorage.getItem(KEYS.week);
-
-    if (!previousWeek) {
-        localStorage.setItem(KEYS.week, currentWeek);
-        return false;
-    }
-
-    if (previousWeek === currentWeek) {
-        return false;
-    }
-
-    saveGame();
-
-    const ranking = getLeaderboardEntries();
-    const winners = [];
-
-    ranking.slice(0, 3).forEach((player, index) => {
-        if (player.weeklyEarned < 1000) return;
-
-        const place = index + 1;
-        const prize = calculateWeeklyPrize(player.weeklyEarned, place);
-        if (!prize) return;
-
-        const saved = readJson(accountSaveKey(player.key), defaultState());
-        const alreadyPaid = Boolean(
-            saved.lastWeeklyReward &&
-            saved.lastWeeklyReward.week === previousWeek &&
-            saved.lastWeeklyReward.paid === true
-        );
-
-        if (!alreadyPaid) {
-            saved.rewardBank = roundNumber(
-                Math.max(0, Number(saved.rewardBank) || 0) + prize.amount
-            );
-            saved.speedPotions = (Number(saved.speedPotions) || 0) + prize.speed;
-            saved.doublePotions = (Number(saved.doublePotions) || 0) + prize.double;
-            saved.lastWeeklyReward = {
-                week: previousWeek,
-                place,
-                amount: prize.amount,
-                paid: true,
-                notified: false
-            };
-        }
-
-        saved.weeklyEarned = 0;
-
-        localStorage.setItem(
-            accountSaveKey(player.key),
-            JSON.stringify(saved)
-        );
-
-        winners.push({
-            username: player.username,
-            place,
-            week: previousWeek,
-            score: player.weeklyEarned,
-            reward: prize.amount,
-            paid: true
-        });
-    });
-
-    // Reset weekly totals for every account saved on this browser.
-    for (const key of Object.keys(accounts)) {
-        const saved = readJson(accountSaveKey(key), defaultState());
-        saved.weeklyEarned = 0;
-        localStorage.setItem(accountSaveKey(key), JSON.stringify(saved));
-    }
-
-    const history = readJson(KEYS.winners, []);
-    localStorage.setItem(
-        KEYS.winners,
-        JSON.stringify([...winners, ...history].slice(0, 30))
-    );
-
-    localStorage.setItem(KEYS.week, currentWeek);
-
-    if (currentUserKey) {
-        state = loadGame(currentUserKey);
-    }
-
-    return true;
-}
-
-
-// ============================================
-// 61. TOP 100
-// ============================================
-
-function renderLeaderboard() {
-    saveGame();
-    checkWeekRollover();
-
-    const allEntries = getLeaderboardEntries();
-    const entries = allEntries.slice(0, 100);
-
-    el.leaderboardList.replaceChildren();
-    el.previousWinners.replaceChildren();
-
-    const myPosition = allEntries.findIndex(
-        entry => entry.key === currentUserKey
-    );
-
-    if (currentUserKey === GUEST_USER_KEY) {
-        el.leaderboardRank.textContent =
-            "Гостевой прогресс не участвует в рейтинге аккаунтов.";
-
-    } else if (myPosition >= 0) {
-        el.leaderboardRank.textContent =
-            `Твоё место: #${myPosition + 1}. Заработано за неделю: ${formatNumber(allEntries[myPosition].weeklyEarned)}`;
-
-    } else {
-        el.leaderboardRank.textContent =
-            "Твой аккаунт пока не попал в рейтинг.";
-    }
-
-    el.leaderboardWeekInfo.textContent =
-        `Неделя началась: ${getWeekKey()} (UTC). Рейтинг и выплаты работают среди аккаунтов этого браузера.`;
-
-    if (entries.length === 0) {
-        const empty = document.createElement("li");
-
-        empty.textContent =
-            "Пока нет зарегистрированных игроков.";
-
-        el.leaderboardList.appendChild(empty);
-    }
-
-    entries.forEach((entry, index) => {
-        const item = document.createElement("li");
-
-        if (entry.key === currentUserKey) {
-            item.classList.add("current-player");
-        }
-
-        const row = document.createElement("div");
-        row.className = "leaderboard-row";
-
-        const name = document.createElement("span");
-        name.textContent =
-            `${index + 1}. ${entry.username}`;
-
-        const score = document.createElement("strong");
-        score.className = "leaderboard-score";
-        score.textContent =
-            formatNumber(entry.weeklyEarned);
-
-        row.append(name, score);
-        item.appendChild(row);
-
-        el.leaderboardList.appendChild(item);
-    });
-
-    const history = readJson(KEYS.winners, []);
-
-    if (history.length === 0) {
-        const empty = document.createElement("p");
-
-        empty.textContent = "Победителей пока нет.";
-        el.previousWinners.appendChild(empty);
-
-    } else {
-        history.slice(0, 10).forEach(winner => {
-            const item = document.createElement("p");
-
-            item.textContent = winner.paid
-                ? `#${winner.place} ${winner.username} — ${winner.week} · выплачено +${formatNumber(winner.reward || 0)} CODE`
-                : `#${winner.place} ${winner.username} — ${winner.week}`;
-
-            el.previousWinners.appendChild(item);
-        });
-    }
-
-    saveGame();
-}
-
-
-// ============================================
-// 62. ОКНА И ПАНЕЛИ
+// 62.
 // ============================================
 
 function closeAllPanels() {
     el.shopPanel.hidden = true;
-    el.leaderboardPanel.hidden = true;
     el.settingsPanel.hidden = true;
     el.branchesPanel.hidden = true;
 
@@ -5724,7 +5421,7 @@ function closeAllPanels() {
 
 
 // ============================================
-// 62.1. ОБЫЧНЫЙ МАГАЗИН
+// 62.1.
 // ============================================
 
 el.openShop.addEventListener("click", () => {
@@ -5741,7 +5438,7 @@ el.closeShop.addEventListener("click", () => {
 
 
 // ============================================
-// 62.2. НАСТРОЙКИ
+// 62.2.
 // ============================================
 
 el.openSettings.addEventListener("click", () => {
@@ -5758,7 +5455,7 @@ el.closeSettings.addEventListener("click", () => {
 
 
 // ============================================
-// 62.3. ДЕРЕВО ПРОКАЧКИ
+// 62.3.
 // ============================================
 
 el.openBranches.addEventListener("click", () => {
@@ -5852,7 +5549,7 @@ if (el.closePartsShop) {
 
 
 // ============================================
-// 62.6. ПОКУПКА RAM
+// 62.6.  RAM
 // ============================================
 
 if (el.buyRamUpgrade) {
@@ -5864,7 +5561,7 @@ if (el.buyRamUpgrade) {
 
 
 // ============================================
-// 62.7. ПОКУПКА STORAGE
+// 62.7.  STORAGE
 // ============================================
 
 if (el.storageUpgradeButton) {
@@ -5875,7 +5572,7 @@ if (el.storageUpgradeButton) {
 }
 
 // ============================================
-// 62.8. MOTHERBOARD И CPU
+// 62.8. MOTHERBOARD  CPU
 // ============================================
 
 if (el.buyMotherboard) {
@@ -5915,36 +5612,18 @@ if (el.activateCooling) {
 
 
 // ============================================
-// 62.9. РЕЙТИНГ
-// ============================================
-
-el.openLeaderboard.addEventListener("click", () => {
-    closeAllPanels();
-
-    renderLeaderboard();
-
-    el.leaderboardPanel.hidden = false;
-});
-
-el.closeLeaderboard.addEventListener("click", () => {
-    el.leaderboardPanel.hidden = true;
-});
-
-
-// ============================================
-// 62.9. ЗАКРЫТИЕ ОКОН
+// 62.9.
 // ============================================
 
 document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
         closeAllPanels();
-        el.leaderboardPanel.hidden = true;
-    }
+        }
 });
 
 
 // ============================================
-// 63. ПАУЗА И ТАЙМЕРЫ
+// 63.
 // ============================================
 
 function updateTimers() {
@@ -5991,7 +5670,7 @@ window.addEventListener("pagehide", saveGame);
 
 
 // ============================================
-// 64. ИНИЦИАЛИЗАЦИЯ АККАУНТОВ
+// 64.
 // ============================================
 
 function initializeAccounts() {
@@ -6005,7 +5684,6 @@ function initializeAccounts() {
         accounts = {};
     }
 
-    checkWeekRollover();
 }
 
 function restoreLogin() {
@@ -6034,7 +5712,7 @@ function restoreLogin() {
 
 
 // ============================================
-// 65. ПЕРИОДИЧЕСКОЕ СОХРАНЕНИЕ
+// 65.
 // ============================================
 
 setInterval(() => {
@@ -6047,27 +5725,7 @@ setInterval(() => {
 
 
 // ============================================
-// 66. ПРОВЕРКА НОВОЙ НЕДЕЛИ
-// ============================================
-
-setInterval(() => {
-    const changed = checkWeekRollover();
-
-    if (changed && state) {
-        render();
-        const rewardNotified = notifyWeeklyRewardIfNeeded();
-        saveGame();
-
-        if (!rewardNotified) {
-            showMessage("Началась новая неделя рейтинга!");
-        }
-    }
-
-}, 60000);
-
-
-// ============================================
-// 67. ЗВУКИ КНОПОК
+// 67.
 // ============================================
 
 document.addEventListener("click", event => {
@@ -6097,7 +5755,7 @@ document.addEventListener("click", event => {
 
 
 // ============================================
-// 68. ЗАПУСК
+// 68.
 // ============================================
 
 removeAutoClickerMarkup();
