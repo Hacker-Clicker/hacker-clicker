@@ -1,6 +1,8 @@
-
 // ============================================
-// HACKER CLICKER — ECONOMY REDESIGN
+// HACKER CLICKER — VERSION 1.0.1 BETA
+// FULL ECONOMY REBALANCE: CLICK + RAM + STORAGE + DIGITAL SCREEN + HARDWARE + SKILL TREE
+// COMPUTER + CPU + VIRUS + GPU + TEMPERATURE + COOLING
+// AUTO CLICKER REMOVED
 // ============================================
 
 
@@ -20,34 +22,30 @@ const KEYS = {
 const STARTING_BALANCE = 50;
 const GUEST_USER_KEY = "guest@local";
 
-const CLICK_COOLDOWN = 100;
-const SPEED_CLICK_COOLDOWN = 50;
+const CLICK_COOLDOWN = 50;
+const SPEED_CLICK_COOLDOWN = 25;
 
 const AUTO_GENERATOR_COST = 200;
 const AUTO_GENERATOR_INTERVAL = 2000;
 
 const DIGITAL_SCREEN_REWARDS = [
-    3, 5, 9, 16, 28, 48, 80, 130, 210, 330, 500
+    3, 5, 9, 16, 28, 48, 80, 130, 210, 330, 500,
+    800, 1300, 2100, 3400, 5500, 9000, 15000, 24000,
+    38000, 60000, 95000, 150000, 240000, 380000,
+    600000, 950000, 1500000, 2400000
 ];
 
 const DIGITAL_SCREEN_UPGRADE_COSTS = [
-    350,
-    600,
-    1100,
-    2000,
-    3600,
-    6500,
-    11000,
-    19000,
-    32000,
-    52000
+    350, 800, 1800, 4000, 9000, 20000, 45000, 100000,
+    220000, 480000, 1000000, 2200000, 4800000, 10000000,
+    22000000, 48000000, 100000000, 220000000, 480000000,
+    1000000000, 1800000000, 2800000000, 4000000000,
+    5200000000, 6400000000, 7200000000, 8000000000,
+    9000000000
 ];
 
 const DIGITAL_SCREEN_MAX_LEVEL =
     DIGITAL_SCREEN_REWARDS.length - 1;
-
-const AUTO_CLICKER_COST = 8000;
-const AUTO_CLICKER_INTERVAL = 200;
 
 const DOUBLE_CODE_BASE_COST = 650;
 const DOUBLE_CODE_DURATION = 3 * 60 * 1000;
@@ -57,9 +55,342 @@ const SPEED_POTION_DURATION = 3 * 60 * 1000;
 
 const MAX_TERMINAL_LINES = 300;
 
-const VIRUS_CHANCE = 0.005;
-const VIRUS_BUTTON_INTERVAL = 5000;
+
+// ============================================
+// 1.1. CPU
+// ============================================
+
+const CPU_LOAD_PER_CLICK = 0.65;
+const CPU_LOAD_PER_GENERATOR_TICK = 2.5;
+
+const CPU_LOAD_DECAY_PER_SECOND = 5;
+
+const CPU_VIRUS_THRESHOLD = 85;
+const CPU_AFTER_VIRUS = 25;
+
+const VIRUS_HITS_REQUIRED = 3;
+const VIRUS_REPAIR_TIME = 20000;
 const VIRUS_PENALTY = 0.05;
+
+// Hardware installation costs.
+const MOTHERBOARD_COST = 1200;
+const CPU_COST = 1800;
+
+// GPU and cooling hardware.
+const GPU_COST = 3200;
+const COOLING_COST = 2600;
+const GPU_INCOME_MULTIPLIER = 1.20;
+
+// Temperature is independent from CPU LOAD.
+const STARTING_TEMPERATURE = 35;
+const MIN_TEMPERATURE = 25;
+const MAX_TEMPERATURE = 100;
+const HEAT_PER_CLICK = 0.22;
+const HEAT_PER_GENERATOR_TICK = 2.8;
+const HEAT_COOLING_PER_SECOND = 0.65;
+const HEAT_COOLING_WITH_FAN = 2.2;
+const FAN_HEAT_GAIN_MULTIPLIER = 0.75;
+
+const TEMPERATURE_WARM = 70;
+const TEMPERATURE_HOT = 85;
+const TEMPERATURE_CRITICAL = 95;
+const WARM_INCOME_MULTIPLIER = 0.90;
+const HOT_INCOME_MULTIPLIER = 0.70;
+const CRITICAL_INCOME_MULTIPLIER = 0.50;
+
+// Active cooling: immediately removes 20°C, then boosts cooling for 5 sec.
+const ACTIVE_COOLING_REDUCTION = 20;
+const ACTIVE_COOLING_DURATION = 5000;
+const ACTIVE_COOLING_COOLDOWN = 15000;
+const ACTIVE_COOLING_MULTIPLIER = 2.5;
+
+// Hardware progression. Level 1 preserves the original 1.0.2 hardware.
+const MOTHERBOARD_LEVELS = [
+    { level: 1, name: "BASIC ATX", cost: MOTHERBOARD_COST, incomeMultiplier: 1.00, cpuLoadMultiplier: 1.00 },
+    { level: 2, name: "GAMING ATX", cost: 15000, incomeMultiplier: 1.04, cpuLoadMultiplier: 0.97 },
+    { level: 3, name: "PRO GAMING BOARD", cost: 90000, incomeMultiplier: 1.08, cpuLoadMultiplier: 0.94 },
+    { level: 4, name: "WORKSTATION BOARD", cost: 550000, incomeMultiplier: 1.13, cpuLoadMultiplier: 0.91 },
+    { level: 5, name: "SERVER BOARD", cost: 3200000, incomeMultiplier: 1.19, cpuLoadMultiplier: 0.88 },
+    { level: 6, name: "QUANTUM BOARD", cost: 18000000, incomeMultiplier: 1.27, cpuLoadMultiplier: 0.85 },
+    { level: 7, name: "NEURAL BOARD", cost: 100000000, incomeMultiplier: 1.36, cpuLoadMultiplier: 0.82 },
+    { level: 8, name: "AI MAINFRAME", cost: 550000000, incomeMultiplier: 1.48, cpuLoadMultiplier: 0.79 },
+    { level: 9, name: "QUANTUM MAINFRAME", cost: 3000000000, incomeMultiplier: 1.62, cpuLoadMultiplier: 0.76 },
+    { level: 10, name: "SINGULARITY BOARD", cost: 18000000000, incomeMultiplier: 1.80, cpuLoadMultiplier: 0.73 }
+];
+
+const CPU_LEVELS = [
+    { level: 1, name: "BASIC CPU", cost: CPU_COST, motherboardRequirement: 1, incomeMultiplier: 1.00, loadMultiplier: 1.00, heatMultiplier: 1.00 },
+    { level: 2, name: "DUAL CORE CPU", cost: 18000, motherboardRequirement: 1, incomeMultiplier: 1.06, loadMultiplier: 0.94, heatMultiplier: 0.97 },
+    { level: 3, name: "QUAD CORE CPU", cost: 105000, motherboardRequirement: 2, incomeMultiplier: 1.13, loadMultiplier: 0.88, heatMultiplier: 0.94 },
+    { level: 4, name: "HEXA CORE CPU", cost: 600000, motherboardRequirement: 3, incomeMultiplier: 1.22, loadMultiplier: 0.82, heatMultiplier: 0.91 },
+    { level: 5, name: "OCTA CORE CPU", cost: 3500000, motherboardRequirement: 4, incomeMultiplier: 1.33, loadMultiplier: 0.76, heatMultiplier: 0.88 },
+    { level: 6, name: "RYZEN PRO CPU", cost: 20000000, motherboardRequirement: 5, incomeMultiplier: 1.47, loadMultiplier: 0.70, heatMultiplier: 0.85 },
+    { level: 7, name: "QUANTUM CPU", cost: 115000000, motherboardRequirement: 6, incomeMultiplier: 1.63, loadMultiplier: 0.64, heatMultiplier: 0.82 },
+    { level: 8, name: "NEURAL CPU", cost: 650000000, motherboardRequirement: 7, incomeMultiplier: 1.82, loadMultiplier: 0.58, heatMultiplier: 0.79 },
+    { level: 9, name: "AI CORE CPU", cost: 3700000000, motherboardRequirement: 8, incomeMultiplier: 2.03, loadMultiplier: 0.52, heatMultiplier: 0.76 },
+    { level: 10, name: "SINGULARITY CPU", cost: 21000000000, motherboardRequirement: 10, incomeMultiplier: 2.27, loadMultiplier: 0.46, heatMultiplier: 0.73 }
+];
+
+const GPU_LEVELS = [
+    { level: 1, name: "BASIC GPU", cost: GPU_COST, motherboardRequirement: 1, incomeMultiplier: 1.20 },
+    { level: 2, name: "GAMING GPU", cost: 22000, motherboardRequirement: 1, incomeMultiplier: 1.30 },
+    { level: 3, name: "RTX CLASS GPU", cost: 130000, motherboardRequirement: 2, incomeMultiplier: 1.45 },
+    { level: 4, name: "WORKSTATION GPU", cost: 750000, motherboardRequirement: 3, incomeMultiplier: 1.65 },
+    { level: 5, name: "DUAL GPU SYSTEM", cost: 4400000, motherboardRequirement: 4, incomeMultiplier: 1.90 },
+    { level: 6, name: "QUANTUM GPU", cost: 25500000, motherboardRequirement: 5, incomeMultiplier: 2.20 },
+    { level: 7, name: "NEURAL GPU", cost: 145000000, motherboardRequirement: 6, incomeMultiplier: 2.55 },
+    { level: 8, name: "AI GPU ARRAY", cost: 820000000, motherboardRequirement: 7, incomeMultiplier: 3.00 },
+    { level: 9, name: "QUANTUM AI GPU", cost: 4600000000, motherboardRequirement: 8, incomeMultiplier: 3.55 },
+    { level: 10, name: "SINGULARITY GPU", cost: 26000000000, motherboardRequirement: 10, incomeMultiplier: 4.20 }
+];
+
+const COOLING_LEVELS = [
+    { level: 1, name: "BASIC CASE FAN", cost: COOLING_COST, motherboardRequirement: 1, heatGainMultiplier: 0.75, coolingRate: 2.2, activeReduction: 20, activeDuration: 5000, activeCooldown: 15000 },
+    { level: 2, name: "DUAL CASE FAN", cost: 16000, motherboardRequirement: 1, heatGainMultiplier: 0.70, coolingRate: 2.8, activeReduction: 22, activeDuration: 5500, activeCooldown: 14500 },
+    { level: 3, name: "TOWER AIR COOLER", cost: 95000, motherboardRequirement: 2, heatGainMultiplier: 0.64, coolingRate: 3.5, activeReduction: 24, activeDuration: 6000, activeCooldown: 14000 },
+    { level: 4, name: "DUAL TOWER COOLER", cost: 550000, motherboardRequirement: 3, heatGainMultiplier: 0.58, coolingRate: 4.3, activeReduction: 26, activeDuration: 6500, activeCooldown: 13500 },
+    { level: 5, name: "LIQUID COOLING", cost: 3200000, motherboardRequirement: 4, heatGainMultiplier: 0.52, coolingRate: 5.2, activeReduction: 28, activeDuration: 7000, activeCooldown: 13000 },
+    { level: 6, name: "DUAL LIQUID COOLING", cost: 18000000, motherboardRequirement: 5, heatGainMultiplier: 0.46, coolingRate: 6.2, activeReduction: 30, activeDuration: 7500, activeCooldown: 12500 },
+    { level: 7, name: "CRYO COOLING", cost: 100000000, motherboardRequirement: 6, heatGainMultiplier: 0.40, coolingRate: 7.4, activeReduction: 32, activeDuration: 8000, activeCooldown: 12000 },
+    { level: 8, name: "QUANTUM COOLING", cost: 560000000, motherboardRequirement: 7, heatGainMultiplier: 0.34, coolingRate: 8.8, activeReduction: 35, activeDuration: 9000, activeCooldown: 11500 },
+    { level: 9, name: "NEURAL COOLING", cost: 3100000000, motherboardRequirement: 8, heatGainMultiplier: 0.28, coolingRate: 10.5, activeReduction: 38, activeDuration: 10000, activeCooldown: 11000 },
+    { level: 10, name: "SINGULARITY COOLING", cost: 17500000000, motherboardRequirement: 10, heatGainMultiplier: 0.22, coolingRate: 12.5, activeReduction: 42, activeDuration: 11000, activeCooldown: 10000 }
+];
+
+const MAX_MOTHERBOARD_LEVEL = MOTHERBOARD_LEVELS.length;
+const MAX_CPU_LEVEL = CPU_LEVELS.length;
+const MAX_GPU_LEVEL = GPU_LEVELS.length;
+const MAX_COOLING_LEVEL = COOLING_LEVELS.length;
+
+
+// ============================================
+// 1.2. RAM
+// ============================================
+
+const RAM_LEVELS = [
+    {
+        level: 1,
+        name: "OLD RAM",
+        capacity: 1000,
+        cost: 0
+    },
+    {
+        level: 2,
+        name: "RAM 2.5K",
+        capacity: 2500,
+        cost: 650
+    },
+    {
+        level: 3,
+        name: "RAM 5K",
+        capacity: 5000,
+        cost: 1800
+    },
+    {
+        level: 4,
+        name: "RAM 10K",
+        capacity: 10000,
+        cost: 5500
+    },
+    {
+        level: 5,
+        name: "RAM 20K",
+        capacity: 20000,
+        cost: 16000
+    },
+    {
+        level: 6,
+        name: "RAM 50K",
+        capacity: 50000,
+        cost: 50000
+    },
+    {
+        level: 7,
+        name: "RAM 100K",
+        capacity: 100000,
+        cost: 150000
+    },
+    {
+        level: 8,
+        name: "RAM 250K",
+        capacity: 250000,
+        cost: 450000
+    },
+    {
+        level: 9,
+        name: "RAM 500K",
+        capacity: 500000,
+        cost: 1300000
+    },
+    {
+        level: 10,
+        name: "RAM 1M",
+        capacity: 1000000,
+        cost: 3800000
+    },
+    {
+        level: 11,
+        name: "RAM 2.5M",
+        capacity: 2500000,
+        cost: 11000000
+    },
+    {
+        level: 12,
+        name: "RAM 5M",
+        capacity: 5000000,
+        cost: 32000000
+    },
+    {
+        level: 13,
+        name: "RAM 10M",
+        capacity: 10000000,
+        cost: 90000000
+    },
+    {
+        level: 14,
+        name: "RAM 25M",
+        capacity: 25000000,
+        cost: 250000000
+    },
+    {
+        level: 15,
+        name: "RAM 50M",
+        capacity: 50000000,
+        cost: 700000000
+    },
+    {
+        level: 16,
+        name: "RAM 100M",
+        capacity: 100000000,
+        cost: 1900000000
+    },
+    {
+        level: 17,
+        name: "RAM 250M",
+        capacity: 250000000,
+        cost: 5200000000
+    },
+    {
+        level: 18,
+        name: "RAM 500M",
+        capacity: 500000000,
+        cost: 14000000000
+    },
+    {
+        level: 19,
+        name: "RAM 1B",
+        capacity: 1000000000,
+        cost: 38000000000
+    }
+];
+
+const MAX_RAM_LEVEL = RAM_LEVELS.length;
+
+
+// ============================================
+// 1.3. SSD / HDD
+// ============================================
+
+const STORAGE_LEVELS = [
+    {
+        level: 0,
+        name: "NO STORAGE",
+        multiplier: 1.00,
+        cost: 0
+    },
+    {
+        level: 1,
+        name: "HDD 128GB",
+        multiplier: 1.10,
+        cost: 500
+    },
+    {
+        level: 2,
+        name: "HDD 256GB",
+        multiplier: 1.30,
+        cost: 1500
+    },
+    {
+        level: 3,
+        name: "SSD 512GB",
+        multiplier: 1.60,
+        cost: 4500
+    },
+    {
+        level: 4,
+        name: "SSD 1TB",
+        multiplier: 2.00,
+        cost: 12000
+    },
+    {
+        level: 5,
+        name: "SSD 2TB",
+        multiplier: 2.50,
+        cost: 35000
+    },
+    {
+        level: 6,
+        name: "SSD 4TB",
+        multiplier: 3.50,
+        cost: 100000
+    },
+    {
+        level: 7,
+        name: "SSD 8TB",
+        multiplier: 5.00,
+        cost: 300000
+    },
+    {
+        level: 8,
+        name: "SSD 16TB",
+        multiplier: 7.50,
+        cost: 900000
+    },
+    {
+        level: 9,
+        name: "SSD 32TB",
+        multiplier: 10.00,
+        cost: 2500000
+    },
+    {
+        level: 10,
+        name: "SSD 64TB",
+        multiplier: 15.00,
+        cost: 7000000
+    },
+    {
+        level: 11,
+        name: "SSD 128TB",
+        multiplier: 20.00,
+        cost: 20000000
+    },
+    {
+        level: 12,
+        name: "SSD 256TB",
+        multiplier: 30.00,
+        cost: 60000000
+    },
+    {
+        level: 13,
+        name: "QUANTUM SSD 1PB",
+        multiplier: 50.00,
+        cost: 180000000
+    },
+    {
+        level: 14,
+        name: "QUANTUM SSD 2PB",
+        multiplier: 75.00,
+        cost: 550000000
+    },
+    {
+        level: 15,
+        name: "QUANTUM SSD 4PB",
+        multiplier: 100.00,
+        cost: 1600000000
+    }
+];
+
+const MAX_STORAGE_LEVEL = STORAGE_LEVELS.length - 1;
 
 
 // ============================================
@@ -75,9 +406,22 @@ const UPGRADES = [
     { cost: 7500, power: 21 },
     { cost: 18000, power: 34 },
     { cost: 40000, power: 55 },
-    { cost: 90000, power: 85 },
-    { cost: 180000, power: 130 },
-    { cost: 350000, power: 200 }
+    { cost: 100000, power: 85 },
+    { cost: 250000, power: 130 },
+    { cost: 600000, power: 200 },
+    { cost: 1400000, power: 300 },
+    { cost: 3200000, power: 450 },
+    { cost: 7200000, power: 700 },
+    { cost: 16000000, power: 1100 },
+    { cost: 35000000, power: 1800 },
+    { cost: 75000000, power: 3000 },
+    { cost: 160000000, power: 5000 },
+    { cost: 340000000, power: 8500 },
+    { cost: 720000000, power: 14000 },
+    { cost: 1500000000, power: 25000 },
+    { cost: 3100000000, power: 50000 },
+    { cost: 6500000000, power: 100000 },
+    { cost: 13000000000, power: 200000 }
 ];
 
 
@@ -85,25 +429,17 @@ const UPGRADES = [
 // 3. ДЕРЕВО ПРОКАЧКИ
 // ============================================
 
-const BRANCH_RESET_COST = 100000;
+const BRANCH_RESET_COST = 25000000;
 const BRANCH_LEVELS = 10;
 
 const SPEED_BRANCH_COOLDOWNS = [
-    95, 92, 90, 88, 86,
-    84, 83, 82, 81, 80
+    45, 43, 41, 39, 37,
+    35, 33, 31, 28, 25
 ];
 
 const SPEED_BRANCH_COSTS = [
-    250,
-    500,
-    1000,
-    2200,
-    4500,
-    8500,
-    15000,
-    26000,
-    43000,
-    70000
+    250, 1200, 5500, 25000, 110000,
+    480000, 2100000, 9000000, 38000000, 160000000
 ];
 
 const POWER_BRANCH_MULTIPLIERS = [
@@ -112,16 +448,8 @@ const POWER_BRANCH_MULTIPLIERS = [
 ];
 
 const POWER_BRANCH_COSTS = [
-    400,
-    1000,
-    2500,
-    6000,
-    14000,
-    32000,
-    70000,
-    150000,
-    320000,
-    650000
+    400, 1800, 8000, 35000, 150000,
+    650000, 2800000, 12000000, 50000000, 200000000
 ];
 
 const BRANCH_POSITIONS = {
@@ -213,6 +541,299 @@ const MUSIC_BASS = [
 
 const $ = id => document.getElementById(id);
 
+
+// ============================================
+// 5.1. АВТОМАТИЧЕСКАЯ ПОДГОТОВКА CPU HTML
+// ============================================
+
+function ensureCpuMarkup() {
+    const computerPanel = $("computer-panel");
+
+    if (!computerPanel) return;
+
+    const statGrid = computerPanel.querySelector(
+        ".computer-stat-grid"
+    );
+
+    if (statGrid && !$("cpu-usage")) {
+        const stat = document.createElement("div");
+
+        stat.className = "computer-stat";
+
+        const label = document.createElement("span");
+        label.textContent = "CPU LOAD";
+
+        const value = document.createElement("strong");
+        value.id = "cpu-usage";
+        value.textContent = "0%";
+
+        stat.append(label, value);
+        statGrid.appendChild(stat);
+    }
+
+    const ramBar = $("ram-storage-fill");
+
+    if (ramBar && !$("cpu-load-fill")) {
+        const bar = document.createElement("div");
+
+        bar.className = "ram-storage-bar cpu-usage-bar";
+        bar.style.marginTop = "10px";
+
+        const fill = document.createElement("div");
+
+        fill.id = "cpu-load-fill";
+        fill.style.width = "0%";
+        fill.style.height = "100%";
+        fill.style.borderRadius = "inherit";
+        fill.style.background =
+            "linear-gradient(90deg, #31b95e, #9affb4)";
+        fill.style.transition =
+            "width .25s ease, background .25s ease";
+
+        bar.appendChild(fill);
+
+        const status = document.createElement("p");
+
+        status.id = "cpu-status-message";
+        status.className = "computer-status-message";
+        status.textContent = "CPU работает нормально.";
+
+        ramBar.parentElement.insertAdjacentElement(
+            "afterend",
+            bar
+        );
+
+        bar.insertAdjacentElement(
+            "afterend",
+            status
+        );
+    }
+
+    // Перемещаем кнопку вируса внутрь CPU.
+    // Поэтому отдельная правка HTML не требуется.
+
+    const virusTarget = $("virus-target");
+    const cpuSlot = $("pc-cpu");
+
+    if (
+        virusTarget &&
+        cpuSlot &&
+        virusTarget.parentElement !== cpuSlot
+    ) {
+        cpuSlot.appendChild(virusTarget);
+    }
+
+    if (virusTarget) {
+        virusTarget.style.position = "absolute";
+        virusTarget.style.left = "50%";
+        virusTarget.style.top = "50%";
+        virusTarget.style.width = "calc(100% - 20px)";
+        virusTarget.style.transform = "translate(-50%, -50%)";
+        virusTarget.style.zIndex = "10";
+        virusTarget.style.pointerEvents = "auto";
+    }
+
+    const warning = computerPanel.ownerDocument.querySelector(
+        ".virus-warning p"
+    );
+
+    if (warning) {
+        warning.textContent =
+            "OPEN MY COMPUTER AND REMOVE THE VIRUS";
+    }
+}
+
+function ensureHardwareMarkup() {
+    const computerPanel = $("computer-panel");
+    const partsShopPanel = $("parts-shop-panel");
+
+    if (!computerPanel || !partsShopPanel) return;
+
+    // Temperature monitor is inserted into MY COMPUTER.
+    if (!$('temperature-panel')) {
+        const ramBar = $('ram-storage-fill');
+        const computerStatus = $('computer-status-message');
+
+        if (ramBar && computerStatus) {
+            const panel = document.createElement('section');
+            panel.id = 'temperature-panel';
+            panel.className = 'temperature-panel';
+            panel.innerHTML = `
+                <div class="temperature-heading">
+                    <span>PC TEMPERATURE</span>
+                    <strong id="temperature-value">35°C</strong>
+                </div>
+                <div class="temperature-track">
+                    <div id="temperature-fill"></div>
+                </div>
+                <p id="temperature-status-message">
+                    Установи CPU, чтобы включить монитор температуры.
+                </p>
+            `;
+
+            ramBar.parentElement.insertAdjacentElement('afterend', panel);
+
+            const coolingButton = document.createElement('button');
+            coolingButton.id = 'activate-cooling';
+            coolingButton.type = 'button';
+            coolingButton.className = 'computer-shop-button cooling-action-button';
+            coolingButton.textContent = 'ACTIVATE TURBO COOLING —20°C';
+            coolingButton.hidden = true;
+
+            panel.insertAdjacentElement('afterend', coolingButton);
+        }
+    }
+
+    // Replace the existing GPU and Cooling placeholders in the shop.
+    const lockedCards = Array.from(
+        partsShopPanel.querySelectorAll('.upgrade-card.hardware-locked')
+    );
+
+    if (!$('buy-gpu') && lockedCards[0]) {
+        lockedCards[0].className = 'upgrade-card gpu-shop-card';
+        lockedCards[0].innerHTML = `
+            <div class="card-title-row">
+                <h3>GPU — GRAPHICS CARD</h3>
+                <span id="gpu-level" class="level-chip">LOCKED</span>
+            </div>
+            <p>Install and upgrade graphics cards to multiply all CODE income.</p>
+            <p>Next GPU: <strong id="gpu-shop-name">BASIC GPU</strong></p>
+            <p>Income multiplier: <strong id="gpu-shop-effect">×1.20</strong></p>
+            <p>Next upgrade cost: <strong id="gpu-cost">3,200 CODE</strong></p>
+            <button id="buy-gpu" type="button" disabled>INSTALL BASIC GPU — 3,200 CODE</button>
+            <p id="gpu-shop-message">LOCKED: install the motherboard and CPU first.</p>
+        `;
+    }
+
+    if (!$('buy-cooling') && lockedCards[1]) {
+        lockedCards[1].className = 'upgrade-card cooling-shop-card';
+        lockedCards[1].innerHTML = `
+            <div class="card-title-row">
+                <h3>COOLING — CASE FAN</h3>
+                <span id="cooling-level" class="level-chip">LOCKED</span>
+            </div>
+            <p>Upgrade fans, air coolers, liquid systems and experimental cooling.</p>
+            <p>Next system: <strong id="cooling-shop-name">BASIC CASE FAN</strong></p>
+            <p>Heat control: <strong id="cooling-shop-effect">-25% heat gain</strong></p>
+            <p>Next upgrade cost: <strong id="cooling-cost">2,600 CODE</strong></p>
+            <button id="buy-cooling" type="button" disabled>INSTALL BASIC CASE FAN — 2,600 CODE</button>
+            <p id="cooling-shop-message">LOCKED: install the motherboard and CPU first.</p>
+        `;
+    }
+
+    // Add only the styles required by the new mechanics.
+    if (!$('hc-hardware-dynamic-styles')) {
+        const style = document.createElement('style');
+        style.id = 'hc-hardware-dynamic-styles';
+        style.textContent = `
+            .temperature-panel {
+                padding: 12px 13px;
+                margin-top: 13px;
+                border: 1px solid #485156;
+                border-radius: 7px;
+                background: linear-gradient(145deg, #252c30, #14191c);
+                box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 3px 8px rgba(0,0,0,.2);
+                transition: border-color .2s ease, box-shadow .2s ease;
+            }
+            .temperature-heading {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+            }
+            .temperature-heading span {
+                color: #a0aaae;
+                font: 700 9px Consolas, monospace;
+                letter-spacing: .12em;
+            }
+            .temperature-heading strong {
+                color: #b4d2bb;
+                font: 800 15px Consolas, monospace;
+                font-variant-numeric: tabular-nums;
+            }
+            .temperature-track {
+                width: 100%;
+                height: 9px;
+                margin-top: 9px;
+                overflow: hidden;
+                border: 1px solid #596367;
+                border-radius: 3px;
+                background: #090c0e;
+            }
+            #temperature-fill {
+                width: 35%;
+                height: 100%;
+                border-radius: 2px;
+                background: linear-gradient(90deg, #42895a, #9bd5a9);
+                transition: width .25s ease, background .25s ease;
+            }
+            #temperature-status-message {
+                min-height: 15px;
+                margin: 8px 0 0;
+                color: #aebdb2;
+                font-size: 10px;
+                line-height: 1.45;
+            }
+            .temperature-panel.is-warm { border-color: rgba(209,174,88,.55); }
+            .temperature-panel.is-warm .temperature-heading strong { color: #f0d47a; }
+            .temperature-panel.is-hot {
+                border-color: rgba(216,139,65,.72);
+                box-shadow: inset 0 0 18px rgba(216,139,65,.06), 0 0 12px rgba(216,139,65,.07);
+            }
+            .temperature-panel.is-hot .temperature-heading strong { color: #ffb568; }
+            .temperature-panel.is-critical {
+                border-color: rgba(222,78,83,.82);
+                box-shadow: inset 0 0 18px rgba(222,78,83,.08), 0 0 14px rgba(222,78,83,.12);
+            }
+            .temperature-panel.is-critical .temperature-heading strong { color: #ff7279; }
+            .cooling-action-button { margin-top: 10px; }
+            .cooling-action-button:disabled {
+                opacity: .58;
+                color: #c4cfca;
+                border-color: #596367;
+                background: linear-gradient(180deg, #424c51, #2c3438);
+                cursor: not-allowed;
+            }
+            .gpu-shop-card { border-color: rgba(111,157,191,.30); }
+            .gpu-shop-card h3 { color: #b9d8ec; }
+            .gpu-shop-card .level-chip {
+                color: #b9d8ec;
+                border-color: rgba(111,157,191,.32);
+                background: rgba(71,125,165,.10);
+            }
+            .cooling-shop-card { border-color: rgba(151,168,158,.28); }
+            .cooling-shop-card h3 { color: #c2cec6; }
+            .pc-slot.installed .gpu-core {
+                border-color: #8c989d;
+                background:
+                    radial-gradient(circle at 25% 50%, #111719 0 10px, #aeb6b8 10.5px 12px, #384145 13px 16px, transparent 17px),
+                    radial-gradient(circle at 75% 50%, #111719 0 10px, #aeb6b8 10.5px 12px, #384145 13px 16px, transparent 17px),
+                    linear-gradient(180deg, #687378, #252d31 55%, #0b0f11);
+                box-shadow: 0 3px 6px #050707, inset 0 1px 0 rgba(255,255,255,.18);
+            }
+            .pc-slot.installed .cooling-fan {
+                opacity: 1;
+                filter: none;
+                animation: pc-fan-spin 1.35s linear infinite;
+            }
+            .pc-slot.missing .cooling-fan { animation: none; }
+            @media (max-width: 700px) {
+                .temperature-panel { padding: 10px; }
+                #temperature-status-message { font-size: 9px; }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+}
+
+ensureCpuMarkup();
+ensureHardwareMarkup();
+
+
+// ============================================
+// 5.2. ОБЪЕКТ HTML-ЭЛЕМЕНТОВ
+// ============================================
+
 const el = {
     authScreen: $("auth-screen"),
     gameContainer: $("game-container"),
@@ -238,6 +859,7 @@ const el = {
 
     codeCounter: $("code-counter"),
     totalEarned: $("total-earned"),
+    rewardBankBalance: $("reward-bank-balance"),
     counter: document.querySelector(".counter"),
     codeButton: $("code-button"),
 
@@ -302,10 +924,6 @@ const el = {
     digitalScreenUpgradeCost: $("digital-screen-upgrade-cost"),
     digitalScreenCostRow: $("digital-screen-cost-row"),
 
-    buyClicker: $("buy-auto-clicker"),
-    toggleClicker: $("toggle-auto-clicker"),
-    clickerMessage: $("auto-clicker-message"),
-
     buyDouble: $("buy-double-code"),
     useDouble: $("use-double-code"),
     doubleInventory: $("double-inventory"),
@@ -332,12 +950,123 @@ const el = {
 
     virusOverlay: $("virus-overlay"),
     virusTarget: $("virus-target"),
-    virusProgress: $("virus-progress")
+    virusProgress: $("virus-progress"),
+
+    // COMPUTER
+    openComputer: $("open-computer"),
+    closeComputer: $("close-computer"),
+    computerPanel: $("computer-panel"),
+
+    // COMPONENT SHOP
+    openPartsShop: $("open-parts-shop"),
+    closePartsShop: $("close-parts-shop"),
+    partsShopPanel: $("parts-shop-panel"),
+
+    // RAM
+    buyRamUpgrade: $("buy-ram-upgrade"),
+    ramComputerLevel: $("ram-computer-level"),
+    ramCapacity: $("ram-capacity"),
+    ramUsed: $("ram-used"),
+    ramFree: $("ram-free"),
+    ramStorageFill: $("ram-storage-fill"),
+    computerStatusMessage: $("computer-status-message"),
+
+    ramSlotName: $("ram-slot-name"),
+    ramSlotCapacity: $("ram-slot-capacity"),
+
+    // RAM SHOP
+    ramShopLevel: $("ram-level"),
+    ramShopCurrent: $("ram-shop-current"),
+    ramShopNext: $("ram-shop-next"),
+    ramShopCost: $("ram-upgrade-cost"),
+    ramShopMessage: $("ram-shop-message"),
+
+    // STORAGE SHOP
+    storageUpgradeButton: $("buy-storage-upgrade"),
+    storageShopLevel: $("storage-level"),
+    storageShopCurrent: $("storage-current"),
+    storageShopNext: $("storage-next"),
+    storageShopMultiplier: $("storage-multiplier"),
+    storageShopCost: $("storage-cost"),
+    storageShopMessage: $("storage-shop-message"),
+
+    // STORAGE SLOT
+    storageSlotName: $("storage-slot-name"),
+    storageSlotMultiplier: $("storage-slot-multiplier"),
+
+    // CPU
+    cpuUsage: $("cpu-usage"),
+    cpuLoadFill: $("cpu-load-fill"),
+    cpuStatusMessage: $("cpu-status-message"),
+
+    // MOTHERBOARD SHOP
+    buyMotherboard: $("buy-motherboard"),
+    motherboardLevel: $("motherboard-level"),
+    motherboardCost: $("motherboard-cost"),
+    motherboardShopMessage: $("motherboard-shop-message"),
+
+    // CPU SHOP
+    buyCpu: $("buy-cpu"),
+    cpuLevel: $("cpu-level"),
+    cpuShopName: $("cpu-shop-name"),
+    cpuCost: $("cpu-cost"),
+    cpuShopMessage: $("cpu-shop-message"),
+
+    // GPU SHOP
+    buyGpu: $("buy-gpu"),
+    gpuLevel: $("gpu-level"),
+    gpuCost: $("gpu-cost"),
+    gpuShopMessage: $("gpu-shop-message"),
+
+    // COOLING SHOP
+    buyCooling: $("buy-cooling"),
+    coolingLevel: $("cooling-level"),
+    coolingCost: $("cooling-cost"),
+    coolingShopMessage: $("cooling-shop-message"),
+
+    // TEMPERATURE
+    temperatureValue: $("temperature-value"),
+    temperatureFill: $("temperature-fill"),
+    temperatureStatusMessage: $("temperature-status-message"),
+    activateCooling: $("activate-cooling")
 };
 
 
 // ============================================
-// 6. ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ
+// 6. УДАЛЕНИЕ СТАРОГО AUTO CLICKER
+// ============================================
+
+function removeAutoClickerMarkup() {
+    const button = $("buy-auto-clicker");
+
+    if (button) {
+        const card = button.closest(
+            ".shop-card, .shop-item, .upgrade-card, .shop-upgrade, article"
+        );
+
+        if (card) {
+            card.remove();
+        } else {
+            button.remove();
+        }
+    }
+
+    const toggle = $("toggle-auto-clicker");
+
+    if (toggle) {
+        toggle.remove();
+    }
+
+    const message = $("auto-clicker-message");
+
+    if (message) {
+        message.remove();
+    }
+}
+
+
+// ============================================
+// 7. ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ
 // ============================================
 
 let accounts = {};
@@ -347,7 +1076,6 @@ let state = null;
 let lastManualClick = 0;
 
 let generatorAccumulator = 0;
-let clickerAccumulator = 0;
 
 let gameLoopTimer = null;
 let renderTimer = null;
@@ -355,9 +1083,7 @@ let messageTimer = null;
 
 let virusActive = false;
 let virusHits = 0;
-let virusHitsRequired = 0;
 let virusTimer = null;
-let virusNextSpawnAt = 0;
 
 let virusAlarmInterval = null;
 let lastTypingSoundAt = 0;
@@ -387,14 +1113,18 @@ let branchLineElements = {
     power: []
 };
 
+let ramFullMessageShown = false;
+
 
 // ============================================
-// 7. НАЧАЛЬНОЕ СОСТОЯНИЕ
+// 8. НАЧАЛЬНОЕ СОСТОЯНИЕ
 // ============================================
 
 function defaultState() {
     return {
         balance: STARTING_BALANCE,
+        rewardBank: 0,
+        lastWeeklyReward: null,
 
         totalEarned: 0,
         weeklyEarned: 0,
@@ -405,9 +1135,6 @@ function defaultState() {
         autoGeneratorPurchased: false,
         autoGeneratorActive: false,
         digitalScreenLevel: 0,
-
-        autoClickerPurchased: false,
-        autoClickerActive: false,
 
         doublePotions: 0,
         speedPotions: 0,
@@ -422,13 +1149,31 @@ function defaultState() {
         branchPath: null,
         branchLevel: 0,
         branchResets: 0,
-        branchFreeUpgrades: 0
+        branchFreeUpgrades: 0,
+
+        ramLevel: 1,
+        storageLevel: 0,
+
+        motherboardLevel: 0,
+        cpuLevel: 0,
+        gpuLevel: 0,
+        coolingLevel: 0,
+
+        motherboardInstalled: false,
+        cpuInstalled: false,
+        cpuLoad: 0,
+
+        gpuInstalled: false,
+        coolingInstalled: false,
+        temperature: STARTING_TEMPERATURE,
+        coolingBoostEndsAt: null,
+        coolingCooldownEndsAt: null
     };
 }
 
 
 // ============================================
-// 8. ОБЩИЕ ФУНКЦИИ
+// 9. ОБЩИЕ ФУНКЦИИ
 // ============================================
 
 function normalizeUsername(value) {
@@ -492,9 +1237,1221 @@ function showMessage(message) {
     }, 3000);
 }
 
+function setText(element, value) {
+    if (element) {
+        element.textContent = value;
+    }
+}
+
 
 // ============================================
-// 9. LOCAL STORAGE
+// 10. RAM И STORAGE — ХАРАКТЕРИСТИКИ
+// ============================================
+
+function getRamLevel() {
+    if (!state) return 1;
+
+    const level = Number(state.ramLevel);
+
+    if (!Number.isInteger(level)) {
+        return 1;
+    }
+
+    return Math.min(
+        MAX_RAM_LEVEL,
+        Math.max(1, level)
+    );
+}
+
+function getRamData() {
+    return RAM_LEVELS[getRamLevel() - 1];
+}
+
+function getStorageLevel() {
+    if (!state) return 0;
+
+    const level = Number(state.storageLevel);
+
+    if (!Number.isInteger(level)) {
+        return 0;
+    }
+
+    return Math.min(
+        MAX_STORAGE_LEVEL,
+        Math.max(0, level)
+    );
+}
+
+function getStorageData() {
+    return STORAGE_LEVELS[getStorageLevel()];
+}
+
+function getStorageMultiplier() {
+    return getStorageData().multiplier;
+}
+
+function readComponentLevel(field, maxLevel, legacyField) {
+    if (!state) return 0;
+
+    const value = Number(state[field]);
+    if (Number.isInteger(value) && value >= 0) {
+        return Math.min(maxLevel, value);
+    }
+
+    return state[legacyField] === true ? 1 : 0;
+}
+
+function getMotherboardLevel() {
+    return readComponentLevel("motherboardLevel", MAX_MOTHERBOARD_LEVEL, "motherboardInstalled");
+}
+
+function getCpuLevel() {
+    return readComponentLevel("cpuLevel", MAX_CPU_LEVEL, "cpuInstalled");
+}
+
+function getGpuLevel() {
+    return readComponentLevel("gpuLevel", MAX_GPU_LEVEL, "gpuInstalled");
+}
+
+function getCoolingLevel() {
+    return readComponentLevel("coolingLevel", MAX_COOLING_LEVEL, "coolingInstalled");
+}
+
+function getMotherboardData() {
+    return MOTHERBOARD_LEVELS[getMotherboardLevel() - 1] || null;
+}
+
+function getCpuData() {
+    return CPU_LEVELS[getCpuLevel() - 1] || null;
+}
+
+function getGpuData() {
+    return GPU_LEVELS[getGpuLevel() - 1] || null;
+}
+
+function getCoolingData() {
+    return COOLING_LEVELS[getCoolingLevel() - 1] || null;
+}
+
+function getNextComponentLevel(levels, currentLevel) {
+    return levels[currentLevel] || null;
+}
+
+function hasMotherboard() {
+    return Boolean(state && getMotherboardLevel() > 0);
+}
+
+function hasCpu() {
+    return Boolean(state && getCpuLevel() > 0 && hasMotherboard());
+}
+
+function hasGpu() {
+    return Boolean(state && getGpuLevel() > 0 && hasCpu());
+}
+
+function hasCooling() {
+    return Boolean(state && getCoolingLevel() > 0 && hasCpu());
+}
+
+function getGpuIncomeMultiplier() {
+    return hasGpu() ? getGpuData().incomeMultiplier : 1;
+}
+
+function getMotherboardIncomeMultiplier() {
+    return hasMotherboard() ? getMotherboardData().incomeMultiplier : 1;
+}
+
+function getCpuIncomeMultiplier() {
+    return hasCpu() ? getCpuData().incomeMultiplier : 1;
+}
+
+function getCpuLoadMultiplier() {
+    if (!hasCpu()) return 1;
+    return getCpuData().loadMultiplier * getMotherboardData().cpuLoadMultiplier;
+}
+
+function getCpuHeatMultiplier() {
+    return hasCpu() ? getCpuData().heatMultiplier : 1;
+}
+
+function getCoolingHeatGainMultiplier() {
+    return hasCooling() ? getCoolingData().heatGainMultiplier : 1;
+}
+
+function getTemperatureIncomeMultiplier() {
+    if (!state || !hasCpu()) return 1;
+
+    const temperature = Number(state.temperature) || STARTING_TEMPERATURE;
+
+    if (temperature >= TEMPERATURE_CRITICAL) {
+        return CRITICAL_INCOME_MULTIPLIER;
+    }
+
+    if (temperature >= TEMPERATURE_HOT) {
+        return HOT_INCOME_MULTIPLIER;
+    }
+
+    if (temperature >= TEMPERATURE_WARM) {
+        return WARM_INCOME_MULTIPLIER;
+    }
+
+    return 1;
+}
+
+function getRamCapacity() {
+    return roundNumber(
+        getRamData().capacity * getStorageMultiplier()
+    );
+}
+
+function getRamFree() {
+    if (!state) return 0;
+
+    return Math.max(
+        0,
+        roundNumber(getRamCapacity() - state.balance)
+    );
+}
+
+function isRamFull() {
+    return getRamFree() <= 0;
+}
+
+function getNextRamLevel() {
+    if (!state) return null;
+
+    const nextLevel = getRamLevel() + 1;
+
+    if (nextLevel > MAX_RAM_LEVEL) {
+        return null;
+    }
+
+    return RAM_LEVELS[nextLevel - 1];
+}
+
+function getNextStorageLevel() {
+    if (!state) return null;
+
+    const nextLevel = getStorageLevel() + 1;
+
+    if (nextLevel > MAX_STORAGE_LEVEL) {
+        return null;
+    }
+
+    return STORAGE_LEVELS[nextLevel];
+}
+
+
+// ============================================
+// 11. ПОКУПКА RAM
+// ============================================
+
+function buyRamUpgrade() {
+    if (!state) return;
+
+    const nextRam = getNextRamLevel();
+
+    if (!nextRam) {
+        showMessage(
+            "RAM уже прокачана до максимального уровня."
+        );
+
+        return;
+    }
+
+    if (getWalletBalance() < nextRam.cost) {
+        const missing = nextRam.cost - getWalletBalance();
+
+        showMessage(
+            `Не хватает ${formatNumber(missing)} CODE.`
+        );
+
+        return;
+    }
+
+    if (!spend(nextRam.cost)) return;
+
+    state.ramLevel = nextRam.level;
+
+    ramFullMessageShown = false;
+
+    render();
+    saveGame();
+
+    showMessage(
+        `RAM обновлена! Новая вместимость: ${formatNumber(getRamCapacity())} CODE.`
+    );
+}
+
+
+// ============================================
+// 12. ПОКУПКА SSD / HDD
+// ============================================
+
+function buyStorageUpgrade() {
+    if (!state) return;
+
+    const nextStorage = getNextStorageLevel();
+
+    if (!nextStorage) {
+        showMessage(
+            "Накопитель уже достиг максимального уровня."
+        );
+
+        return;
+    }
+
+    if (getWalletBalance() < nextStorage.cost) {
+        const missing = nextStorage.cost - getWalletBalance();
+
+        showMessage(
+            `Не хватает ${formatNumber(missing)} CODE.`
+        );
+
+        return;
+    }
+
+    if (!spend(nextStorage.cost)) return;
+
+    state.storageLevel = nextStorage.level;
+
+    ramFullMessageShown = false;
+
+    render();
+    saveGame();
+
+    showMessage(
+        `${nextStorage.name} установлен! Вместимость RAM увеличена до ${formatNumber(getRamCapacity())} CODE.`
+    );
+}
+
+
+// ============================================
+// 12.1. УСТАНОВКА MOTHERBOARD
+// ============================================
+
+function buyMotherboard() {
+    if (!state) return;
+
+    const next = getNextComponentLevel(MOTHERBOARD_LEVELS, getMotherboardLevel());
+    if (!next) {
+        showMessage("Материнская плата достигла максимального уровня.");
+        return;
+    }
+
+    if (getWalletBalance() < next.cost) {
+        showMessage(`Не хватает ${formatNumber(next.cost - getWalletBalance())} CODE для ${next.name}.`);
+        return;
+    }
+
+    if (!spend(next.cost)) return;
+
+    state.motherboardLevel = next.level;
+    state.motherboardInstalled = true;
+
+    render();
+    saveGame();
+    showMessage(`${next.name} установлена! Бонус дохода ×${next.incomeMultiplier.toFixed(2)}.`);
+}
+
+
+// ============================================
+// 12.2. CPU — ПОКУПКА И ПРОКАЧКА
+// ============================================
+
+function buyCpu() {
+    if (!state) return;
+
+    if (!hasMotherboard()) {
+        showMessage("Сначала установи материнскую плату.");
+        return;
+    }
+
+    const next = getNextComponentLevel(CPU_LEVELS, getCpuLevel());
+    if (!next) {
+        showMessage("CPU достиг максимального уровня.");
+        return;
+    }
+
+    if (getMotherboardLevel() < next.motherboardRequirement) {
+        showMessage(`Для ${next.name} нужна материнская плата уровня ${next.motherboardRequirement}.`);
+        return;
+    }
+
+    if (getWalletBalance() < next.cost) {
+        showMessage(`Не хватает ${formatNumber(next.cost - getWalletBalance())} CODE для ${next.name}.`);
+        return;
+    }
+
+    if (!spend(next.cost)) return;
+
+    const isFirstCpu = getCpuLevel() === 0;
+    state.cpuLevel = next.level;
+    state.cpuInstalled = true;
+
+    if (isFirstCpu) {
+        state.cpuLoad = 0;
+        state.temperature = Math.max(MIN_TEMPERATURE, Number(state.temperature) || STARTING_TEMPERATURE);
+    }
+
+    render();
+    saveGame();
+    showMessage(`${next.name} установлен! Множитель дохода CPU ×${next.incomeMultiplier.toFixed(2)}.`);
+}
+
+
+// ============================================
+// 12.3. GPU — ПОКУПКА И ПРОКАЧКА
+// ============================================
+
+function buyGpu() {
+    if (!state) return;
+
+    if (!hasCpu()) {
+        showMessage("Для установки GPU сначала нужны MOTHERBOARD и CPU.");
+        return;
+    }
+
+    const next = getNextComponentLevel(GPU_LEVELS, getGpuLevel());
+    if (!next) {
+        showMessage("GPU достиг максимального уровня.");
+        return;
+    }
+
+    if (getMotherboardLevel() < next.motherboardRequirement) {
+        showMessage(`Для ${next.name} нужна материнская плата уровня ${next.motherboardRequirement}.`);
+        return;
+    }
+
+    if (getWalletBalance() < next.cost) {
+        showMessage(`Не хватает ${formatNumber(next.cost - getWalletBalance())} CODE для ${next.name}.`);
+        return;
+    }
+
+    if (!spend(next.cost)) return;
+
+    state.gpuLevel = next.level;
+    state.gpuInstalled = true;
+
+    render();
+    saveGame();
+    showMessage(`${next.name} установлена! Общий GPU-множитель ×${next.incomeMultiplier.toFixed(2)}.`);
+}
+
+
+// ============================================
+// 12.4. COOLING — ПОКУПКА И ПРОКАЧКА
+// ============================================
+
+function buyCooling() {
+    if (!state) return;
+
+    if (!hasCpu()) {
+        showMessage("Для установки охлаждения сначала нужны MOTHERBOARD и CPU.");
+        return;
+    }
+
+    const next = getNextComponentLevel(COOLING_LEVELS, getCoolingLevel());
+    if (!next) {
+        showMessage("Система охлаждения достигла максимального уровня.");
+        return;
+    }
+
+    if (getMotherboardLevel() < next.motherboardRequirement) {
+        showMessage(`Для ${next.name} нужна материнская плата уровня ${next.motherboardRequirement}.`);
+        return;
+    }
+
+    if (getWalletBalance() < next.cost) {
+        showMessage(`Не хватает ${formatNumber(next.cost - getWalletBalance())} CODE для ${next.name}.`);
+        return;
+    }
+
+    if (!spend(next.cost)) return;
+
+    state.coolingLevel = next.level;
+    state.coolingInstalled = true;
+
+    render();
+    saveGame();
+    showMessage(`${next.name} установлена! Охлаждение усилено до ${next.coolingRate}°C/сек.`);
+}
+
+
+// ============================================
+// 12.5. АКТИВНОЕ ОХЛАЖДЕНИЕ
+// ============================================
+
+function activateCooling() {
+    if (!state || !hasCooling()) return;
+
+    const now = Date.now();
+    const cooldownRemaining =
+        (Number(state.coolingCooldownEndsAt) || 0) - now;
+
+    if (cooldownRemaining > 0) {
+        showMessage(
+            `Активное охлаждение перезаряжается: ${Math.ceil(cooldownRemaining / 1000)} сек.`
+        );
+        return;
+    }
+
+    const cooling = getCoolingData();
+
+    state.temperature = Math.max(
+        MIN_TEMPERATURE,
+        (Number(state.temperature) || STARTING_TEMPERATURE) - cooling.activeReduction
+    );
+
+    state.coolingBoostEndsAt = now + cooling.activeDuration;
+    state.coolingCooldownEndsAt = now + cooling.activeCooldown;
+
+    render();
+    saveGame();
+
+    playToggleSound();
+    showMessage(`TURBO COOLING: -${cooling.activeReduction}°C и усиленное охлаждение на ${cooling.activeDuration / 1000} сек.!`);
+}
+
+
+// ============================================
+// 13. ОБНОВЛЕНИЕ КОМПЬЮТЕРА
+// ============================================
+
+function renderComputer() {
+    if (!state) return;
+
+    const ram = getRamData();
+    const storage = getStorageData();
+
+    const baseCapacity = ram.capacity;
+    const multiplier = getStorageMultiplier();
+    const capacity = getRamCapacity();
+
+    const used = state.balance;
+    const free = getRamFree();
+
+    const percentage = Math.min(
+        100,
+        Math.max(0, (used / capacity) * 100)
+    );
+
+    const nextRam = getNextRamLevel();
+    const nextStorage = getNextStorageLevel();
+
+    // RAM INFORMATION
+
+    setText(
+        el.ramComputerLevel,
+        `${ram.level} / ${MAX_RAM_LEVEL}`
+    );
+
+    setText(
+        el.ramCapacity,
+        `${formatNumber(capacity)} CODE`
+    );
+
+    setText(
+        el.ramUsed,
+        formatNumber(used)
+    );
+
+    setText(
+        el.ramFree,
+        formatNumber(free)
+    );
+
+    setText(
+        el.ramSlotName,
+        ram.name
+    );
+
+    setText(
+        el.ramSlotCapacity,
+        `${formatNumber(baseCapacity)} CODE BASE`
+    );
+
+    if (el.ramStorageFill) {
+        el.ramStorageFill.style.width =
+            `${percentage}%`;
+    }
+
+    const ramSlot = $("pc-ram");
+
+    if (ramSlot) {
+        ramSlot.classList.add("installed");
+        ramSlot.classList.remove("missing");
+
+        ramSlot.classList.toggle(
+            "ram-full",
+            isRamFull()
+        );
+    }
+
+    // MOTHERBOARD SLOT
+
+    const motherboardSlot = $("pc-motherboard");
+    const motherboardInstalled = hasMotherboard();
+
+    if (motherboardSlot) {
+        motherboardSlot.classList.toggle(
+            "installed",
+            motherboardInstalled
+        );
+
+        motherboardSlot.classList.toggle(
+            "missing",
+            !motherboardInstalled
+        );
+
+        const status = motherboardSlot.querySelector(
+            ".pc-slot-heading span"
+        );
+
+        if (status) {
+            status.textContent = motherboardInstalled
+                ? `LEVEL ${getMotherboardLevel()}/${MAX_MOTHERBOARD_LEVEL}`
+                : "NOT INSTALLED";
+        }
+
+        const description = motherboardSlot.querySelector("p");
+
+        if (description) {
+            description.textContent = motherboardInstalled
+                ? getMotherboardData().name
+                : "Main computer board";
+        }
+    }
+
+    // CPU SLOT
+
+    const cpuSlot = $("pc-cpu");
+    const cpuInstalled = hasCpu();
+
+    if (cpuSlot) {
+        cpuSlot.classList.toggle(
+            "installed",
+            cpuInstalled
+        );
+
+        cpuSlot.classList.toggle(
+            "missing",
+            !cpuInstalled
+        );
+
+        const status = cpuSlot.querySelector(
+            ".pc-slot-heading span"
+        );
+
+        if (status) {
+            status.textContent = cpuInstalled
+                ? `LEVEL ${getCpuLevel()}/${MAX_CPU_LEVEL}`
+                : "NOT INSTALLED";
+        }
+
+        const description = cpuSlot.querySelector("p");
+
+        if (description) {
+            description.textContent = cpuInstalled
+                ? getCpuData().name + " — ACTIVE"
+                : motherboardInstalled
+                    ? "CPU socket ready"
+                    : "Requires motherboard";
+        }
+    }
+
+    // STORAGE SLOT
+
+    const storageSlot = $("pc-storage");
+
+    if (storageSlot) {
+        const installed = getStorageLevel() > 0;
+
+        storageSlot.classList.toggle(
+            "installed",
+            installed
+        );
+
+        storageSlot.classList.toggle(
+            "missing",
+            !installed
+        );
+
+        const status = storageSlot.querySelector(
+            ".pc-slot-heading span"
+        );
+
+        if (status) {
+            status.textContent = installed
+                ? "INSTALLED"
+                : "NOT INSTALLED";
+        }
+    }
+
+    setText(
+        el.storageSlotName,
+        storage.name
+    );
+
+    setText(
+        el.storageSlotMultiplier,
+        `×${multiplier.toFixed(2)} RAM CAPACITY`
+    );
+
+    // COMPUTER STATUS
+
+    if (isRamFull()) {
+        setText(
+            el.computerStatusMessage,
+            "RAM заполнена. Купи новую память или потрать CODE."
+        );
+    } else {
+        setText(
+            el.computerStatusMessage,
+            "Компьютер работает нормально. Свободное место есть."
+        );
+    }
+
+    // RAM SHOP
+
+    setText(
+        el.ramShopLevel,
+        `LEVEL ${ram.level}/${MAX_RAM_LEVEL}`
+    );
+
+    setText(
+        el.ramShopCurrent,
+        `${formatNumber(capacity)} CODE`
+    );
+
+    setText(
+        el.ramShopNext,
+        nextRam
+            ? `${formatNumber(roundNumber(nextRam.capacity * multiplier))} CODE`
+            : "MAX"
+    );
+
+    setText(
+        el.ramShopCost,
+        nextRam
+            ? `${formatNumber(nextRam.cost)} CODE`
+            : "MAX"
+    );
+
+    if (el.buyRamUpgrade) {
+        if (nextRam) {
+            el.buyRamUpgrade.hidden = false;
+
+            el.buyRamUpgrade.textContent =
+                `УЛУЧШИТЬ RAM — ${formatNumber(nextRam.cost)} CODE`;
+
+            el.buyRamUpgrade.disabled =
+                getWalletBalance() < nextRam.cost;
+
+        } else {
+            el.buyRamUpgrade.textContent =
+                "МАКСИМАЛЬНЫЙ УРОВЕНЬ";
+
+            el.buyRamUpgrade.disabled = true;
+        }
+    }
+
+    if (el.ramShopMessage) {
+        if (!nextRam) {
+            el.ramShopMessage.textContent =
+                "Достигнут максимальный уровень RAM.";
+
+        } else if (getWalletBalance() < nextRam.cost) {
+            el.ramShopMessage.textContent =
+                `Не хватает ${formatNumber(nextRam.cost - getWalletBalance())} CODE.`;
+
+        } else {
+            el.ramShopMessage.textContent =
+                "Улучшение RAM доступно для покупки.";
+        }
+    }
+
+    // STORAGE SHOP
+
+    setText(
+        el.storageShopLevel,
+        getStorageLevel() === 0
+            ? "NOT INSTALLED"
+            : `LEVEL ${getStorageLevel()}/${MAX_STORAGE_LEVEL}`
+    );
+
+    setText(
+        el.storageShopCurrent,
+        storage.name
+    );
+
+    setText(
+        el.storageShopNext,
+        nextStorage
+            ? `${nextStorage.name} ×${nextStorage.multiplier.toFixed(2)}`
+            : "MAX"
+    );
+
+    setText(
+        el.storageShopMultiplier,
+        `×${multiplier.toFixed(2)}`
+    );
+
+    setText(
+        el.storageShopCost,
+        nextStorage
+            ? `${formatNumber(nextStorage.cost)} CODE`
+            : "MAX"
+    );
+
+    if (el.storageUpgradeButton) {
+        if (nextStorage) {
+            el.storageUpgradeButton.textContent =
+                `${getStorageLevel() === 0 ? "INSTALL" : "UPGRADE"} ${nextStorage.name} — ${formatNumber(nextStorage.cost)} CODE`;
+
+            el.storageUpgradeButton.disabled =
+                getWalletBalance() < nextStorage.cost;
+
+        } else {
+            el.storageUpgradeButton.textContent =
+                "MAXIMUM STORAGE LEVEL";
+
+            el.storageUpgradeButton.disabled = true;
+        }
+    }
+
+    if (el.storageShopMessage) {
+        if (!nextStorage) {
+            el.storageShopMessage.textContent =
+                "Maximum storage level reached.";
+
+        } else if (getWalletBalance() < nextStorage.cost) {
+            el.storageShopMessage.textContent =
+                `Not enough CODE. Missing ${formatNumber(nextStorage.cost - getWalletBalance())}.`;
+
+        } else {
+            el.storageShopMessage.textContent =
+                "Storage upgrade available.";
+        }
+    }
+
+    // MOTHERBOARD SHOP
+    const nextMotherboard = getNextComponentLevel(MOTHERBOARD_LEVELS, getMotherboardLevel());
+    const motherboardData = getMotherboardData();
+
+    setText(
+        el.motherboardLevel,
+        motherboardData ? `LEVEL ${getMotherboardLevel()}/${MAX_MOTHERBOARD_LEVEL}` : "NOT INSTALLED"
+    );
+
+    setText(
+        el.motherboardCost,
+        nextMotherboard ? `${formatNumber(nextMotherboard.cost)} CODE` : "MAX"
+    );
+    setText($("motherboard-shop-name"), nextMotherboard ? nextMotherboard.name : "MAX LEVEL REACHED");
+    setText(
+        $("motherboard-shop-effect"),
+        nextMotherboard
+            ? `Income ×${nextMotherboard.incomeMultiplier.toFixed(2)} · CPU load ×${nextMotherboard.cpuLoadMultiplier.toFixed(2)}`
+            : "Maximum motherboard performance"
+    );
+
+    if (el.buyMotherboard) {
+        el.buyMotherboard.disabled = !nextMotherboard || getWalletBalance() < nextMotherboard.cost;
+        el.buyMotherboard.textContent = !nextMotherboard
+            ? "MAXIMUM MOTHERBOARD LEVEL"
+            : `${motherboardData ? "UPGRADE" : "INSTALL"} ${nextMotherboard.name} — ${formatNumber(nextMotherboard.cost)} CODE`;
+    }
+
+    if (el.motherboardShopMessage) {
+        if (!nextMotherboard) {
+            el.motherboardShopMessage.textContent = "Maximum motherboard level reached.";
+        } else if (getWalletBalance() < nextMotherboard.cost) {
+            el.motherboardShopMessage.textContent = `Not enough CODE. Missing ${formatNumber(nextMotherboard.cost - getWalletBalance())}.`;
+        } else {
+            el.motherboardShopMessage.textContent = "Upgrade the motherboard to unlock stronger CPUs, GPUs and cooling systems.";
+        }
+    }
+
+    // CPU SHOP
+    const nextCpu = getNextComponentLevel(CPU_LEVELS, getCpuLevel());
+    const cpuData = getCpuData();
+    const cpuRequirementMet = nextCpu && getMotherboardLevel() >= nextCpu.motherboardRequirement;
+
+    setText(
+        el.cpuLevel,
+        cpuData ? `LEVEL ${getCpuLevel()}/${MAX_CPU_LEVEL}` : hasMotherboard() ? "READY" : "LOCKED"
+    );
+    setText(el.cpuShopName, nextCpu ? nextCpu.name : "MAX LEVEL REACHED");
+    setText(el.cpuCost, nextCpu ? `${formatNumber(nextCpu.cost)} CODE` : "MAX");
+    setText(
+        $("cpu-shop-effect"),
+        nextCpu
+            ? `Income ×${nextCpu.incomeMultiplier.toFixed(2)} · CPU load ×${nextCpu.loadMultiplier.toFixed(2)} · heat ×${nextCpu.heatMultiplier.toFixed(2)}`
+            : "Maximum CPU performance"
+    );
+
+    if (el.buyCpu) {
+        el.buyCpu.disabled = !nextCpu || !cpuRequirementMet || getWalletBalance() < nextCpu.cost;
+        el.buyCpu.textContent = !nextCpu
+            ? "MAXIMUM CPU LEVEL"
+            : `${cpuData ? "UPGRADE" : "INSTALL"} ${nextCpu.name} — ${formatNumber(nextCpu.cost)} CODE`;
+    }
+
+    if (el.cpuShopMessage) {
+        if (!nextCpu) {
+            el.cpuShopMessage.textContent = "Maximum CPU level reached.";
+        } else if (!cpuRequirementMet) {
+            el.cpuShopMessage.textContent = `Requires motherboard level ${nextCpu.motherboardRequirement}.`;
+        } else if (getWalletBalance() < nextCpu.cost) {
+            el.cpuShopMessage.textContent = `Not enough CODE. Missing ${formatNumber(nextCpu.cost - getWalletBalance())}.`;
+        } else {
+            el.cpuShopMessage.textContent = "CPU upgrade available. Better processors earn more and reduce system load and heat.";
+        }
+    }
+
+    // GPU SLOT AND SHOP
+    const gpuSlot = $("pc-gpu");
+    const gpuInstalled = hasGpu();
+    const gpuData = getGpuData();
+    const nextGpu = getNextComponentLevel(GPU_LEVELS, getGpuLevel());
+    const gpuRequirementMet = nextGpu && getMotherboardLevel() >= nextGpu.motherboardRequirement;
+
+    if (gpuSlot) {
+        gpuSlot.classList.toggle("installed", gpuInstalled);
+        gpuSlot.classList.toggle("missing", !gpuInstalled);
+
+        const status = gpuSlot.querySelector(".pc-slot-heading span");
+        if (status) {
+            status.textContent = gpuInstalled ? `LEVEL ${getGpuLevel()}/${MAX_GPU_LEVEL}` : "NOT INSTALLED";
+        }
+
+        const description = gpuSlot.querySelector("p");
+        if (description) {
+            description.textContent = gpuInstalled
+                ? `${gpuData.name} — ×${gpuData.incomeMultiplier.toFixed(2)} INCOME`
+                : hasCpu() ? "GPU SLOT READY" : "Requires motherboard and CPU";
+        }
+    }
+
+    setText(el.gpuLevel, gpuData ? `LEVEL ${getGpuLevel()}/${MAX_GPU_LEVEL}` : hasCpu() ? "READY" : "LOCKED");
+    setText($("gpu-shop-name"), nextGpu ? nextGpu.name : "MAX LEVEL REACHED");
+    setText(el.gpuCost, nextGpu ? `${formatNumber(nextGpu.cost)} CODE` : "MAX");
+    setText($("gpu-shop-effect"), nextGpu ? `×${nextGpu.incomeMultiplier.toFixed(2)} total income` : "Maximum GPU performance");
+
+    if (el.buyGpu) {
+        el.buyGpu.disabled = !nextGpu || !hasCpu() || !gpuRequirementMet || getWalletBalance() < nextGpu.cost;
+        el.buyGpu.textContent = !nextGpu
+            ? "MAXIMUM GPU LEVEL"
+            : `${gpuData ? "UPGRADE" : "INSTALL"} ${nextGpu.name} — ${formatNumber(nextGpu.cost)} CODE`;
+    }
+
+    if (el.gpuShopMessage) {
+        if (!hasCpu()) {
+            el.gpuShopMessage.textContent = "LOCKED: install the motherboard and CPU first.";
+        } else if (!nextGpu) {
+            el.gpuShopMessage.textContent = "Maximum GPU level reached.";
+        } else if (!gpuRequirementMet) {
+            el.gpuShopMessage.textContent = `Requires motherboard level ${nextGpu.motherboardRequirement}.`;
+        } else if (getWalletBalance() < nextGpu.cost) {
+            el.gpuShopMessage.textContent = `Not enough CODE. Missing ${formatNumber(nextGpu.cost - getWalletBalance())}.`;
+        } else {
+            el.gpuShopMessage.textContent = "GPU upgrade available. The multiplier applies to all CODE income.";
+        }
+    }
+
+    // COOLING SLOT AND SHOP
+    const coolingSlot = $("pc-cooling");
+    const coolingInstalled = hasCooling();
+    const coolingData = getCoolingData();
+    const nextCooling = getNextComponentLevel(COOLING_LEVELS, getCoolingLevel());
+    const coolingRequirementMet = nextCooling && getMotherboardLevel() >= nextCooling.motherboardRequirement;
+
+    if (coolingSlot) {
+        coolingSlot.classList.toggle("installed", coolingInstalled);
+        coolingSlot.classList.toggle("missing", !coolingInstalled);
+
+        const status = coolingSlot.querySelector(".pc-slot-heading span");
+        if (status) {
+            status.textContent = coolingInstalled ? `LEVEL ${getCoolingLevel()}/${MAX_COOLING_LEVEL}` : "NOT INSTALLED";
+        }
+
+        const description = coolingSlot.querySelector("p");
+        if (description) {
+            description.textContent = coolingInstalled
+                ? coolingData.name + " — ACTIVE"
+                : hasCpu() ? "Cooling slot ready" : "Requires motherboard and CPU";
+        }
+    }
+
+    setText(el.coolingLevel, coolingData ? `LEVEL ${getCoolingLevel()}/${MAX_COOLING_LEVEL}` : hasCpu() ? "READY" : "LOCKED");
+    setText($("cooling-shop-name"), nextCooling ? nextCooling.name : "MAX LEVEL REACHED");
+    setText(el.coolingCost, nextCooling ? `${formatNumber(nextCooling.cost)} CODE` : "MAX");
+    setText(
+        $("cooling-shop-effect"),
+        nextCooling ? `-${Math.round((1 - nextCooling.heatGainMultiplier) * 100)}% heat · ${nextCooling.coolingRate}°C/sec` : "Maximum cooling performance"
+    );
+
+    if (el.buyCooling) {
+        el.buyCooling.disabled = !nextCooling || !hasCpu() || !coolingRequirementMet || getWalletBalance() < nextCooling.cost;
+        el.buyCooling.textContent = !nextCooling
+            ? "MAXIMUM COOLING LEVEL"
+            : `${coolingData ? "UPGRADE" : "INSTALL"} ${nextCooling.name} — ${formatNumber(nextCooling.cost)} CODE`;
+    }
+
+    if (el.coolingShopMessage) {
+        if (!hasCpu()) {
+            el.coolingShopMessage.textContent = "LOCKED: install the motherboard and CPU first.";
+        } else if (!nextCooling) {
+            el.coolingShopMessage.textContent = "Maximum cooling level reached.";
+        } else if (!coolingRequirementMet) {
+            el.coolingShopMessage.textContent = `Requires motherboard level ${nextCooling.motherboardRequirement}.`;
+        } else if (getWalletBalance() < nextCooling.cost) {
+            el.coolingShopMessage.textContent = `Not enough CODE. Missing ${formatNumber(nextCooling.cost - getWalletBalance())}.`;
+        } else {
+            el.coolingShopMessage.textContent = `Upgrade available. Turbo removes ${nextCooling.activeReduction}°C and lasts ${nextCooling.activeDuration / 1000} seconds.`;
+        }
+    }
+
+}
+
+
+// ============================================
+// 14. CPU — ОТОБРАЖЕНИЕ
+// ============================================
+
+function renderCpu() {
+    if (!state) return;
+
+    const cpuInstalled = hasCpu();
+    const load = cpuInstalled
+        ? Math.min(100, Math.max(0, Number(state.cpuLoad) || 0))
+        : 0;
+
+    const percentage = Math.round(load);
+
+    setText(
+        el.cpuUsage,
+        cpuInstalled ? `${percentage}%` : "OFF"
+    );
+
+    if (el.cpuLoadFill) {
+        el.cpuLoadFill.style.width = `${percentage}%`;
+
+        const bar = el.cpuLoadFill.parentElement;
+
+        if (bar) {
+            if (!cpuInstalled) {
+                el.cpuLoadFill.style.background =
+                    "linear-gradient(90deg, #66716a, #9aa39b)";
+                bar.style.boxShadow = "none";
+
+            } else if (percentage >= CPU_VIRUS_THRESHOLD) {
+                el.cpuLoadFill.style.background =
+                    "linear-gradient(90deg, #d52d3a, #ff858b)";
+                bar.style.boxShadow =
+                    "0 0 15px rgba(255,65,75,.3)";
+
+            } else if (percentage >= 60) {
+                el.cpuLoadFill.style.background =
+                    "linear-gradient(90deg, #d6a52e, #ffe179)";
+                bar.style.boxShadow =
+                    "0 0 12px rgba(255,215,100,.3)";
+
+            } else {
+                el.cpuLoadFill.style.background =
+                    "linear-gradient(90deg, #31b95e, #9affb4)";
+                bar.style.boxShadow = "none";
+            }
+        }
+    }
+
+    const cpuSlot = $("pc-cpu");
+
+    if (cpuSlot) {
+        cpuSlot.classList.toggle("installed", cpuInstalled);
+        cpuSlot.classList.toggle("missing", !cpuInstalled);
+        cpuSlot.classList.toggle("cpu-overloaded", virusActive);
+
+        const status = cpuSlot.querySelector(
+            ".pc-slot-heading span"
+        );
+
+        if (status) {
+            status.textContent = cpuInstalled
+                ? `LEVEL ${getCpuLevel()}/${MAX_CPU_LEVEL}`
+                : "NOT INSTALLED";
+        }
+    }
+
+    if (!cpuInstalled) {
+        setText(
+            el.cpuStatusMessage,
+            hasMotherboard()
+                ? "Установи CPU через COMPONENT SHOP, чтобы включить монитор загрузки."
+                : "Сначала установи MOTHERBOARD, затем CPU."
+        );
+
+    } else if (virusActive) {
+        setText(
+            el.cpuStatusMessage,
+            "ВНИМАНИЕ! В CPU ОБНАРУЖЕН ВИРУС! Открой MY COMPUTER и нажми на процессор 3 раза."
+        );
+
+    } else if (percentage >= 60) {
+        setText(
+            el.cpuStatusMessage,
+            "Высокая загрузка CPU. При 85% будет запущен вирус!"
+        );
+
+    } else {
+        setText(
+            el.cpuStatusMessage,
+            "CPU работает нормально."
+        );
+    }
+
+    updateVirusProgress();
+}
+
+
+// ============================================
+// 14.1. ТЕМПЕРАТУРА И ПЕРЕГРЕВ
+// ============================================
+
+function renderTemperature() {
+    if (!state) return;
+
+    const temperature = hasCpu()
+        ? Math.min(MAX_TEMPERATURE, Math.max(MIN_TEMPERATURE, Number(state.temperature) || STARTING_TEMPERATURE))
+        : MIN_TEMPERATURE;
+
+    const percentage = Math.round(temperature);
+
+    setText(el.temperatureValue, `${percentage}°C`);
+
+    if (el.temperatureFill) {
+        el.temperatureFill.style.width = `${percentage}%`;
+
+        if (temperature >= TEMPERATURE_CRITICAL) {
+            el.temperatureFill.style.background =
+                "linear-gradient(90deg, #a92531, #ff626b)";
+        } else if (temperature >= TEMPERATURE_HOT) {
+            el.temperatureFill.style.background =
+                "linear-gradient(90deg, #c87927, #ffb45c)";
+        } else if (temperature >= TEMPERATURE_WARM) {
+            el.temperatureFill.style.background =
+                "linear-gradient(90deg, #bba343, #ffe17b)";
+        } else {
+            el.temperatureFill.style.background =
+                "linear-gradient(90deg, #42895a, #9bd5a9)";
+        }
+    }
+
+    const temperaturePanel = $("temperature-panel");
+    if (temperaturePanel) {
+        temperaturePanel.classList.toggle("is-warm", temperature >= TEMPERATURE_WARM);
+        temperaturePanel.classList.toggle("is-hot", temperature >= TEMPERATURE_HOT);
+        temperaturePanel.classList.toggle("is-critical", temperature >= TEMPERATURE_CRITICAL);
+    }
+
+    if (!hasCpu()) {
+        setText(el.temperatureStatusMessage, "Установи CPU, чтобы включить монитор температуры.");
+    } else if (temperature >= TEMPERATURE_CRITICAL) {
+        setText(el.temperatureStatusMessage, "CRITICAL: перегрев! Доход снижен на 50%. Срочно охлади компьютер.");
+    } else if (temperature >= TEMPERATURE_HOT) {
+        setText(el.temperatureStatusMessage, "ВЫСОКАЯ ТЕМПЕРАТУРА: доход снижен на 30%.");
+    } else if (temperature >= TEMPERATURE_WARM) {
+        setText(el.temperatureStatusMessage, "Компьютер нагревается. Доход снижен на 10%.");
+    } else {
+        setText(el.temperatureStatusMessage, "Температура в норме. Производительность не снижена.");
+    }
+
+    if (el.activateCooling) {
+        const installed = hasCooling();
+        el.activateCooling.hidden = !installed;
+
+        if (!installed) {
+            el.activateCooling.disabled = true;
+            el.activateCooling.textContent = "INSTALL COOLING TO UNLOCK";
+        } else {
+            const now = Date.now();
+            const boostRemaining = (Number(state.coolingBoostEndsAt) || 0) - now;
+            const cooldownRemaining = (Number(state.coolingCooldownEndsAt) || 0) - now;
+
+            const coolingData = getCoolingData();
+            if (boostRemaining > 0) {
+                el.activateCooling.textContent =
+                    `TURBO COOLING ACTIVE — ${Math.ceil(boostRemaining / 1000)}s`;
+                el.activateCooling.disabled = true;
+            } else if (cooldownRemaining > 0) {
+                el.activateCooling.textContent =
+                    `COOLING COOLDOWN — ${Math.ceil(cooldownRemaining / 1000)}s`;
+                el.activateCooling.disabled = true;
+            } else {
+                el.activateCooling.textContent = `ACTIVATE TURBO COOLING —${coolingData.activeReduction}°C`;
+                el.activateCooling.disabled = false;
+            }
+        }
+    }
+}
+
+
+// ============================================
+// 14.2. ДОБАВЛЕНИЕ И УБЫВАНИЕ ТЕПЛА
+// ============================================
+
+function addHeat(amount) {
+    if (!state || !hasCpu() || amount <= 0) return;
+
+    const previousTemperature = Number(state.temperature) || STARTING_TEMPERATURE;
+    const heatMultiplier = getCpuHeatMultiplier() * getCoolingHeatGainMultiplier();
+
+    state.temperature = Math.min(
+        MAX_TEMPERATURE,
+        Math.max(MIN_TEMPERATURE, previousTemperature + amount * heatMultiplier)
+    );
+
+    if (previousTemperature < TEMPERATURE_WARM && state.temperature >= TEMPERATURE_WARM) {
+        showMessage("PC WARMING UP — температура достигла 70°C.");
+    } else if (previousTemperature < TEMPERATURE_HOT && state.temperature >= TEMPERATURE_HOT) {
+        showMessage("WARNING: HIGH TEMPERATURE — доход снижен на 30%!");
+    } else if (previousTemperature < TEMPERATURE_CRITICAL && state.temperature >= TEMPERATURE_CRITICAL) {
+        showMessage("CRITICAL OVERHEATING — доход снижен вдвое!");
+        playErrorSound();
+    }
+}
+
+function updateTemperature(elapsedMilliseconds) {
+    if (!state || !hasCpu()) {
+        if (state) state.temperature = MIN_TEMPERATURE;
+        return;
+    }
+
+    const now = Date.now();
+    const coolingRate = hasCooling()
+        ? getCoolingData().coolingRate
+        : HEAT_COOLING_PER_SECOND;
+
+    const boostActive =
+        (Number(state.coolingBoostEndsAt) || 0) > now;
+
+    const effectiveCoolingRate = boostActive
+        ? coolingRate * ACTIVE_COOLING_MULTIPLIER
+        : coolingRate;
+
+    const coolingAmount =
+        effectiveCoolingRate * (elapsedMilliseconds / 1000);
+
+    state.temperature = Math.max(
+        MIN_TEMPERATURE,
+        roundNumber((Number(state.temperature) || STARTING_TEMPERATURE) - coolingAmount)
+    );
+}
+
+
+// ============================================
+// 15. LOCAL STORAGE
 // ============================================
 
 function readJson(key, fallback) {
@@ -547,9 +2504,14 @@ function loadGame(usernameKey) {
 
     const numberFields = [
         "balance",
+        "rewardBank",
         "totalEarned",
         "weeklyEarned",
-        "clickPower"
+        "clickPower",
+        "cpuLoad",
+        "temperature",
+        "coolingBoostEndsAt",
+        "coolingCooldownEndsAt"
     ];
 
     for (const field of numberFields) {
@@ -562,6 +2524,28 @@ function loadGame(usernameKey) {
         }
     }
 
+    fresh.rewardBank = Math.max(0, Number(fresh.rewardBank) || 0);
+
+    if (
+        saved.lastWeeklyReward &&
+        typeof saved.lastWeeklyReward === "object" &&
+        Number.isFinite(Number(saved.lastWeeklyReward.amount)) &&
+        Number(saved.lastWeeklyReward.amount) >= 0
+    ) {
+        fresh.lastWeeklyReward = {
+            week: String(saved.lastWeeklyReward.week || ""),
+            place: Math.max(1, Math.min(3, Number(saved.lastWeeklyReward.place) || 1)),
+            amount: Number(saved.lastWeeklyReward.amount),
+            paid: saved.lastWeeklyReward.paid === true,
+            notified: saved.lastWeeklyReward.notified === true
+        };
+    }
+
+    fresh.cpuLoad = Math.min(
+        100,
+        Math.max(0, fresh.cpuLoad)
+    );
+
     if (
         Number.isInteger(saved.nextUpgradeIndex) &&
         saved.nextUpgradeIndex >= 0 &&
@@ -572,9 +2556,7 @@ function loadGame(usernameKey) {
 
     const booleanFields = [
         "autoGeneratorPurchased",
-        "autoGeneratorActive",
-        "autoClickerPurchased",
-        "autoClickerActive"
+        "autoGeneratorActive"
     ];
 
     for (const field of booleanFields) {
@@ -585,9 +2567,41 @@ function loadGame(usernameKey) {
         fresh.autoGeneratorPurchased &&
         fresh.autoGeneratorActive;
 
-    fresh.autoClickerActive =
-        fresh.autoClickerPurchased &&
-        fresh.autoClickerActive;
+    const readSavedHardwareLevel = (field, legacyFlag, maxLevel) => {
+        const value = saved[field];
+        if (Number.isInteger(value) && value >= 0) {
+            return Math.min(maxLevel, value);
+        }
+        return saved[legacyFlag] === true ? 1 : 0;
+    };
+
+    // Migrate 1.0.1 / 1.0.2 boolean hardware saves to tier 1.
+    fresh.motherboardLevel = readSavedHardwareLevel("motherboardLevel", "motherboardInstalled", MAX_MOTHERBOARD_LEVEL);
+    fresh.cpuLevel = readSavedHardwareLevel("cpuLevel", "cpuInstalled", MAX_CPU_LEVEL);
+    fresh.gpuLevel = readSavedHardwareLevel("gpuLevel", "gpuInstalled", MAX_GPU_LEVEL);
+    fresh.coolingLevel = readSavedHardwareLevel("coolingLevel", "coolingInstalled", MAX_COOLING_LEVEL);
+
+    fresh.motherboardInstalled = fresh.motherboardLevel > 0;
+    fresh.cpuInstalled = fresh.motherboardInstalled && fresh.cpuLevel > 0;
+    fresh.gpuInstalled = fresh.cpuInstalled && fresh.gpuLevel > 0;
+    fresh.coolingInstalled = fresh.cpuInstalled && fresh.coolingLevel > 0;
+
+    if (!fresh.cpuInstalled) {
+        fresh.cpuLevel = 0;
+        fresh.cpuLoad = 0;
+        fresh.gpuLevel = 0;
+        fresh.coolingLevel = 0;
+        fresh.gpuInstalled = false;
+        fresh.coolingInstalled = false;
+        fresh.temperature = MIN_TEMPERATURE;
+        fresh.coolingBoostEndsAt = null;
+        fresh.coolingCooldownEndsAt = null;
+    } else {
+        fresh.temperature = Math.min(
+            MAX_TEMPERATURE,
+            Math.max(MIN_TEMPERATURE, Number(fresh.temperature) || STARTING_TEMPERATURE)
+        );
+    }
 
     if (
         Number.isInteger(saved.digitalScreenLevel) &&
@@ -682,12 +2696,42 @@ function loadGame(usernameKey) {
         fresh.branchLevel = 0;
     }
 
+    // RAM
+
+    if (
+        Number.isInteger(saved.ramLevel) &&
+        saved.ramLevel >= 1
+    ) {
+        fresh.ramLevel = Math.min(
+            saved.ramLevel,
+            MAX_RAM_LEVEL
+        );
+    } else {
+        fresh.ramLevel = 1;
+    }
+
+    // STORAGE
+
+    if (
+        Number.isInteger(saved.storageLevel) &&
+        saved.storageLevel >= 0
+    ) {
+        fresh.storageLevel = Math.min(
+            saved.storageLevel,
+            MAX_STORAGE_LEVEL
+        );
+    } else {
+        fresh.storageLevel = 0;
+    }
+
+    // Старые поля Auto Clicker намеренно не загружаются.
+
     return fresh;
 }
 
 
 // ============================================
-// 10. ХЕШИРОВАНИЕ ПАРОЛЕЙ
+// 16. ХЕШИРОВАНИЕ ПАРОЛЕЙ
 // ============================================
 
 function bytesToHex(bytes) {
@@ -759,7 +2803,7 @@ function constantTimeEqual(a, b) {
 
 
 // ============================================
-// 11. ЦЕНЫ ЗЕЛИЙ
+// 17. ЦЕНЫ ЗЕЛИЙ
 // ============================================
 
 function getDoubleCodeCost() {
@@ -782,7 +2826,7 @@ function getSpeedPotionCost() {
 
 
 // ============================================
-// 12. AUDIO SETTINGS
+// 18. AUDIO SETTINGS
 // ============================================
 
 function clampVolume(value) {
@@ -877,7 +2921,7 @@ function renderAudioSettings() {
 
 
 // ============================================
-// 13. AUDIO CONTEXT
+// 19. AUDIO CONTEXT
 // ============================================
 
 function applyAudioSettings() {
@@ -987,7 +3031,7 @@ function ensureAudioContext() {
 
 
 // ============================================
-// 14. MUSIC NOTES
+// 20. MUSIC NOTES
 // ============================================
 
 function midiToFrequency(note) {
@@ -1057,7 +3101,7 @@ function playMusicVoice(
 
 
 // ============================================
-// 15. AMBIENT MUSIC
+// 21. AMBIENT MUSIC
 // ============================================
 
 function scheduleMusicStep(startAt) {
@@ -1187,7 +3231,7 @@ function stopBackgroundMusic() {
 
 
 // ============================================
-// 16. ЗВУКОВЫЕ ЭФФЕКТЫ
+// 22. ЗВУКОВЫЕ ЭФФЕКТЫ
 // ============================================
 
 function playTone({
@@ -1309,30 +3353,17 @@ function playNoiseClick({
 
 
 // ============================================
-// 17. ЗВУК КЛИКА
+// 23. ЗВУК КЛИКА
 // ============================================
 
-function playTypingSound(source = "manual") {
+function playTypingSound() {
     if (!audioSettings.enabled) return;
 
-    const now = performance.now();
-    const isAuto = source === "auto";
-
-    if (
-        isAuto &&
-        (Math.random() > 0.35 ||
-        now - lastTypingSoundAt < 90)
-    ) {
-        return;
-    }
-
-    lastTypingSoundAt = now;
-
-    const volume = isAuto ? 0.035 : 0.085;
+    lastTypingSoundAt = performance.now();
 
     playNoiseClick({
         duration: 0.018 + Math.random() * 0.012,
-        volume,
+        volume: 0.085,
         cutoff: 3000 + Math.random() * 1800
     });
 
@@ -1356,14 +3387,14 @@ function playTypingSound(source = "manual") {
         endFrequency: midiToFrequency(selectedNote) * 0.97,
         duration: 0.045,
         type: "sine",
-        volume: isAuto ? 0.009 : 0.018,
+        volume: 0.018,
         channel: "typing"
     });
 }
 
 
 // ============================================
-// 18. ЗВУКИ ИНТЕРФЕЙСА
+// 24. ЗВУКИ ИНТЕРФЕЙСА
 // ============================================
 
 function playUiSound() {
@@ -1492,7 +3523,7 @@ function stopVirusAlarm() {
 
 
 // ============================================
-// 19. ЗВУКИ КНОПОК
+// 25. ЗВУКИ КНОПОК
 // ============================================
 
 function playButtonSound(id) {
@@ -1502,10 +3533,16 @@ function playButtonSound(id) {
         "open-settings": [659, 784],
         "open-branches": [784, 988],
 
+        "open-computer": [392, 587],
+        "open-parts-shop": [440, 659],
+
         "close-shop": [440, 392],
         "close-leaderboard": [494, 392],
         "close-settings": [523, 392],
         "close-branches": [587, 440],
+
+        "close-computer": [494, 392],
+        "close-parts-shop": [494, 392],
 
         "login-tab": [523, 587],
         "register-tab": [587, 659],
@@ -1551,7 +3588,7 @@ function playButtonSound(id) {
 
 
 // ============================================
-// 20. УПРАВЛЕНИЕ ЗВУКОМ
+// 26. УПРАВЛЕНИЕ ЗВУКОМ
 // ============================================
 
 function updateAudioSettingFromControls() {
@@ -1611,10 +3648,10 @@ function updateAudioSettingFromControls() {
 el.testTypingSound.addEventListener("click", () => {
     ensureAudioContext();
 
-    playTypingSound("manual");
+    playTypingSound();
 
-    setTimeout(() => playTypingSound("manual"), 100);
-    setTimeout(() => playTypingSound("manual"), 190);
+    setTimeout(() => playTypingSound(), 100);
+    setTimeout(() => playTypingSound(), 190);
 });
 
 el.testUiSound.addEventListener("click", () => {
@@ -1636,7 +3673,7 @@ document.addEventListener(
 
 
 // ============================================
-// 21. АВТОРИЗАЦИЯ
+// 27. АВТОРИЗАЦИЯ
 // ============================================
 
 function showAuthMode(mode) {
@@ -1661,7 +3698,7 @@ el.registerTab.addEventListener("click", () => {
 
 
 // ============================================
-// 22. ГОСТЕВОЙ ВХОД
+// 28. ГОСТЕВОЙ ВХОД
 // ============================================
 
 el.guestLoginButton.addEventListener("click", () => {
@@ -1675,7 +3712,7 @@ el.guestLoginButton.addEventListener("click", () => {
 
 
 // ============================================
-// 23. РЕГИСТРАЦИЯ
+// 29. РЕГИСТРАЦИЯ
 // ============================================
 
 el.registerForm.addEventListener("submit", async event => {
@@ -1754,7 +3791,7 @@ el.registerForm.addEventListener("submit", async event => {
 
 
 // ============================================
-// 24. ВХОД
+// 30. ВХОД
 // ============================================
 
 el.loginForm.addEventListener("submit", async event => {
@@ -1806,7 +3843,7 @@ el.loginForm.addEventListener("submit", async event => {
 
 
 // ============================================
-// 25. ЗАПУСК СЕССИИ
+// 31. ЗАПУСК СЕССИИ
 // ============================================
 
 function startSession(usernameKey) {
@@ -1833,12 +3870,15 @@ function startSession(usernameKey) {
     closeAllPanels();
 
     el.virusOverlay.hidden = true;
+    el.virusTarget.hidden = true;
 
     generatorAccumulator = 0;
-    clickerAccumulator = 0;
     lastManualClick = 0;
 
     virusActive = false;
+    virusHits = 0;
+
+    ramFullMessageShown = false;
 
     renderTerminal();
     createAutoScreenStream();
@@ -1846,12 +3886,17 @@ function startSession(usernameKey) {
     startGameLoops();
     render();
 
+    // Если CPU сохранился перегруженным,
+    // событие вируса запускается снова.
+    checkCpuVirus();
+
+    notifyWeeklyRewardIfNeeded();
     saveGame();
 }
 
 
 // ============================================
-// 26. ВЫХОД ИЗ АККАУНТА
+// 32. ВЫХОД ИЗ АККАУНТА
 // ============================================
 
 function logout() {
@@ -1874,6 +3919,7 @@ function logout() {
     closeAllPanels();
 
     el.virusOverlay.hidden = true;
+    el.virusTarget.hidden = true;
 
     el.loginForm.reset();
     el.registerForm.reset();
@@ -1888,44 +3934,87 @@ el.logoutButton.addEventListener("click", logout);
 
 
 // ============================================
-// 27. ЗАРАБОТОК И ПОКУПКА
+// 33. ЗАРАБОТОК И ПОКУПКА
 // ============================================
 
+function getWalletBalance() {
+    if (!state) return 0;
+
+    return roundNumber(
+        Math.max(0, Number(state.balance) || 0) +
+        Math.max(0, Number(state.rewardBank) || 0)
+    );
+}
+
 function earn(amount, addDigit = false) {
-    if (!state || amount <= 0) return;
+    if (!state || amount <= 0) return 0;
+
+    // GPU boosts production; high temperature reduces it.
+    const adjustedAmount = amount *
+        getMotherboardIncomeMultiplier() *
+        getCpuIncomeMultiplier() *
+        getGpuIncomeMultiplier() *
+        getTemperatureIncomeMultiplier();
+
+    const freeSpace = getRamFree();
+
+    if (freeSpace <= 0) {
+        return 0;
+    }
+
+    const actualAmount = roundNumber(
+        Math.min(adjustedAmount, freeSpace)
+    );
+
+    if (actualAmount <= 0) {
+        return 0;
+    }
 
     state.balance = roundNumber(
-        state.balance + amount
+        state.balance + actualAmount
     );
 
     state.totalEarned = roundNumber(
-        state.totalEarned + amount
+        state.totalEarned + actualAmount
     );
 
     state.weeklyEarned = roundNumber(
-        state.weeklyEarned + amount
+        state.weeklyEarned + actualAmount
     );
 
     if (addDigit) {
         addTerminalDigit();
     }
+
+    return actualAmount;
 }
 
 function spend(amount) {
-    if (!state || state.balance < amount) {
+    const cost = Number(amount);
+
+    if (!state || !Number.isFinite(cost) || cost < 0 || getWalletBalance() < cost) {
         return false;
     }
 
-    state.balance = roundNumber(
-        state.balance - amount
-    );
+    // Spend RAM-stored CODE first so purchases free RAM capacity.
+    const fromRam = Math.min(Number(state.balance) || 0, cost);
+    state.balance = roundNumber((Number(state.balance) || 0) - fromRam);
+
+    const remaining = roundNumber(cost - fromRam);
+    if (remaining > 0) {
+        state.rewardBank = roundNumber(
+            Math.max(0, (Number(state.rewardBank) || 0) - remaining)
+        );
+    }
+
+    ramFullMessageShown = false;
 
     return true;
 }
 
 
 // ============================================
-// 28. МНОЖИТЕЛИ И ЗЕЛЬЯ
+// 34. МНОЖИТЕЛИ И ЗЕЛЬЯ
 // ============================================
 
 function isDoubleActive() {
@@ -1985,7 +4074,7 @@ function getManualClickCooldown() {
 
 
 // ============================================
-// 29. DIGITAL SCREEN — ТЕКУЩИЙ ДОХОД
+// 35. DIGITAL SCREEN — ТЕКУЩИЙ ДОХОД
 // ============================================
 
 function getDigitalScreenReward() {
@@ -2001,7 +4090,7 @@ function getDigitalScreenReward() {
 
 
 // ============================================
-// 30. ДЕРЕВО ПРОКАЧКИ — СОЗДАНИЕ
+// 36. ДЕРЕВО ПРОКАЧКИ — СОЗДАНИЕ
 // ============================================
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -2149,7 +4238,7 @@ function buildBranchMap() {
 
 
 // ============================================
-// 31. ОБНОВЛЕНИЕ ДЕРЕВА
+// 37. ОБНОВЛЕНИЕ ДЕРЕВА
 // ============================================
 
 function getBranchNodeTitle(path, index) {
@@ -2227,7 +4316,7 @@ function updateBranchMap() {
 
 
 // ============================================
-// 32. ПОКУПКА УЗЛА
+// 38. ПОКУПКА УЗЛА
 // ============================================
 
 function buyBranchNode(path, index) {
@@ -2264,9 +4353,9 @@ function buyBranchNode(path, index) {
     const cost = costs[index];
     const isFree = state.branchFreeUpgrades > 0;
 
-    if (!isFree && state.balance < cost) {
+    if (!isFree && getWalletBalance() < cost) {
         showMessage(
-            `Не хватает ${formatNumber(cost - state.balance)} строк кода.`
+            `Не хватает ${formatNumber(cost - getWalletBalance())} строк кода.`
         );
 
         return false;
@@ -2300,7 +4389,7 @@ function buyBranchNode(path, index) {
 
     if (state.branchLevel === BRANCH_LEVELS) {
         showMessage(
-            "Ветка полностью прокачана! Теперь доступен сброс за 100 000."
+            `Ветка полностью прокачана! Теперь доступен сброс за ${formatNumber(BRANCH_RESET_COST)} CODE.`
         );
     }
 
@@ -2309,7 +4398,7 @@ function buyBranchNode(path, index) {
 
 
 // ============================================
-// 33. СБРОС ДЕРЕВА
+// 39. СБРОС ДЕРЕВА
 // ============================================
 
 function resetBranches() {
@@ -2350,7 +4439,7 @@ el.branchResetButton.addEventListener(
 
 
 // ============================================
-// 34. ИНФОРМАЦИЯ О ДЕРЕВЕ
+// 40. ИНФОРМАЦИЯ О ДЕРЕВЕ
 // ============================================
 
 function renderBranches() {
@@ -2393,20 +4482,20 @@ function renderBranches() {
 
     el.branchResetButton.disabled =
         !maxReached ||
-        state.balance < BRANCH_RESET_COST;
+        getWalletBalance() < BRANCH_RESET_COST;
 
     if (maxReached) {
         el.branchResetButton.textContent =
             `СБРОСИТЬ ДЕРЕВО — ${formatNumber(BRANCH_RESET_COST)}`;
 
         el.branchResetNote.textContent =
-            `Сброс стоит ${formatNumber(BRANCH_RESET_COST)} строк кода. Сбросится только дерево навыков. Баланс, магазин, зелья, Digital Screen, Auto Clicker и остальной прогресс сохранятся. После сброса первые 3 узла будут бесплатными.`;
+            `Сброс стоит ${formatNumber(BRANCH_RESET_COST)} строк кода. Сбросится только дерево навыков. Баланс, магазин, зелья, Digital Screen и остальной прогресс сохранятся. После сброса первые 3 узла будут бесплатными.`;
     }
 }
 
 
 // ============================================
-// 35. ТЕРМИНАЛ
+// 41. ТЕРМИНАЛ
 // ============================================
 
 function addTerminalDigit() {
@@ -2489,7 +4578,7 @@ function renderTerminal() {
 
 
 // ============================================
-// 36. ВИЗУАЛ DIGITAL SCREEN
+// 42. ВИЗУАЛ DIGITAL SCREEN
 // ============================================
 
 function createAutoScreenStream() {
@@ -2512,7 +4601,7 @@ function createAutoScreenStream() {
 
 
 // ============================================
-// 37. ЭФФЕКТ КЛИКА
+// 43. ЭФФЕКТ КЛИКА
 // ============================================
 
 function spawnClickFeedback(amount) {
@@ -2566,7 +4655,59 @@ function spawnClickFeedback(amount) {
 
 
 // ============================================
-// 38. VIRUS EVENT
+// 44. CPU — ЗАГРУЗКА
+// ============================================
+
+function addCpuLoad(amount) {
+    if (!state || !hasCpu() || virusActive || amount <= 0) return;
+
+    const effectiveLoad = amount * getCpuLoadMultiplier();
+
+    state.cpuLoad = Math.min(
+        100,
+        roundNumber(state.cpuLoad + effectiveLoad)
+    );
+
+    renderCpu();
+
+    if (state.cpuLoad >= CPU_VIRUS_THRESHOLD) {
+        startVirusEvent();
+    }
+}
+
+function updateCpuLoad(elapsedMilliseconds) {
+    if (!state || !hasCpu() || virusActive) return;
+
+    const decay =
+        CPU_LOAD_DECAY_PER_SECOND *
+        (elapsedMilliseconds / 1000);
+
+    state.cpuLoad = Math.max(
+        0,
+        roundNumber(state.cpuLoad - decay)
+    );
+
+    renderCpu();
+}
+
+function checkCpuVirus() {
+    if (
+        !state ||
+        !hasCpu() ||
+        virusActive ||
+        state.cpuLoad < CPU_VIRUS_THRESHOLD
+    ) {
+        return false;
+    }
+
+    startVirusEvent();
+
+    return true;
+}
+
+
+// ============================================
+// 45. VIRUS EVENT
 // ============================================
 
 function clearVirusTimers() {
@@ -2577,99 +4718,62 @@ function clearVirusTimers() {
 }
 
 function updateVirusProgress() {
-    el.virusProgress.textContent =
-        `Удаление вируса: ${virusHits}/${virusHitsRequired}`;
+    setText(
+        el.virusProgress,
+        `Удаление вируса: ${virusHits}/${VIRUS_HITS_REQUIRED}`
+    );
+
+    setText(
+        el.virusTarget,
+        `REMOVE VIRUS ${virusHits}/${VIRUS_HITS_REQUIRED}`
+    );
 }
 
 function startVirusEvent() {
-    if (virusActive || !state) return;
+    if (virusActive || !state || !hasCpu()) return;
 
     virusActive = true;
 
-    state.autoClickerActive = false;
-    clickerAccumulator = 0;
-
     virusHits = 0;
-    virusHitsRequired = randomInteger(3, 7);
+
+    state.cpuLoad = 100;
 
     el.virusOverlay.hidden = false;
-    el.virusTarget.hidden = true;
+    el.virusTarget.hidden = false;
+
+    updateVirusProgress();
 
     startVirusAlarm();
-    updateVirusProgress();
-    render();
 
+    render();
     saveGame();
 
-    showMessage("VIRUS DETECTED — удали вирус!");
-
-    spawnVirusButton();
-}
-
-function spawnVirusButton() {
-    if (!virusActive) return;
-
-    const button = el.virusTarget;
-
-    const buttonWidth = 145;
-    const buttonHeight = 48;
-
-    const maxX = Math.max(
-        10,
-        window.innerWidth - buttonWidth - 10
+    showMessage(
+        "CPU OVERLOAD! Открой MY COMPUTER и удали вирус!"
     );
-
-    const maxY = Math.max(
-        100,
-        window.innerHeight - buttonHeight - 10
-    );
-
-    const x = randomInteger(10, maxX);
-    const y = randomInteger(90, maxY);
-
-    button.style.left = `${x}px`;
-    button.style.top = `${y}px`;
-
-    button.hidden = false;
-
-    playVirusTargetSound();
-
-    virusNextSpawnAt =
-        Date.now() + VIRUS_BUTTON_INTERVAL;
 
     clearVirusTimers();
 
     virusTimer = setTimeout(() => {
         failVirusEvent();
-    }, VIRUS_BUTTON_INTERVAL);
+    }, VIRUS_REPAIR_TIME);
 }
 
 function handleVirusTargetClick() {
     if (!virusActive) return;
 
-    clearVirusTimers();
-
-    el.virusTarget.hidden = true;
-
-    playPurchaseSound();
-
     virusHits++;
+
+    playVirusTargetSound();
 
     updateVirusProgress();
 
-    if (virusHits >= virusHitsRequired) {
+    if (virusHits >= VIRUS_HITS_REQUIRED) {
         completeVirusEvent();
         return;
     }
 
-    const delay = Math.max(
-        0,
-        virusNextSpawnAt - Date.now()
-    );
-
-    virusTimer = setTimeout(() => {
-        spawnVirusButton();
-    }, delay);
+    render();
 }
 
 function completeVirusEvent() {
@@ -2678,15 +4782,17 @@ function completeVirusEvent() {
 
     virusActive = false;
 
+    state.cpuLoad = CPU_AFTER_VIRUS;
+
     el.virusTarget.hidden = true;
     el.virusOverlay.hidden = true;
-
-    state.autoClickerActive = false;
 
     render();
     saveGame();
 
-    showMessage("VIRUS REMOVED — SYSTEM RESTORED!");
+    showMessage(
+        "VIRUS REMOVED — SYSTEM RESTORED!"
+    );
 }
 
 function failVirusEvent() {
@@ -2696,19 +4802,17 @@ function failVirusEvent() {
     if (!virusActive || !state) return;
 
     const loss = roundNumber(
-        state.balance * VIRUS_PENALTY
+        getWalletBalance() * VIRUS_PENALTY
     );
 
-    state.balance = roundNumber(
-        Math.max(0, state.balance - loss)
-    );
+    spend(loss);
 
     virusActive = false;
 
+    state.cpuLoad = CPU_AFTER_VIRUS;
+
     el.virusTarget.hidden = true;
     el.virusOverlay.hidden = true;
-
-    state.autoClickerActive = false;
 
     render();
     saveGame();
@@ -2716,7 +4820,7 @@ function failVirusEvent() {
     playErrorSound();
 
     showMessage(
-        `SYSTEM FAILURE — потеряно ${formatNumber(loss)} строк кода.`
+        `SYSTEM FAILURE — потеряно ${formatNumber(loss)} CODE.`
     );
 }
 
@@ -2725,52 +4829,51 @@ el.virusTarget.addEventListener(
     handleVirusTargetClick
 );
 
-function checkVirusChance() {
-    if (
-        virusActive ||
-        !state ||
-        Math.random() >= VIRUS_CHANCE
-    ) {
-        return false;
-    }
-
-    startVirusEvent();
-    return true;
-}
-
 
 // ============================================
-// 39. РУЧНОЙ КЛИК И АВТОКЛИК
+// 46. РУЧНОЙ КЛИК
 // ============================================
 
-function performGameClick(source = "manual") {
+function performGameClick() {
     if (!state || virusActive) return false;
 
     const earned = roundNumber(
         state.clickPower * getClickMultiplier()
     );
 
-    earn(earned, true);
+    const actualEarned = earn(earned, true);
 
-    playTypingSound(source);
+    if (actualEarned <= 0) {
+        if (!ramFullMessageShown) {
+            showMessage(
+                "RAM заполнена! Установи новую память или потрать CODE."
+            );
 
-    if (source === "manual") {
-        el.counter.classList.remove("counter-pop");
-        void el.counter.offsetWidth;
-        el.counter.classList.add("counter-pop");
+            ramFullMessageShown = true;
+        }
 
-        el.codeButton.classList.remove("is-pressed");
-        void el.codeButton.offsetWidth;
-        el.codeButton.classList.add("is-pressed");
-
-        spawnClickFeedback(earned);
-
-        setTimeout(() => {
-            el.codeButton.classList.remove("is-pressed");
-        }, 130);
+        return false;
     }
 
-    checkVirusChance();
+    playTypingSound();
+
+    el.counter.classList.remove("counter-pop");
+    void el.counter.offsetWidth;
+    el.counter.classList.add("counter-pop");
+
+    el.codeButton.classList.remove("is-pressed");
+    void el.codeButton.offsetWidth;
+    el.codeButton.classList.add("is-pressed");
+
+    spawnClickFeedback(actualEarned);
+
+    setTimeout(() => {
+        el.codeButton.classList.remove("is-pressed");
+    }, 130);
+
+    // CPU LOAD and temperature are separate systems.
+    addCpuLoad(CPU_LOAD_PER_CLICK);
+    addHeat(HEAT_PER_CLICK);
 
     return true;
 }
@@ -2793,7 +4896,7 @@ el.codeButton.addEventListener("click", () => {
 
 
 // ============================================
-// 40. ИГРОВОЙ ЦИКЛ
+// 47. ИГРОВОЙ ЦИКЛ
 // ============================================
 
 let lastLoopTime = Date.now();
@@ -2813,7 +4916,6 @@ function startGameLoops() {
             lastLoopTime = Date.now();
 
             generatorAccumulator = 0;
-            clickerAccumulator = 0;
 
             return;
         }
@@ -2827,44 +4929,32 @@ function startGameLoops() {
 
         lastLoopTime = now;
 
-        // DIGITAL SCREEN
-        if (state.autoGeneratorActive) {
+        // CPU LOAD and PC temperature cool down independently.
+        updateCpuLoad(elapsed);
+        updateTemperature(elapsed);
+
+        if (state.autoGeneratorActive && !virusActive) {
             generatorAccumulator += elapsed;
 
             while (
+                !virusActive &&
                 generatorAccumulator >= AUTO_GENERATOR_INTERVAL
             ) {
                 generatorAccumulator -= AUTO_GENERATOR_INTERVAL;
-                earn(getDigitalScreenReward());
+
+                const generatorEarned = earn(getDigitalScreenReward());
+
+                if (generatorEarned > 0) {
+                    addHeat(HEAT_PER_GENERATOR_TICK);
+                }
+
+                addCpuLoad(
+                    CPU_LOAD_PER_GENERATOR_TICK
+                );
             }
 
-        } else {
+        } else if (!state.autoGeneratorActive) {
             generatorAccumulator = 0;
-        }
-
-        // AUTO CLICKER
-        if (
-            state.autoClickerActive &&
-            !virusActive
-        ) {
-            clickerAccumulator += elapsed;
-
-            let ticks = 0;
-
-            while (
-                clickerAccumulator >= AUTO_CLICKER_INTERVAL &&
-                ticks < 5
-            ) {
-                clickerAccumulator -= AUTO_CLICKER_INTERVAL;
-                ticks++;
-
-                performGameClick("auto");
-
-                if (virusActive) break;
-            }
-
-        } else {
-            clickerAccumulator = 0;
         }
 
     }, 50);
@@ -2892,7 +4982,7 @@ function stopGameLoops() {
 
 
 // ============================================
-// 41. ПОКУПКА УЛУЧШЕНИЙ КЛИКА
+// 48. ПОКУПКА УЛУЧШЕНИЙ КЛИКА
 // ============================================
 
 el.buyUpgrade.addEventListener("click", () => {
@@ -2916,7 +5006,7 @@ el.buyUpgrade.addEventListener("click", () => {
 
 
 // ============================================
-// 42. DIGITAL SCREEN — ПОКУПКА
+// 49. DIGITAL SCREEN — ПОКУПКА
 // ============================================
 
 el.buyGenerator.addEventListener("click", () => {
@@ -2944,7 +5034,7 @@ el.buyGenerator.addEventListener("click", () => {
 
 
 // ============================================
-// 43. DIGITAL SCREEN — ПРОКАЧКА
+// 50. DIGITAL SCREEN — ПРОКАЧКА
 // ============================================
 
 el.upgradeGenerator.addEventListener("click", () => {
@@ -2972,7 +5062,7 @@ el.upgradeGenerator.addEventListener("click", () => {
 
 
 // ============================================
-// 44. DIGITAL SCREEN — ВКЛЮЧЕНИЕ
+// 51. DIGITAL SCREEN — ВКЛЮЧЕНИЕ
 // ============================================
 
 el.toggleGenerator.addEventListener("click", () => {
@@ -2995,57 +5085,7 @@ el.toggleGenerator.addEventListener("click", () => {
 
 
 // ============================================
-// 45. AUTO CLICKER — ПОКУПКА
-// ============================================
-
-el.buyClicker.addEventListener("click", () => {
-    if (
-        !state ||
-        state.autoClickerPurchased ||
-        !spend(AUTO_CLICKER_COST)
-    ) {
-        return;
-    }
-
-    state.autoClickerPurchased = true;
-    state.autoClickerActive = true;
-
-    clickerAccumulator = 0;
-
-    render();
-    saveGame();
-
-    showMessage(
-        "Auto Clicker установлен! Он работает со скоростью 5 кликов/сек."
-    );
-});
-
-
-// ============================================
-// 46. AUTO CLICKER — ВКЛЮЧЕНИЕ
-// ============================================
-
-el.toggleClicker.addEventListener("click", () => {
-    if (
-        !state ||
-        !state.autoClickerPurchased ||
-        virusActive
-    ) {
-        return;
-    }
-
-    state.autoClickerActive =
-        !state.autoClickerActive;
-
-    clickerAccumulator = 0;
-
-    render();
-    saveGame();
-});
-
-
-// ============================================
-// 47. DOUBLE CODE — ПОКУПКА
+// 52. DOUBLE CODE — ПОКУПКА
 // ============================================
 
 el.buyDouble.addEventListener("click", () => {
@@ -3067,7 +5107,7 @@ el.buyDouble.addEventListener("click", () => {
 
 
 // ============================================
-// 48. DOUBLE CODE — ИСПОЛЬЗОВАНИЕ
+// 53. DOUBLE CODE — ИСПОЛЬЗОВАНИЕ
 // ============================================
 
 el.useDouble.addEventListener("click", () => {
@@ -3094,7 +5134,7 @@ el.useDouble.addEventListener("click", () => {
 
 
 // ============================================
-// 49. SPEED POTION — ПОКУПКА
+// 54. SPEED POTION — ПОКУПКА
 // ============================================
 
 el.buySpeed.addEventListener("click", () => {
@@ -3116,7 +5156,7 @@ el.buySpeed.addEventListener("click", () => {
 
 
 // ============================================
-// 50. SPEED POTION — ИСПОЛЬЗОВАНИЕ
+// 55. SPEED POTION — ИСПОЛЬЗОВАНИЕ
 // ============================================
 
 el.useSpeed.addEventListener("click", () => {
@@ -3143,7 +5183,7 @@ el.useSpeed.addEventListener("click", () => {
 
 
 // ============================================
-// 51. ОБНОВЛЕНИЕ DIGITAL SCREEN
+// 56. ОБНОВЛЕНИЕ DIGITAL SCREEN
 // ============================================
 
 function renderDigitalScreen() {
@@ -3171,7 +5211,7 @@ function renderDigitalScreen() {
 
     el.buyGenerator.disabled =
         purchased ||
-        state.balance < AUTO_GENERATOR_COST;
+        getWalletBalance() < AUTO_GENERATOR_COST;
 
     el.buyGenerator.textContent =
         `Купить систему — ${formatNumber(AUTO_GENERATOR_COST)}`;
@@ -3194,7 +5234,7 @@ function renderDigitalScreen() {
 
         el.upgradeGenerator.disabled =
             !purchased ||
-            state.balance < nextCost;
+            getWalletBalance() < nextCost;
 
     } else {
         el.digitalScreenNextRow.hidden = true;
@@ -3226,7 +5266,7 @@ function renderDigitalScreen() {
     } else {
         el.generatorMessage.textContent =
             state.autoGeneratorActive
-                ? `Система включена. Уровень ${level}/10.`
+                ? `Система включена. Уровень ${level}/${DIGITAL_SCREEN_MAX_LEVEL}.`
                 : "Система выключена. Её можно улучшать даже в выключенном состоянии.";
     }
 
@@ -3236,7 +5276,7 @@ function renderDigitalScreen() {
 
 
 // ============================================
-// 52. ОБНОВЛЕНИЕ ЗЕЛИЙ
+// 57. ОБНОВЛЕНИЕ ЗЕЛИЙ
 // ============================================
 
 function updatePotionUI() {
@@ -3291,7 +5331,7 @@ function updatePotionUI() {
             : "Использовать Double Code";
 
     el.buyDouble.disabled =
-        state.balance < doubleCost;
+        getWalletBalance() < doubleCost;
 
     el.speedInventory.textContent =
         state.speedPotions;
@@ -3322,26 +5362,32 @@ function updatePotionUI() {
             : "Использовать Speed Potion";
 
     el.buySpeed.disabled =
-        state.balance < speedCost;
+        getWalletBalance() < speedCost;
 }
 
 
 // ============================================
-// 53. ОБНОВЛЕНИЕ ИНТЕРФЕЙСА
+// 58. ОБНОВЛЕНИЕ ИНТЕРФЕЙСА
 // ============================================
 
 function render() {
     if (!state) return;
 
     el.codeCounter.textContent =
-        formatNumber(state.balance);
+        formatNumber(getWalletBalance());
 
     el.totalEarned.textContent =
         formatNumber(state.totalEarned);
 
+    setText(
+        el.rewardBankBalance,
+        formatNumber(state.rewardBank || 0)
+    );
+
     el.codeButton.disabled = virusActive;
 
     // Улучшения клика.
+
     const upgrade =
         UPGRADES[state.nextUpgradeIndex];
 
@@ -3353,15 +5399,15 @@ function render() {
             formatNumber(upgrade.cost);
 
         el.buyUpgrade.disabled =
-            state.balance < upgrade.cost;
+            getWalletBalance() < upgrade.cost;
 
         el.buyUpgrade.textContent =
             `УЛУЧШИТЬ — ${formatNumber(upgrade.cost)}`;
 
         el.shopMessage.textContent =
-            state.balance >= upgrade.cost
+            getWalletBalance() >= upgrade.cost
                 ? "Достаточно строк для покупки."
-                : `Не хватает ${formatNumber(upgrade.cost - state.balance)} строк кода.`;
+                : `Не хватает ${formatNumber(upgrade.cost - getWalletBalance())} строк кода.`;
 
     } else {
         el.upgradePreview.textContent =
@@ -3374,48 +5420,17 @@ function render() {
             "Все доступные улучшения клика куплены.";
     }
 
-    // Digital Screen.
     renderDigitalScreen();
-
-    // Auto Clicker.
-    el.buyClicker.disabled =
-        state.autoClickerPurchased ||
-        state.balance < AUTO_CLICKER_COST;
-
-    el.buyClicker.textContent =
-        state.autoClickerPurchased
-            ? "Установлено"
-            : `Купить Auto Clicker — ${formatNumber(AUTO_CLICKER_COST)}`;
-
-    el.toggleClicker.hidden =
-        !state.autoClickerPurchased;
-
-    el.toggleClicker.textContent =
-        state.autoClickerActive
-            ? "Выключить Auto Clicker"
-            : "Включить Auto Clicker";
-
-    el.toggleClicker.disabled = virusActive;
-
-    el.clickerMessage.textContent =
-        state.autoClickerPurchased
-            ? (
-                state.autoClickerActive
-                    ? "Работает: 5 кликов в секунду."
-                    : "Auto Clicker выключен."
-            )
-            : "Автоматически нажимает CODE 5 раз в секунду.";
-
-    // Зелья.
     updatePotionUI();
-
-    // Дерево.
     renderBranches();
+    renderComputer();
+    renderCpu();
+    renderTemperature();
 }
 
 
 // ============================================
-// 54. НЕДЕЛЬНЫЙ РЕЙТИНГ
+// 59. НЕДЕЛЬНЫЙ РЕЙТИНГ
 // ============================================
 
 function getWeekKey(date = new Date()) {
@@ -3460,12 +5475,45 @@ function getLeaderboardEntries() {
 
 
 // ============================================
-// 55. НЕДЕЛЬНЫЕ НАГРАДЫ
+// 60. НЕДЕЛЬНЫЕ НАГРАДЫ
 // ============================================
+
+function notifyWeeklyRewardIfNeeded() {
+    if (!state || !state.lastWeeklyReward || state.lastWeeklyReward.notified) {
+        return false;
+    }
+
+    const paid = state.lastWeeklyReward;
+    state.lastWeeklyReward.notified = true;
+    saveGame();
+    showMessage(`Недельная награда за место #${paid.place}: +${formatNumber(paid.amount)} CODE зачислено в бонусный кошелёк!`);
+    return true;
+}
+
+function calculateWeeklyPrize(score, place) {
+    const rates = {
+        1: { rate: 0.02, minimum: 500, maximum: 5000000, speed: 3, double: 1 },
+        2: { rate: 0.01, minimum: 300, maximum: 2500000, speed: 1, double: 1 },
+        3: { rate: 0.005, minimum: 150, maximum: 1000000, speed: 1, double: 1 }
+    };
+
+    const tier = rates[place];
+    if (!tier || score < 1000) return null;
+
+    const amount = Math.min(
+        tier.maximum,
+        Math.max(tier.minimum, Math.floor(score * tier.rate))
+    );
+
+    return {
+        amount,
+        speed: tier.speed,
+        double: tier.double
+    };
+}
 
 function checkWeekRollover() {
     const currentWeek = getWeekKey();
-
     const previousWeek = localStorage.getItem(KEYS.week);
 
     if (!previousWeek) {
@@ -3483,30 +5531,33 @@ function checkWeekRollover() {
     const winners = [];
 
     ranking.slice(0, 3).forEach((player, index) => {
-        if (player.weeklyEarned <= 0) return;
+        if (player.weeklyEarned < 1000) return;
 
-        const saved = readJson(
-            accountSaveKey(player.key),
-            defaultState()
+        const place = index + 1;
+        const prize = calculateWeeklyPrize(player.weeklyEarned, place);
+        if (!prize) return;
+
+        const saved = readJson(accountSaveKey(player.key), defaultState());
+        const alreadyPaid = Boolean(
+            saved.lastWeeklyReward &&
+            saved.lastWeeklyReward.week === previousWeek &&
+            saved.lastWeeklyReward.paid === true
         );
 
-        const reward = index === 0
-            ? {
-                balance: 25000,
-                speed: 3,
-                double: 1
-            }
-            : {
-                balance: 10000,
-                speed: 1,
-                double: 1
+        if (!alreadyPaid) {
+            saved.rewardBank = roundNumber(
+                Math.max(0, Number(saved.rewardBank) || 0) + prize.amount
+            );
+            saved.speedPotions = (Number(saved.speedPotions) || 0) + prize.speed;
+            saved.doublePotions = (Number(saved.doublePotions) || 0) + prize.double;
+            saved.lastWeeklyReward = {
+                week: previousWeek,
+                place,
+                amount: prize.amount,
+                paid: true,
+                notified: false
             };
-
-        saved.balance =
-            roundNumber(saved.balance + reward.balance);
-
-        saved.speedPotions += reward.speed;
-        saved.doublePotions += reward.double;
+        }
 
         saved.weeklyEarned = 0;
 
@@ -3517,33 +5568,25 @@ function checkWeekRollover() {
 
         winners.push({
             username: player.username,
-            place: index + 1,
+            place,
             week: previousWeek,
-            score: player.weeklyEarned
+            score: player.weeklyEarned,
+            reward: prize.amount,
+            paid: true
         });
     });
 
+    // Reset weekly totals for every account saved on this browser.
     for (const key of Object.keys(accounts)) {
-        const saved = readJson(
-            accountSaveKey(key),
-            defaultState()
-        );
-
+        const saved = readJson(accountSaveKey(key), defaultState());
         saved.weeklyEarned = 0;
-
-        localStorage.setItem(
-            accountSaveKey(key),
-            JSON.stringify(saved)
-        );
+        localStorage.setItem(accountSaveKey(key), JSON.stringify(saved));
     }
 
     const history = readJson(KEYS.winners, []);
-
     localStorage.setItem(
         KEYS.winners,
-        JSON.stringify(
-            [...winners, ...history].slice(0, 30)
-        )
+        JSON.stringify([...winners, ...history].slice(0, 30))
     );
 
     localStorage.setItem(KEYS.week, currentWeek);
@@ -3557,7 +5600,7 @@ function checkWeekRollover() {
 
 
 // ============================================
-// 56. TOP 100
+// 61. TOP 100
 // ============================================
 
 function renderLeaderboard() {
@@ -3588,7 +5631,7 @@ function renderLeaderboard() {
     }
 
     el.leaderboardWeekInfo.textContent =
-        `Неделя началась: ${getWeekKey()}. Рейтинг обновляется по UTC.`;
+        `Неделя началась: ${getWeekKey()} (UTC). Рейтинг и выплаты работают среди аккаунтов этого браузера.`;
 
     if (entries.length === 0) {
         const empty = document.createElement("li");
@@ -3636,8 +5679,9 @@ function renderLeaderboard() {
         history.slice(0, 10).forEach(winner => {
             const item = document.createElement("p");
 
-            item.textContent =
-                `#${winner.place} ${winner.username} — ${winner.week}`;
+            item.textContent = winner.paid
+                ? `#${winner.place} ${winner.username} — ${winner.week} · выплачено +${formatNumber(winner.reward || 0)} CODE`
+                : `#${winner.place} ${winner.username} — ${winner.week}`;
 
             el.previousWinners.appendChild(item);
         });
@@ -3648,7 +5692,7 @@ function renderLeaderboard() {
 
 
 // ============================================
-// 57. ОКНА И ПАНЕЛИ
+// 62. ОКНА И ПАНЕЛИ
 // ============================================
 
 function closeAllPanels() {
@@ -3657,10 +5701,31 @@ function closeAllPanels() {
     el.settingsPanel.hidden = true;
     el.branchesPanel.hidden = true;
 
+    if (el.computerPanel) {
+        el.computerPanel.hidden = true;
+    }
+
+    if (el.partsShopPanel) {
+        el.partsShopPanel.hidden = true;
+    }
+
     el.openShop.setAttribute("aria-expanded", "false");
     el.openSettings.setAttribute("aria-expanded", "false");
     el.openBranches.setAttribute("aria-expanded", "false");
+
+    if (el.openComputer) {
+        el.openComputer.setAttribute("aria-expanded", "false");
+    }
+
+    if (el.openPartsShop) {
+        el.openPartsShop.setAttribute("aria-expanded", "false");
+    }
 }
+
+
+// ============================================
+// 62.1. ОБЫЧНЫЙ МАГАЗИН
+// ============================================
 
 el.openShop.addEventListener("click", () => {
     closeAllPanels();
@@ -3674,6 +5739,11 @@ el.closeShop.addEventListener("click", () => {
     el.openShop.setAttribute("aria-expanded", "false");
 });
 
+
+// ============================================
+// 62.2. НАСТРОЙКИ
+// ============================================
+
 el.openSettings.addEventListener("click", () => {
     closeAllPanels();
 
@@ -3685,6 +5755,11 @@ el.closeSettings.addEventListener("click", () => {
     el.settingsPanel.hidden = true;
     el.openSettings.setAttribute("aria-expanded", "false");
 });
+
+
+// ============================================
+// 62.3. ДЕРЕВО ПРОКАЧКИ
+// ============================================
 
 el.openBranches.addEventListener("click", () => {
     closeAllPanels();
@@ -3700,6 +5775,149 @@ el.closeBranches.addEventListener("click", () => {
     el.openBranches.setAttribute("aria-expanded", "false");
 });
 
+
+// ============================================
+// 62.4. MY COMPUTER
+// ============================================
+
+if (el.openComputer) {
+    el.openComputer.addEventListener("click", () => {
+        closeAllPanels();
+
+        if (!el.computerPanel) return;
+
+        renderComputer();
+        renderCpu();
+
+        el.computerPanel.hidden = false;
+
+        el.openComputer.setAttribute(
+            "aria-expanded",
+            "true"
+        );
+    });
+}
+
+if (el.closeComputer) {
+    el.closeComputer.addEventListener("click", () => {
+        if (el.computerPanel) {
+            el.computerPanel.hidden = true;
+        }
+
+        if (el.openComputer) {
+            el.openComputer.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+        }
+    });
+}
+
+
+// ============================================
+// 62.5. COMPONENT SHOP
+// ============================================
+
+if (el.openPartsShop) {
+    el.openPartsShop.addEventListener("click", () => {
+        closeAllPanels();
+
+        if (!el.partsShopPanel) return;
+
+        renderComputer();
+
+        el.partsShopPanel.hidden = false;
+
+        el.openPartsShop.setAttribute(
+            "aria-expanded",
+            "true"
+        );
+    });
+}
+
+if (el.closePartsShop) {
+    el.closePartsShop.addEventListener("click", () => {
+        if (el.partsShopPanel) {
+            el.partsShopPanel.hidden = true;
+        }
+
+        if (el.openPartsShop) {
+            el.openPartsShop.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+        }
+    });
+}
+
+
+// ============================================
+// 62.6. ПОКУПКА RAM
+// ============================================
+
+if (el.buyRamUpgrade) {
+    el.buyRamUpgrade.addEventListener(
+        "click",
+        buyRamUpgrade
+    );
+}
+
+
+// ============================================
+// 62.7. ПОКУПКА STORAGE
+// ============================================
+
+if (el.storageUpgradeButton) {
+    el.storageUpgradeButton.addEventListener(
+        "click",
+        buyStorageUpgrade
+    );
+}
+
+// ============================================
+// 62.8. MOTHERBOARD И CPU
+// ============================================
+
+if (el.buyMotherboard) {
+    el.buyMotherboard.addEventListener(
+        "click",
+        buyMotherboard
+    );
+}
+
+if (el.buyCpu) {
+    el.buyCpu.addEventListener(
+        "click",
+        buyCpu
+    );
+}
+
+if (el.buyGpu) {
+    el.buyGpu.addEventListener(
+        "click",
+        buyGpu
+    );
+}
+
+if (el.buyCooling) {
+    el.buyCooling.addEventListener(
+        "click",
+        buyCooling
+    );
+}
+
+if (el.activateCooling) {
+    el.activateCooling.addEventListener(
+        "click",
+        activateCooling
+    );
+}
+
+
+// ============================================
+// 62.9. РЕЙТИНГ
+// ============================================
+
 el.openLeaderboard.addEventListener("click", () => {
     closeAllPanels();
 
@@ -3712,6 +5930,11 @@ el.closeLeaderboard.addEventListener("click", () => {
     el.leaderboardPanel.hidden = true;
 });
 
+
+// ============================================
+// 62.9. ЗАКРЫТИЕ ОКОН
+// ============================================
+
 document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
         closeAllPanels();
@@ -3721,7 +5944,7 @@ document.addEventListener("keydown", event => {
 
 
 // ============================================
-// 58. ПАУЗА И ТАЙМЕРЫ
+// 63. ПАУЗА И ТАЙМЕРЫ
 // ============================================
 
 function updateTimers() {
@@ -3748,7 +5971,6 @@ function updateTimers() {
 
 document.addEventListener("visibilitychange", () => {
     generatorAccumulator = 0;
-    clickerAccumulator = 0;
 
     if (document.hidden) {
         saveGame();
@@ -3769,7 +5991,7 @@ window.addEventListener("pagehide", saveGame);
 
 
 // ============================================
-// 59. ИНИЦИАЛИЗАЦИЯ АККАУНТОВ
+// 64. ИНИЦИАЛИЗАЦИЯ АККАУНТОВ
 // ============================================
 
 function initializeAccounts() {
@@ -3812,7 +6034,7 @@ function restoreLogin() {
 
 
 // ============================================
-// 60. ПЕРИОДИЧЕСКОЕ СОХРАНЕНИЕ
+// 65. ПЕРИОДИЧЕСКОЕ СОХРАНЕНИЕ
 // ============================================
 
 setInterval(() => {
@@ -3825,7 +6047,7 @@ setInterval(() => {
 
 
 // ============================================
-// 61. ПРОВЕРКА НОВОЙ НЕДЕЛИ
+// 66. ПРОВЕРКА НОВОЙ НЕДЕЛИ
 // ============================================
 
 setInterval(() => {
@@ -3833,16 +6055,19 @@ setInterval(() => {
 
     if (changed && state) {
         render();
+        const rewardNotified = notifyWeeklyRewardIfNeeded();
         saveGame();
 
-        showMessage("Началась новая неделя рейтинга!");
+        if (!rewardNotified) {
+            showMessage("Началась новая неделя рейтинга!");
+        }
     }
 
 }, 60000);
 
 
 // ============================================
-// 62. ЗВУКИ КНОПОК
+// 67. ЗВУКИ КНОПОК
 // ============================================
 
 document.addEventListener("click", event => {
@@ -3872,8 +6097,10 @@ document.addEventListener("click", event => {
 
 
 // ============================================
-// 63. ЗАПУСК
+// 68. ЗАПУСК
 // ============================================
+
+removeAutoClickerMarkup();
 
 loadAudioSettings();
 
