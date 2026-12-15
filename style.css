@@ -1,5 +1,5 @@
 /* ============================================
-   HACKER CLICKER — VISUAL REDESIGN
+   HACKER CLICKER 1.0.1 — VISUAL REDESIGN
 ============================================ */
 
 :root {
@@ -33,16 +33,8 @@ body {
     overflow: hidden;
     color: var(--text);
     background:
-        radial-gradient(
-            ellipse at 50% 42%,
-            rgba(19, 84, 43, 0.2),
-            transparent 43%
-        ),
-        radial-gradient(
-            ellipse at 15% 85%,
-            rgba(14, 87, 67, 0.13),
-            transparent 36%
-        ),
+        radial-gradient(ellipse at 50% 42%, rgba(19,84,43,.2), transparent 43%),
+        radial-gradient(ellipse at 15% 85%, rgba(14,87,67,.13), transparent 36%),
         var(--bg);
     font-family: Inter, "Segoe UI", Arial, sans-serif;
     letter-spacing: .01em;
@@ -60,31 +52,15 @@ body::after {
 body::before {
     opacity: .18;
     background-image:
-        linear-gradient(
-            rgba(89, 255, 140, .055) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(89, 255, 140, .055) 1px,
-            transparent 1px
-        );
+        linear-gradient(rgba(89,255,140,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(89,255,140,.055) 1px, transparent 1px);
     background-size: 46px 46px;
-    mask-image: radial-gradient(
-        ellipse at center,
-        black 15%,
-        transparent 82%
-    );
+    mask-image: radial-gradient(ellipse at center, black 15%, transparent 82%);
 }
 
 body::after {
     opacity: .65;
-    background:
-        radial-gradient(
-            ellipse at 70% 20%,
-            rgba(50, 170, 95, .09),
-            transparent 50%
-        );
+    background: radial-gradient(ellipse at 70% 20%, rgba(50,170,95,.09), transparent 50%);
     animation: ambient-background 16s ease-in-out infinite alternate;
 }
 
@@ -140,12 +116,8 @@ input:focus-visible {
     justify-content: center;
     padding: 18px;
     background:
-        radial-gradient(
-            ellipse at 50% 35%,
-            rgba(43, 154, 83, .16),
-            transparent 46%
-        ),
-        rgba(4, 9, 6, .97);
+        radial-gradient(ellipse at 50% 35%, rgba(43,154,83,.16), transparent 46%),
+        rgba(4,9,6,.97);
     animation: screen-fade-in .55s ease both;
 }
 
@@ -154,15 +126,11 @@ input:focus-visible {
     padding: 30px;
     border: 1px solid var(--line-strong);
     border-radius: 18px;
-    background: linear-gradient(
-        145deg,
-        rgba(14, 28, 19, .98),
-        rgba(7, 13, 10, .98)
-    );
+    background: linear-gradient(145deg, rgba(14,28,19,.98), rgba(7,13,10,.98));
     box-shadow:
-        0 0 0 1px rgba(91, 255, 137, .05),
+        0 0 0 1px rgba(91,255,137,.05),
         0 24px 80px rgba(0,0,0,.55),
-        0 0 55px rgba(42, 255, 104, .08);
+        0 0 55px rgba(42,255,104,.08);
     animation: card-rise .55s var(--ease) both;
 }
 
@@ -193,7 +161,7 @@ input:focus-visible {
     flex: 1;
     padding: 12px;
     color: var(--muted);
-    border: 1px solid rgba(126, 167, 139, .2);
+    border: 1px solid rgba(126,167,139,.2);
     border-radius: 9px;
     background: rgba(255,255,255,.025);
     cursor: pointer;
@@ -202,7 +170,7 @@ input:focus-visible {
 .auth-tab.active {
     color: var(--green-bright);
     border-color: var(--line-strong);
-    background: rgba(69, 255, 126, .09);
+    background: rgba(69,255,126,.09);
     box-shadow: inset 0 0 20px rgba(69,255,126,.035);
 }
 
@@ -228,12 +196,9 @@ input:focus-visible {
     width: 100%;
     padding: 13px 14px;
     color: var(--text);
-    border: 1px solid rgba(126, 167, 139, .25);
+    border: 1px solid rgba(126,167,139,.25);
     border-radius: 9px;
     background: rgba(0,0,0,.28);
-    transition:
-        border-color .2s ease,
-        box-shadow .2s ease;
 }
 
 .auth-card input:focus {
@@ -249,14 +214,10 @@ input:focus-visible {
     border: 1px solid #8affaa;
     border-radius: 9px;
     background: linear-gradient(135deg, #7dffa1, #3ad573);
-    box-shadow: 0 7px 22px rgba(54, 220, 111, .16);
+    box-shadow: 0 7px 22px rgba(54,220,111,.16);
     font-weight: 800;
     letter-spacing: .08em;
     cursor: pointer;
-}
-
-.auth-submit:hover {
-    box-shadow: 0 10px 28px rgba(54, 220, 111, .28);
 }
 
 .auth-submit:disabled {
@@ -300,13 +261,7 @@ input:focus-visible {
     pointer-events: none;
     scrollbar-width: none;
     scroll-behavior: smooth;
-    mask-image: linear-gradient(
-        to bottom,
-        rgba(0,0,0,.06),
-        #000 12%,
-        #000 85%,
-        transparent
-    );
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,.06), #000 12%, #000 85%, transparent);
 }
 
 #terminal-background::-webkit-scrollbar {
@@ -322,7 +277,7 @@ input:focus-visible {
 
 .terminal-line {
     min-height: 27px;
-    color: rgba(91, 255, 139, .36);
+    color: rgba(91,255,139,.36);
     white-space: nowrap;
     text-shadow: 0 0 11px rgba(60,255,115,.14);
     animation: terminal-line-in .22s ease both;
@@ -342,9 +297,9 @@ input:focus-visible {
     padding: 16px 27px 13px;
     transform: translateX(-50%);
     text-align: center;
-    border: 1px solid rgba(102, 255, 145, .15);
+    border: 1px solid rgba(102,255,145,.15);
     border-radius: 15px;
-    background: rgba(5, 14, 8, .68);
+    background: rgba(5,14,8,.68);
     box-shadow:
         0 10px 35px rgba(0,0,0,.14),
         inset 0 0 22px rgba(83,255,129,.025),
@@ -363,7 +318,7 @@ input:focus-visible {
 
 #code-counter {
     color: var(--green-bright);
-    font: 800 clamp(30px, 5vw, 42px)/1.15 Consolas, monospace;
+    font: 800 clamp(30px,5vw,42px)/1.15 Consolas, monospace;
     text-shadow: 0 0 25px rgba(103,255,145,.24);
     font-variant-numeric: tabular-nums;
 }
@@ -391,33 +346,35 @@ input:focus-visible {
 #open-shop,
 #open-leaderboard,
 #open-settings,
-#open-branches {
+#open-branches,
+#open-computer {
     position: fixed;
     top: 24px;
     z-index: 8;
     min-height: 43px;
-    padding: 0 17px;
+    padding: 0 15px;
     color: #d7eee0;
-    border: 1px solid rgba(104, 255, 145, .25);
+    border: 1px solid rgba(104,255,145,.25);
     border-radius: 10px;
-    background: rgba(9, 22, 14, .84);
+    background: rgba(9,22,14,.84);
     box-shadow:
         0 8px 24px rgba(0,0,0,.2),
         inset 0 1px 0 rgba(255,255,255,.035);
     backdrop-filter: blur(12px);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 750;
-    letter-spacing: .06em;
+    letter-spacing: .05em;
     cursor: pointer;
 }
 
 #open-shop:hover,
 #open-leaderboard:hover,
 #open-settings:hover,
-#open-branches:hover {
+#open-branches:hover,
+#open-computer:hover {
     color: var(--green-bright);
     border-color: rgba(104,255,145,.65);
-    background: rgba(23, 55, 33, .92);
+    background: rgba(23,55,33,.92);
     box-shadow: 0 0 23px rgba(69,255,126,.12);
 }
 
@@ -426,11 +383,15 @@ input:focus-visible {
 }
 
 #open-settings {
-    right: 144px;
+    right: 120px;
 }
 
 #open-branches {
-    right: 294px;
+    right: 260px;
+}
+
+#open-computer {
+    right: 405px;
 }
 
 #open-leaderboard {
@@ -454,17 +415,13 @@ input:focus-visible {
 
 #code-button {
     position: relative;
-    width: clamp(210px, 27vw, 270px);
+    width: clamp(210px,27vw,270px);
     height: 88px;
     overflow: hidden;
     color: #eaffef;
     border: 1px solid rgba(144,255,174,.85);
     border-radius: 15px;
-    background: linear-gradient(
-        135deg,
-        rgba(24, 76, 42, .96),
-        rgba(8, 29, 16, .98)
-    );
+    background: linear-gradient(135deg, rgba(24,76,42,.96), rgba(8,29,16,.98));
     box-shadow:
         0 0 0 5px rgba(76,255,126,.045),
         0 13px 40px rgba(0,0,0,.38),
@@ -483,12 +440,7 @@ input:focus-visible {
     inset: 0;
     content: "";
     opacity: .65;
-    background: linear-gradient(
-        110deg,
-        transparent 20%,
-        rgba(255,255,255,.11) 48%,
-        transparent 72%
-    );
+    background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,.11) 48%, transparent 72%);
     transform: translateX(-120%);
     transition: transform .6s var(--ease);
 }
@@ -523,17 +475,12 @@ input:focus-visible {
     animation: none;
 }
 
-
-/* ВСПЛЫВАЮЩИЕ ЧИСЛА */
-
 .click-feedback {
     position: absolute;
     z-index: 5;
     color: #b8ffc8;
     font: 800 17px Consolas, monospace;
-    text-shadow:
-        0 0 8px rgba(103,255,145,.8),
-        0 0 18px rgba(103,255,145,.45);
+    text-shadow: 0 0 8px rgba(103,255,145,.8), 0 0 18px rgba(103,255,145,.45);
     white-space: nowrap;
     pointer-events: none;
     animation: click-float .8s ease-out forwards;
@@ -553,65 +500,71 @@ input:focus-visible {
 
 
 /* ============================================
-   PANELS
+   GENERAL PANELS
 ============================================ */
 
 .shop-panel,
 #leaderboard-panel,
 .settings-panel,
-.branches-panel {
+.branches-panel,
+.computer-panel,
+.parts-shop-panel {
     position: fixed;
     z-index: 12;
     top: 50%;
-    max-height: min(88vh, 900px);
+    max-height: min(88vh,900px);
     overflow: auto;
     padding: 20px;
     color: var(--text);
     border: 1px solid rgba(104,255,145,.34);
     border-radius: 16px;
-    background: linear-gradient(
-        155deg,
-        rgba(11, 24, 16, .985),
-        rgba(5, 11, 8, .985)
-    );
+    background: linear-gradient(155deg, rgba(11,24,16,.985), rgba(5,11,8,.985));
     box-shadow:
         var(--shadow),
         0 0 45px rgba(52,255,115,.08),
         inset 0 1px 0 rgba(255,255,255,.045);
-    scrollbar-color: rgba(91, 220, 125, .35) transparent;
+    scrollbar-color: rgba(91,220,125,.35) transparent;
     scrollbar-width: thin;
     backdrop-filter: blur(18px);
     animation: panel-in .25s var(--ease) both;
 }
 
-.shop-panel {
+.shop-panel,
+.settings-panel {
     right: 24px;
-    width: min(390px, calc(100vw - 32px));
+    width: min(390px,calc(100vw - 32px));
     transform: translateY(-50%);
 }
 
 #leaderboard-panel {
     left: 24px;
-    width: min(420px, calc(100vw - 32px));
-    transform: translateY(-50%);
-}
-
-.settings-panel {
-    right: 24px;
-    width: min(390px, calc(100vw - 32px));
+    width: min(420px,calc(100vw - 32px));
     transform: translateY(-50%);
 }
 
 .branches-panel {
     left: 50%;
-    width: min(870px, calc(100vw - 32px));
-    transform: translate(-50%, -50%);
+    width: min(870px,calc(100vw - 32px));
+    transform: translate(-50%,-50%);
+}
+
+.computer-panel {
+    left: 50%;
+    width: min(850px,calc(100vw - 32px));
+    transform: translate(-50%,-50%);
+}
+
+.parts-shop-panel {
+    right: 24px;
+    width: min(430px,calc(100vw - 32px));
+    transform: translateY(-50%);
 }
 
 .shop-header,
 .leaderboard-header,
 .settings-header,
-.branches-header {
+.branches-header,
+.computer-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -622,7 +575,8 @@ input:focus-visible {
 .shop-header h2,
 .leaderboard-header h2,
 .settings-header h2,
-.branches-header h2 {
+.branches-header h2,
+.computer-header h2 {
     margin: 0;
     color: var(--green-bright);
     font-size: 20px;
@@ -667,7 +621,7 @@ input:focus-visible {
 
 
 /* ============================================
-   SHOP CARDS
+   OLD SHOP CARDS
 ============================================ */
 
 .upgrade-card {
@@ -676,11 +630,7 @@ input:focus-visible {
     margin-bottom: 12px;
     border: 1px solid rgba(126,174,139,.17);
     border-radius: 12px;
-    background: linear-gradient(
-        130deg,
-        rgba(23, 44, 29, .64),
-        rgba(8, 18, 12, .76)
-    );
+    background: linear-gradient(130deg, rgba(23,44,29,.64), rgba(8,18,12,.76));
     transition:
         transform .22s var(--ease),
         border-color .22s ease,
@@ -692,14 +642,8 @@ input:focus-visible {
 .upgrade-card:hover {
     transform: translateY(-2px);
     border-color: rgba(104,255,145,.38);
-    box-shadow:
-        0 9px 25px rgba(0,0,0,.19),
-        0 0 19px rgba(69,255,126,.05);
-    background: linear-gradient(
-        130deg,
-        rgba(27, 55, 36, .76),
-        rgba(8, 18, 12, .84)
-    );
+    box-shadow: 0 9px 25px rgba(0,0,0,.19), 0 0 19px rgba(69,255,126,.05);
+    background: linear-gradient(130deg, rgba(27,55,36,.76), rgba(8,18,12,.84));
 }
 
 .upgrade-card:last-child {
@@ -733,7 +677,7 @@ input:focus-visible {
     color: #dff9e7;
     border: 1px solid rgba(108,255,149,.28);
     border-radius: 8px;
-    background: rgba(57, 134, 78, .17);
+    background: rgba(57,134,78,.17);
     font-size: 12px;
     font-weight: 650;
     cursor: pointer;
@@ -776,31 +720,379 @@ input:focus-visible {
 .level-chip {
     padding: 5px 8px;
     color: var(--green-bright);
-    border: 1px solid rgba(104, 255, 145, .27);
+    border: 1px solid rgba(104,255,145,.27);
     border-radius: 20px;
-    background: rgba(69, 255, 126, .08);
+    background: rgba(69,255,126,.08);
     font: 700 10px Consolas, monospace;
     white-space: nowrap;
 }
 
 .digital-card {
-    border-color: rgba(104, 255, 145, .28);
-    background: linear-gradient(
-        135deg,
-        rgba(22, 52, 31, .8),
-        rgba(7, 18, 12, .92)
-    );
+    border-color: rgba(104,255,145,.28);
+    background: linear-gradient(135deg, rgba(22,52,31,.8), rgba(7,18,12,.92));
 }
 
 #upgrade-auto-generator {
-    border-color: rgba(112, 220, 255, .38);
-    background: rgba(38, 107, 130, .18);
+    border-color: rgba(112,220,255,.38);
+    background: rgba(38,107,130,.18);
 }
 
 #upgrade-auto-generator:hover:not(:disabled) {
     color: #06151a;
     border-color: #a4eaff;
     background: linear-gradient(135deg, #9cecff, #55c9ef);
+}
+
+
+/* ============================================
+   MY COMPUTER
+============================================ */
+
+.computer-intro {
+    margin: 0 0 18px;
+    color: #91a99a;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.pc-board {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 13px;
+    padding: 16px;
+    border: 1px solid rgba(104,255,145,.22);
+    border-radius: 14px;
+    background:
+        radial-gradient(ellipse at 50% 50%, rgba(34,112,58,.09), transparent 70%),
+        rgba(2,9,5,.62);
+    box-shadow: inset 0 0 35px rgba(54,255,116,.025);
+}
+
+.pc-slot {
+    position: relative;
+    min-height: 150px;
+    padding: 13px;
+    overflow: hidden;
+    border: 1px solid rgba(126,174,139,.2);
+    border-radius: 11px;
+    background: linear-gradient(145deg, rgba(17,34,22,.72), rgba(5,13,8,.9));
+    transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.pc-slot.missing {
+    border-style: dashed;
+    border-color: rgba(255,91,104,.3);
+    background: linear-gradient(145deg, rgba(50,15,19,.2), rgba(8,12,9,.9));
+}
+
+.pc-slot.missing:hover {
+    border-color: rgba(255,91,104,.6);
+    box-shadow: 0 0 20px rgba(255,65,75,.06);
+}
+
+.pc-slot.installed {
+    border-color: rgba(103,255,145,.55);
+    background: linear-gradient(145deg, rgba(22,62,34,.5), rgba(5,17,9,.94));
+    box-shadow: inset 0 0 24px rgba(103,255,145,.045), 0 0 16px rgba(103,255,145,.06);
+}
+
+.pc-slot-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.pc-slot-heading strong {
+    color: #d8f8e1;
+    font: 800 11px Consolas, monospace;
+    letter-spacing: .08em;
+}
+
+.pc-slot-heading span {
+    color: #ff858b;
+    font: 700 8px Consolas, monospace;
+    white-space: nowrap;
+}
+
+.pc-slot.installed .pc-slot-heading span {
+    color: var(--green-bright);
+}
+
+.pc-slot p {
+    margin: 10px 0 0;
+    color: #82988a;
+    font-size: 10px;
+}
+
+.pc-slot > strong {
+    display: block;
+    margin-top: 7px;
+    color: var(--green-bright);
+    font: 700 11px Consolas, monospace;
+}
+
+.pc-slot-outline {
+    position: relative;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+    border: 1px solid rgba(130,160,139,.2);
+    border-radius: 7px;
+    background: rgba(0,0,0,.23);
+}
+
+.pc-slot.missing .pc-slot-outline {
+    border-color: rgba(255,91,104,.23);
+}
+
+.pc-slot.installed .pc-slot-outline {
+    border-color: rgba(103,255,145,.45);
+    box-shadow: inset 0 0 15px rgba(103,255,145,.07), 0 0 12px rgba(103,255,145,.08);
+}
+
+.outline-chip {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255,105,114,.6);
+    border-radius: 5px;
+    box-shadow: 0 0 12px rgba(255,80,91,.12);
+}
+
+.outline-chip::after {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    content: "";
+    border: 1px dashed rgba(255,105,114,.45);
+    transform: translate(8px,8px);
+}
+
+.outline-line {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    height: 1px;
+    background: rgba(255,105,114,.3);
+}
+
+.outline-line:first-of-type {
+    top: 13px;
+}
+
+.outline-line:last-of-type {
+    bottom: 13px;
+}
+
+.cpu-core {
+    width: 37px;
+    height: 37px;
+    border: 2px solid rgba(255,105,114,.55);
+    border-radius: 5px;
+    box-shadow: 0 0 12px rgba(255,80,91,.12), inset 0 0 10px rgba(255,80,91,.08);
+}
+
+.cpu-core::after {
+    display: block;
+    width: 19px;
+    height: 19px;
+    margin: 7px;
+    content: "";
+    border: 1px dashed rgba(255,105,114,.6);
+    border-radius: 3px;
+}
+
+.gpu-core {
+    width: 78%;
+    height: 25px;
+    border: 1px solid rgba(255,105,114,.55);
+    border-radius: 4px;
+    box-shadow: 0 0 10px rgba(255,80,91,.1);
+}
+
+.gpu-core::after {
+    display: block;
+    width: 16px;
+    height: 16px;
+    margin: 3px auto;
+    content: "";
+    border: 1px dashed rgba(255,105,114,.55);
+    border-radius: 50%;
+}
+
+.ram-stick {
+    position: relative;
+    width: 80%;
+    height: 20px;
+    border: 1px solid rgba(103,255,145,.75);
+    border-radius: 3px;
+    background: linear-gradient(90deg, rgba(26,104,51,.7), rgba(76,255,126,.15), rgba(26,104,51,.7));
+    box-shadow: 0 0 13px rgba(103,255,145,.15);
+}
+
+.ram-stick::before {
+    position: absolute;
+    left: 9px;
+    right: 9px;
+    bottom: -5px;
+    height: 4px;
+    content: "";
+    background: repeating-linear-gradient(90deg, #76ff9c 0 4px, transparent 4px 8px);
+}
+
+.storage-core {
+    width: 56px;
+    height: 31px;
+    border: 1px solid rgba(255,105,114,.6);
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(255,80,91,.1);
+}
+
+.storage-core::after {
+    display: block;
+    width: 12px;
+    height: 12px;
+    margin: 8px auto;
+    content: "";
+    border: 1px solid rgba(255,105,114,.55);
+    border-radius: 50%;
+}
+
+.cooling-fan {
+    width: 39px;
+    height: 39px;
+    border: 2px solid rgba(255,105,114,.55);
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(255,80,91,.1);
+}
+
+.cooling-fan::before,
+.cooling-fan::after {
+    position: absolute;
+    width: 28px;
+    height: 1px;
+    content: "";
+    background: rgba(255,105,114,.55);
+}
+
+.cooling-fan::after {
+    transform: rotate(90deg);
+}
+
+.computer-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.computer-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 11px 9px;
+    border: 1px solid rgba(103,255,145,.17);
+    border-radius: 9px;
+    background: rgba(6,18,10,.75);
+}
+
+.computer-stat span {
+    color: #849b8c;
+    font: 9px Consolas, monospace;
+    letter-spacing: .07em;
+}
+
+.computer-stat strong {
+    color: var(--green-bright);
+    font: 700 13px Consolas, monospace;
+}
+
+.ram-storage-bar {
+    height: 8px;
+    margin-top: 13px;
+    overflow: hidden;
+    border: 1px solid rgba(103,255,145,.2);
+    border-radius: 20px;
+    background: rgba(0,0,0,.55);
+}
+
+#ram-storage-fill {
+    width: 5%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #31b95e, #9affb4);
+    box-shadow: 0 0 12px rgba(103,255,145,.35);
+    transition: width .3s ease;
+}
+
+.computer-status-message {
+    min-height: 18px;
+    margin: 12px 0;
+    color: #91c9a1;
+    font-size: 11px;
+}
+
+.computer-shop-button {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px;
+    color: #06130a;
+    border: 1px solid #9affb4;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #8affaa, #43d879);
+    box-shadow: 0 5px 20px rgba(69,255,126,.12);
+    font-size: 12px;
+    font-weight: 850;
+    letter-spacing: .08em;
+    cursor: pointer;
+}
+
+.computer-shop-button:hover {
+    box-shadow: 0 8px 28px rgba(69,255,126,.22);
+}
+
+
+/* ============================================
+   COMPONENT SHOP
+============================================ */
+
+.parts-shop-panel .upgrade-card {
+    margin-bottom: 12px;
+}
+
+.ram-shop-card {
+    border-color: rgba(103,255,145,.42);
+    background: linear-gradient(135deg, rgba(22,61,34,.55), rgba(7,18,12,.92));
+    box-shadow: inset 0 0 22px rgba(103,255,145,.025);
+}
+
+.ram-shop-card h3 {
+    color: var(--green-bright);
+}
+
+.hardware-locked {
+    opacity: .64;
+    border-color: rgba(130,150,137,.16);
+}
+
+.hardware-locked h3 {
+    color: #91a397;
+}
+
+.hardware-locked .level-chip {
+    color: #87988d;
+    border-color: rgba(130,150,137,.2);
+    background: rgba(130,150,137,.05);
+}
+
+.hardware-locked button:disabled {
+    color: #89978d;
+    border-color: rgba(130,150,137,.18);
+    background: rgba(130,150,137,.07);
+    opacity: .65;
+    cursor: not-allowed;
 }
 
 
@@ -837,29 +1129,17 @@ input:focus-visible {
 .branch-map-viewport {
     position: relative;
     width: 100%;
-    height: min(58vh, 570px);
+    height: min(58vh,570px);
     min-height: 340px;
     overflow: auto;
-    border: 1px solid rgba(115, 150, 125, .17);
+    border: 1px solid rgba(115,150,125,.17);
     border-radius: 13px;
     background:
-        radial-gradient(
-            ellipse at 15% 48%,
-            rgba(77, 255, 130, .075),
-            transparent 32%
-        ),
-        radial-gradient(
-            ellipse at 85% 50%,
-            rgba(151, 110, 255, .06),
-            transparent 36%
-        ),
-        linear-gradient(
-            145deg,
-            rgba(4, 11, 8, .96),
-            rgba(7, 13, 13, .98)
-        );
+        radial-gradient(ellipse at 15% 48%, rgba(77,255,130,.075), transparent 32%),
+        radial-gradient(ellipse at 85% 50%, rgba(151,110,255,.06), transparent 36%),
+        linear-gradient(145deg, rgba(4,11,8,.96), rgba(7,13,13,.98));
     scrollbar-width: thin;
-    scrollbar-color: rgba(111, 160, 125, .45) rgba(0,0,0,.18);
+    scrollbar-color: rgba(111,160,125,.45) rgba(0,0,0,.18);
     cursor: grab;
 }
 
@@ -878,7 +1158,7 @@ input:focus-visible {
 }
 
 .branch-map-viewport::-webkit-scrollbar-thumb {
-    background: rgba(111, 160, 125, .4);
+    background: rgba(111,160,125,.4);
     border-radius: 10px;
 }
 
@@ -887,12 +1167,7 @@ input:focus-visible {
     width: 1200px;
     height: 680px;
     overflow: hidden;
-    background-image:
-        radial-gradient(
-            circle,
-            rgba(165, 190, 173, .1) 1px,
-            transparent 1.5px
-        );
+    background-image: radial-gradient(circle, rgba(165,190,173,.1) 1px, transparent 1.5px);
     background-size: 26px 26px;
 }
 
@@ -907,17 +1182,14 @@ input:focus-visible {
 }
 
 .branch-link {
-    stroke: rgba(130, 145, 137, .25);
+    stroke: rgba(130,145,137,.25);
     stroke-width: 2;
     fill: none;
-    transition:
-        stroke .35s ease,
-        stroke-width .35s ease,
-        opacity .35s ease;
+    transition: stroke .35s ease, stroke-width .35s ease, opacity .35s ease;
 }
 
 .branch-link.inactive {
-    stroke: rgba(130, 145, 137, .18);
+    stroke: rgba(130,145,137,.18);
 }
 
 .branch-link.speed-link.active {
@@ -933,7 +1205,7 @@ input:focus-visible {
 }
 
 .branch-link.decoration-link {
-    stroke: rgba(130, 145, 137, .22);
+    stroke: rgba(130,145,137,.22);
     stroke-width: 1.5;
 }
 
@@ -951,23 +1223,13 @@ input:focus-visible {
     display: flex;
     align-items: center;
     justify-content: center;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%,-50%);
     color: #e9ffef;
     border: 2px solid #a4ffac;
     border-radius: 50%;
-    background:
-        radial-gradient(
-            circle at 35% 30%,
-            #6bdc81,
-            #245b33 65%,
-            #102519
-        );
-    box-shadow:
-        0 0 0 5px rgba(100,255,140,.08),
-        0 0 24px rgba(103,255,145,.45),
-        inset 0 0 12px rgba(255,255,255,.16);
+    background: radial-gradient(circle at 35% 30%, #6bdc81, #245b33 65%, #102519);
+    box-shadow: 0 0 0 5px rgba(100,255,140,.08), 0 0 24px rgba(103,255,145,.45);
     font: 900 14px Consolas, monospace;
-    text-shadow: 0 0 9px rgba(255,255,255,.5);
 }
 
 .branch-node {
@@ -978,37 +1240,23 @@ input:focus-visible {
     align-items: center;
     justify-content: center;
     padding: 0;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%,-50%);
     color: #9ba9a0;
-    border: 2px solid rgba(156, 173, 161, .4);
+    border: 2px solid rgba(156,173,161,.4);
     border-radius: 50%;
-    background:
-        radial-gradient(
-            circle at 35% 28%,
-            rgba(167,180,171,.32),
-            rgba(41,51,45,.93) 70%
-        );
-    box-shadow:
-        0 0 0 3px rgba(120,140,126,.035),
-        inset 0 0 9px rgba(255,255,255,.055);
+    background: radial-gradient(circle at 35% 28%, rgba(167,180,171,.32), rgba(41,51,45,.93) 70%);
     font: 800 12px Consolas, monospace;
     cursor: pointer;
     pointer-events: auto;
-    transition:
-        transform .22s ease,
-        color .22s ease,
-        border-color .22s ease,
-        background .22s ease,
-        box-shadow .22s ease,
-        opacity .22s ease;
+    transition: all .22s ease;
 }
 
 .branch-node.speed-node {
-    border-color: rgba(114, 255, 157, .38);
+    border-color: rgba(114,255,157,.38);
 }
 
 .branch-node.power-node {
-    border-color: rgba(184, 145, 255, .38);
+    border-color: rgba(184,145,255,.38);
 }
 
 .branch-node.locked {
@@ -1024,17 +1272,8 @@ input:focus-visible {
 .branch-node.speed-node.purchased {
     color: #06150a;
     border-color: #a4ffb9;
-    background:
-        radial-gradient(
-            circle at 35% 25%,
-            #c4ffd1,
-            #42cd72 68%,
-            #178345
-        );
-    box-shadow:
-        0 0 0 4px rgba(103,255,145,.09),
-        0 0 18px rgba(103,255,145,.35),
-        inset 0 0 8px rgba(255,255,255,.35);
+    background: radial-gradient(circle at 35% 25%, #c4ffd1, #42cd72 68%, #178345);
+    box-shadow: 0 0 0 4px rgba(103,255,145,.09), 0 0 18px rgba(103,255,145,.35);
     opacity: 1;
     filter: none;
 }
@@ -1042,17 +1281,8 @@ input:focus-visible {
 .branch-node.power-node.purchased {
     color: #180d2a;
     border-color: #d7c0ff;
-    background:
-        radial-gradient(
-            circle at 35% 25%,
-            #eadfff,
-            #a777ee 68%,
-            #6237a6
-        );
-    box-shadow:
-        0 0 0 4px rgba(178,138,255,.09),
-        0 0 18px rgba(178,138,255,.38),
-        inset 0 0 8px rgba(255,255,255,.35);
+    background: radial-gradient(circle at 35% 25%, #eadfff, #a777ee 68%, #6237a6);
+    box-shadow: 0 0 0 4px rgba(178,138,255,.09), 0 0 18px rgba(178,138,255,.38);
     opacity: 1;
     filter: none;
 }
@@ -1060,15 +1290,8 @@ input:focus-visible {
 .branch-node.speed-node.available {
     color: #d9ffe3;
     border-color: #91ffac;
-    background:
-        radial-gradient(
-            circle at 35% 25%,
-            #3b8051,
-            #163c25 75%
-        );
-    box-shadow:
-        0 0 0 5px rgba(103,255,145,.09),
-        0 0 19px rgba(103,255,145,.25);
+    background: radial-gradient(circle at 35% 25%, #3b8051, #163c25 75%);
+    box-shadow: 0 0 0 5px rgba(103,255,145,.09), 0 0 19px rgba(103,255,145,.25);
     animation: node-pulse-green 1.8s ease-in-out infinite;
     opacity: 1;
 }
@@ -1076,21 +1299,14 @@ input:focus-visible {
 .branch-node.power-node.available {
     color: #f0e5ff;
     border-color: #c7a6ff;
-    background:
-        radial-gradient(
-            circle at 35% 25%,
-            #7651a5,
-            #2c194c 75%
-        );
-    box-shadow:
-        0 0 0 5px rgba(178,138,255,.09),
-        0 0 19px rgba(178,138,255,.25);
+    background: radial-gradient(circle at 35% 25%, #7651a5, #2c194c 75%);
+    box-shadow: 0 0 0 5px rgba(178,138,255,.09), 0 0 19px rgba(178,138,255,.25);
     animation: node-pulse-purple 1.8s ease-in-out infinite;
     opacity: 1;
 }
 
 .branch-node.available:hover:not(:disabled) {
-    transform: translate(-50%, -50%) scale(1.17);
+    transform: translate(-50%,-50%) scale(1.17);
     filter: brightness(1.3);
 }
 
@@ -1102,18 +1318,10 @@ input:focus-visible {
     position: absolute;
     width: 17px;
     height: 17px;
-    transform: translate(-50%, -50%);
-    border: 1px solid rgba(165, 180, 169, .35);
+    transform: translate(-50%,-50%);
+    border: 1px solid rgba(165,180,169,.35);
     border-radius: 50%;
-    background:
-        radial-gradient(
-            circle at 35% 30%,
-            rgba(176,188,179,.35),
-            rgba(48,58,51,.9)
-        );
-    box-shadow:
-        0 0 8px rgba(180,195,183,.08),
-        inset 0 0 4px rgba(255,255,255,.08);
+    background: radial-gradient(circle at 35% 30%, rgba(176,188,179,.35), rgba(48,58,51,.9));
     opacity: .7;
 }
 
@@ -1127,14 +1335,14 @@ input:focus-visible {
 
 .branch-path-label {
     position: absolute;
-    color: rgba(164, 255, 185, .54);
+    color: rgba(164,255,185,.54);
     font: 800 11px Consolas, monospace;
     letter-spacing: .2em;
     pointer-events: none;
 }
 
 .branch-path-label.power-label {
-    color: rgba(197, 164, 255, .58);
+    color: rgba(197,164,255,.58);
 }
 
 .branch-reset-area {
@@ -1143,7 +1351,6 @@ input:focus-visible {
     border: 1px solid rgba(255,80,91,.28);
     border-radius: 11px;
     background: rgba(95,18,26,.14);
-    animation: fade-in .25s ease both;
 }
 
 #branch-reset-note {
@@ -1160,14 +1367,9 @@ input:focus-visible {
     color: #ffe5e6;
     border: 1px solid rgba(255,105,114,.48);
     border-radius: 8px;
-    background: linear-gradient(
-        135deg,
-        rgba(145,35,45,.55),
-        rgba(76,13,22,.72)
-    );
+    background: linear-gradient(135deg, rgba(145,35,45,.55), rgba(76,13,22,.72));
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: .04em;
     cursor: pointer;
 }
 
@@ -1175,7 +1377,6 @@ input:focus-visible {
     color: white;
     border-color: #ff9da3;
     background: linear-gradient(135deg, #c83241, #841b28);
-    box-shadow: 0 0 22px rgba(255,80,91,.16);
 }
 
 #branch-reset-button:disabled {
@@ -1261,7 +1462,7 @@ input:focus-visible {
 
 
 /* ============================================
-   DIGITAL SCREEN VISUAL
+   DIGITAL SCREEN
 ============================================ */
 
 #auto-screen {
@@ -1269,15 +1470,13 @@ input:focus-visible {
     z-index: 3;
     left: 24px;
     bottom: 24px;
-    width: min(320px, calc(100vw - 48px));
+    width: min(320px,calc(100vw - 48px));
     padding: 14px;
     overflow: hidden;
     border: 1px solid rgba(72,255,133,.34);
     border-radius: 13px;
-    background: rgba(4, 18, 9, .88);
-    box-shadow:
-        0 12px 35px rgba(0,0,0,.26),
-        inset 0 0 24px rgba(57,255,111,.045);
+    background: rgba(4,18,9,.88);
+    box-shadow: 0 12px 35px rgba(0,0,0,.26), inset 0 0 24px rgba(57,255,111,.045);
     backdrop-filter: blur(10px);
     animation: card-rise .35s var(--ease) both;
 }
@@ -1302,7 +1501,7 @@ input:focus-visible {
     white-space: nowrap;
     padding: 9px 0;
     border-radius: 6px;
-    background: rgba(0, 42, 12, .6);
+    background: rgba(0,42,12,.6);
 }
 
 #auto-screen-track {
@@ -1327,13 +1526,8 @@ input:focus-visible {
 }
 
 @keyframes auto-screen-scroll {
-    from {
-        transform: translateX(0);
-    }
-
-    to {
-        transform: translateX(-50%);
-    }
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
 }
 
 
@@ -1427,16 +1621,14 @@ input:focus-visible {
     position: absolute;
     top: 12%;
     left: 50%;
-    width: min(90%, 500px);
+    width: min(90%,500px);
     padding: 18px;
     transform: translateX(-50%);
     color: #ff7279;
     border: 1px solid rgba(255,65,80,.8);
     border-radius: 12px;
-    background: rgba(42, 3, 8, .96);
-    box-shadow:
-        0 0 40px rgba(255,0,30,.19),
-        inset 0 0 24px rgba(255,0,30,.06);
+    background: rgba(42,3,8,.96);
+    box-shadow: 0 0 40px rgba(255,0,30,.19), inset 0 0 24px rgba(255,0,30,.06);
     text-align: center;
     animation: warning-shake .35s ease-in-out infinite alternate;
 }
@@ -1469,9 +1661,7 @@ input:focus-visible {
     border: 1px solid #ff9298;
     border-radius: 8px;
     background: linear-gradient(135deg, #d52d3a, #780a16);
-    box-shadow:
-        0 0 0 4px rgba(255,0,30,.08),
-        0 0 28px rgba(255,0,30,.38);
+    box-shadow: 0 0 0 4px rgba(255,0,30,.08), 0 0 28px rgba(255,0,30,.38);
     font: 800 12px Consolas, monospace;
     cursor: pointer;
     pointer-events: auto;
@@ -1492,23 +1682,19 @@ input:focus-visible {
     z-index: 18;
     right: 24px;
     bottom: 94px;
-    max-width: min(360px, calc(100vw - 32px));
+    max-width: min(360px,calc(100vw - 32px));
     padding: 12px 16px;
     opacity: 0;
     transform: translateY(10px) scale(.98);
     color: #dff9e7;
     border: 1px solid rgba(104,255,145,.31);
     border-radius: 10px;
-    background: rgba(7, 20, 11, .96);
-    box-shadow:
-        0 12px 32px rgba(0,0,0,.28),
-        0 0 22px rgba(69,255,126,.06);
+    background: rgba(7,20,11,.96);
+    box-shadow: 0 12px 32px rgba(0,0,0,.28), 0 0 22px rgba(69,255,126,.06);
     font-size: 12px;
     line-height: 1.45;
     pointer-events: none;
-    transition:
-        opacity .22s ease,
-        transform .22s var(--ease);
+    transition: opacity .22s ease, transform .22s var(--ease);
 }
 
 #game-message.visible {
@@ -1528,7 +1714,7 @@ input:focus-visible {
     color: #aec2b4;
     border: 1px solid rgba(126,174,139,.2);
     border-radius: 11px;
-    background: rgba(7, 16, 10, .85);
+    background: rgba(7,16,10,.85);
     box-shadow: 0 9px 24px rgba(0,0,0,.2);
     font-size: 11px;
     backdrop-filter: blur(10px);
@@ -1563,99 +1749,49 @@ input:focus-visible {
 ============================================ */
 
 @keyframes ambient-background {
-    from {
-        opacity: .35;
-        transform: scale(1);
-    }
-
-    to {
-        opacity: .8;
-        transform: scale(1.08);
-    }
+    from { opacity: .35; transform: scale(1); }
+    to { opacity: .8; transform: scale(1.08); }
 }
 
 @keyframes screen-fade-in {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 @keyframes fade-in {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 @keyframes card-rise {
-    from {
-        opacity: 0;
-        translate: 0 12px;
-    }
-
-    to {
-        opacity: 1;
-        translate: 0 0;
-    }
+    from { opacity: 0; translate: 0 12px; }
+    to { opacity: 1; translate: 0 0; }
 }
 
 @keyframes panel-in {
-    from {
-        opacity: 0;
-        translate: 0 12px;
-        scale: .985;
-    }
-
-    to {
-        opacity: 1;
-        translate: 0 0;
-        scale: 1;
-    }
+    from { opacity: 0; translate: 0 12px; scale: .985; }
+    to { opacity: 1; translate: 0 0; scale: 1; }
 }
 
 @keyframes terminal-line-in {
-    from {
-        opacity: 0;
-        transform: translateX(-5px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+    from { opacity: 0; transform: translateX(-5px); }
+    to { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes counter-pop {
-    0% {
-        transform: scale(1);
-    }
-
-    45% {
-        transform: scale(1.09);
-        color: #fff;
-    }
-
-    100% {
-        transform: scale(1);
-    }
+    0% { transform: scale(1); }
+    45% { transform: scale(1.09); color: #fff; }
+    100% { transform: scale(1); }
 }
 
 @keyframes code-idle-glow {
-    0%, 100% {
+    0%,100% {
         box-shadow:
             0 0 0 5px rgba(76,255,126,.045),
             0 13px 40px rgba(0,0,0,.38),
             0 0 27px rgba(69,255,126,.14),
             inset 0 1px 0 rgba(255,255,255,.14);
     }
-
     50% {
         box-shadow:
             0 0 0 7px rgba(76,255,126,.055),
@@ -1666,93 +1802,50 @@ input:focus-visible {
 }
 
 @keyframes click-float {
-    0% {
-        opacity: 0;
-        transform: translateY(8px) scale(.8);
-    }
-
-    15% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-
-    100% {
-        opacity: 0;
-        transform: translateY(-42px) scale(1.05);
-    }
+    0% { opacity: 0; transform: translateY(8px) scale(.8); }
+    15% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-42px) scale(1.05); }
 }
 
 @keyframes click-spark {
-    0% {
-        opacity: 1;
-        transform: translate(0, 0) scale(1);
-    }
-
-    100% {
-        opacity: 0;
-        transform: translate(var(--spark-x), var(--spark-y)) scale(.1);
-    }
+    0% { opacity: 1; transform: translate(0,0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--spark-x),var(--spark-y)) scale(.1); }
 }
 
 @keyframes node-pulse-green {
-    0%, 100% {
-        box-shadow:
-            0 0 0 4px rgba(103,255,145,.07),
-            0 0 12px rgba(103,255,145,.17);
+    0%,100% {
+        box-shadow: 0 0 0 4px rgba(103,255,145,.07), 0 0 12px rgba(103,255,145,.17);
     }
-
     50% {
-        box-shadow:
-            0 0 0 7px rgba(103,255,145,.12),
-            0 0 24px rgba(103,255,145,.35);
+        box-shadow: 0 0 0 7px rgba(103,255,145,.12), 0 0 24px rgba(103,255,145,.35);
     }
 }
 
 @keyframes node-pulse-purple {
-    0%, 100% {
-        box-shadow:
-            0 0 0 4px rgba(178,138,255,.07),
-            0 0 12px rgba(178,138,255,.17);
+    0%,100% {
+        box-shadow: 0 0 0 4px rgba(178,138,255,.07), 0 0 12px rgba(178,138,255,.17);
     }
-
     50% {
-        box-shadow:
-            0 0 0 7px rgba(178,138,255,.12),
-            0 0 24px rgba(178,138,255,.35);
+        box-shadow: 0 0 0 7px rgba(178,138,255,.12), 0 0 24px rgba(178,138,255,.35);
     }
 }
 
 @keyframes virus-screen-flash {
-    from {
-        background: rgba(50,0,5,.12);
-    }
-
-    to {
-        background: rgba(100,0,10,.23);
-    }
+    from { background: rgba(50,0,5,.12); }
+    to { background: rgba(100,0,10,.23); }
 }
 
 @keyframes warning-shake {
-    from {
-        transform: translateX(-50%) translateX(-1px);
-    }
-
-    to {
-        transform: translateX(-50%) translateX(1px);
-    }
+    from { transform: translateX(-50%) translateX(-1px); }
+    to { transform: translateX(-50%) translateX(1px); }
 }
 
 @keyframes virus-target-pulse {
     from {
-        box-shadow:
-            0 0 0 3px rgba(255,0,30,.07),
-            0 0 12px rgba(255,0,30,.24);
+        box-shadow: 0 0 0 3px rgba(255,0,30,.07), 0 0 12px rgba(255,0,30,.24);
     }
-
     to {
-        box-shadow:
-            0 0 0 6px rgba(255,0,30,.1),
-            0 0 30px rgba(255,0,30,.52);
+        box-shadow: 0 0 0 6px rgba(255,0,30,.1), 0 0 30px rgba(255,0,30,.52);
     }
 }
 
@@ -1760,6 +1853,20 @@ input:focus-visible {
 /* ============================================
    MOBILE
 ============================================ */
+
+@media (max-width: 900px) {
+    #open-computer {
+        right: 380px;
+    }
+
+    #open-branches {
+        right: 250px;
+    }
+
+    #open-settings {
+        right: 120px;
+    }
+}
 
 @media (max-width: 700px) {
     .counter {
@@ -1771,11 +1878,12 @@ input:focus-visible {
     #open-leaderboard,
     #open-settings,
     #open-shop,
-    #open-branches {
+    #open-branches,
+    #open-computer {
         top: 12px;
         min-height: 40px;
-        padding: 0 11px;
-        font-size: 10px;
+        padding: 0 10px;
+        font-size: 9px;
     }
 
     #open-leaderboard {
@@ -1786,8 +1894,13 @@ input:focus-visible {
         right: 10px;
     }
 
-    #open-settings {
+    #open-computer {
         top: 60px;
+        right: 10px;
+    }
+
+    #open-settings {
+        top: 108px;
         right: 10px;
     }
 
@@ -1797,7 +1910,7 @@ input:focus-visible {
     }
 
     #code-button {
-        width: min(72vw, 240px);
+        width: min(72vw,240px);
         height: 76px;
         transform: translateY(8px);
         font-size: 25px;
@@ -1810,13 +1923,15 @@ input:focus-visible {
     .shop-panel,
     #leaderboard-panel,
     .settings-panel,
-    .branches-panel {
+    .branches-panel,
+    .computer-panel,
+    .parts-shop-panel {
         top: 50%;
         left: 50%;
         right: auto;
         width: calc(100vw - 24px);
         max-height: 82vh;
-        transform: translate(-50%, -50%);
+        transform: translate(-50%,-50%);
         padding: 16px;
     }
 
@@ -1828,7 +1943,7 @@ input:focus-visible {
     #auto-screen {
         left: 10px;
         bottom: 10px;
-        width: min(270px, calc(100vw - 48px));
+        width: min(270px,calc(100vw - 48px));
         padding: 10px;
     }
 
@@ -1865,6 +1980,20 @@ input:focus-visible {
         width: 125px;
         min-height: 44px;
         font-size: 10px;
+    }
+
+    .computer-stat-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .pc-board {
+        gap: 9px;
+        padding: 10px;
+    }
+
+    .pc-slot {
+        min-height: 135px;
+        padding: 10px;
     }
 }
 
@@ -1906,13 +2035,36 @@ input:focus-visible {
         flex-direction: column;
     }
 
-    .branches-panel {
+    .branches-panel,
+    .computer-panel,
+    .parts-shop-panel {
         max-height: 84vh;
     }
 
     .branch-map-viewport {
         height: 48vh;
         min-height: 280px;
+    }
+
+    .pc-slot-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pc-slot-heading span {
+        font-size: 7px;
+    }
+
+    .computer-stat {
+        padding: 9px 7px;
+    }
+
+    .computer-stat span {
+        font-size: 8px;
+    }
+
+    .computer-stat strong {
+        font-size: 11px;
     }
 }
 
@@ -1938,5 +2090,1016 @@ body.no-animations *::after {
         animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
+    }
+}
+
+
+/* INSTALLED SSD / HDD */
+
+.pc-slot.installed .storage-core {
+    border-color: rgba(103,255,145,.75);
+    background: linear-gradient(
+        135deg,
+        rgba(26,104,51,.7),
+        rgba(76,255,126,.15)
+    );
+    box-shadow: 0 0 15px rgba(103,255,145,.2);
+}
+
+.pc-slot.installed .storage-core::after {
+    border-color: rgba(103,255,145,.75);
+    box-shadow: 0 0 8px rgba(103,255,145,.25);
+}
+
+
+/* =========================================================
+   MY COMPUTER — REALISTIC OPEN-CASE HARDWARE REDESIGN
+   Keeps the existing component IDs and JS hooks unchanged.
+========================================================= */
+
+.computer-panel {
+    width: min(980px, calc(100vw - 32px));
+    max-height: min(91vh, 980px);
+    padding: 22px;
+    color: #d7dce0;
+    border: 1px solid #626b70;
+    border-radius: 12px;
+    background:
+        linear-gradient(145deg, rgba(38,43,47,.98), rgba(15,18,21,.99) 48%, rgba(26,29,32,.99));
+    box-shadow:
+        0 28px 80px rgba(0,0,0,.68),
+        inset 0 1px 0 rgba(255,255,255,.09),
+        inset 0 -2px 0 rgba(0,0,0,.6);
+}
+
+.computer-panel .computer-header {
+    padding-bottom: 13px;
+    border-bottom: 1px solid rgba(180,190,195,.16);
+}
+
+.computer-panel .panel-kicker {
+    color: #a4adb2;
+    letter-spacing: .19em;
+}
+
+.computer-panel .computer-header h2 {
+    color: #edf0f2;
+    font-size: 21px;
+    letter-spacing: .1em;
+    text-shadow: 0 1px 2px rgba(0,0,0,.65);
+}
+
+.computer-panel .computer-intro {
+    margin: 13px 0 16px;
+    color: #aeb7bb;
+}
+
+/* The chassis itself */
+.pc-board {
+    position: relative;
+    display: block;
+    min-height: 570px;
+    padding: 0;
+    overflow: hidden;
+    isolation: isolate;
+    border: 12px solid #343a3e;
+    border-radius: 17px;
+    background-color: #111518;
+    background-image:
+        radial-gradient(circle at 13px 13px, #8b9295 0 2px, #30363a 2.5px 5px, transparent 5.5px),
+        radial-gradient(circle at calc(100% - 13px) 13px, #8b9295 0 2px, #30363a 2.5px 5px, transparent 5.5px),
+        radial-gradient(circle at 13px calc(100% - 13px), #8b9295 0 2px, #30363a 2.5px 5px, transparent 5.5px),
+        radial-gradient(circle at calc(100% - 13px) calc(100% - 13px), #8b9295 0 2px, #30363a 2.5px 5px, transparent 5.5px),
+        linear-gradient(90deg, rgba(255,255,255,.025), transparent 16%, transparent 84%, rgba(255,255,255,.025)),
+        radial-gradient(ellipse at 52% 43%, #252d30 0%, #171d20 58%, #0c1012 100%);
+    box-shadow:
+        inset 0 0 0 2px #090b0d,
+        inset 0 0 0 4px #596166,
+        inset 0 0 50px rgba(0,0,0,.72),
+        0 13px 30px rgba(0,0,0,.36);
+}
+
+/* Metal lip, screw heads and glass reflections */
+.pc-board::before {
+    position: absolute;
+    z-index: 1;
+    inset: 9px;
+    content: "ATX MID-TOWER  /  SIDE PANEL REMOVED";
+    padding: 10px 13px;
+    color: rgba(209,216,218,.58);
+    border: 1px solid rgba(176,187,190,.2);
+    border-radius: 7px;
+    background:
+        radial-gradient(circle at 8px 8px, #b5bdc0 0 1.5px, #444b4f 2px 4px, transparent 4.5px),
+        radial-gradient(circle at calc(100% - 8px) 8px, #b5bdc0 0 1.5px, #444b4f 2px 4px, transparent 4.5px),
+        radial-gradient(circle at 8px calc(100% - 8px), #b5bdc0 0 1.5px, #444b4f 2px 4px, transparent 4.5px),
+        radial-gradient(circle at calc(100% - 8px) calc(100% - 8px), #b5bdc0 0 1.5px, #444b4f 2px 4px, transparent 4.5px),
+        linear-gradient(135deg, rgba(255,255,255,.035), transparent 28%, transparent 72%, rgba(255,255,255,.025));
+    font: 700 8px/1 Consolas, monospace;
+    letter-spacing: .16em;
+    pointer-events: none;
+}
+
+/* Power cables: black sleeving with visible colored strands */
+.pc-board::after {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    content: "";
+    opacity: .94;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 570' preserveAspectRatio='none'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M64 480 C155 480 165 416 250 416 S380 455 430 422 S505 340 580 340' stroke='%23050708' stroke-width='23'/%3E%3Cpath d='M64 480 C155 480 165 416 250 416 S380 455 430 422 S505 340 580 340' stroke='%23383e42' stroke-width='13'/%3E%3Cpath d='M64 480 C155 480 165 416 250 416 S380 455 430 422 S505 340 580 340' stroke='%23777f82' stroke-width='2' stroke-dasharray='3 5'/%3E%3Cpath d='M72 495 C190 500 206 450 294 450 S410 480 468 440 S530 392 630 388' stroke='%23050708' stroke-width='15'/%3E%3Cpath d='M72 495 C190 500 206 450 294 450 S410 480 468 440 S530 392 630 388' stroke='%23454b4f' stroke-width='7'/%3E%3Cpath d='M490 105 C565 125 555 185 625 195 S715 185 760 220' stroke='%23050708' stroke-width='17'/%3E%3Cpath d='M490 105 C565 125 555 185 625 195 S715 185 760 220' stroke='%23424a4e' stroke-width='8'/%3E%3Cpath d='M490 105 C565 125 555 185 625 195 S715 185 760 220' stroke='%23b85a35' stroke-width='2'/%3E%3Cpath d='M472 125 C535 150 530 215 602 226 S690 218 735 250' stroke='%23050708' stroke-width='11'/%3E%3Cpath d='M472 125 C535 150 530 215 602 226 S690 218 735 250' stroke='%23d2b45c' stroke-width='2'/%3E%3Cpath d='M150 245 C210 230 225 200 275 198' stroke='%23050708' stroke-width='12'/%3E%3Cpath d='M150 245 C210 230 225 200 275 198' stroke='%23484f53' stroke-width='5'/%3E%3Cpath d='M155 255 C215 240 233 215 278 213' stroke='%23b64b42' stroke-width='2'/%3E%3Cpath d='M155 263 C215 248 237 225 281 225' stroke='%23d2b45c' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
+/* Component pieces are mounted onto one shared motherboard/case */
+.pc-slot {
+    position: absolute;
+    z-index: 5;
+    min-height: 0;
+    padding: 7px;
+    overflow: visible;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    box-shadow: none;
+    transition: filter .2s ease, opacity .2s ease;
+}
+
+.pc-slot:hover {
+    filter: brightness(1.13);
+}
+
+.pc-slot.missing,
+.pc-slot.installed {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.pc-slot-heading {
+    position: relative;
+    z-index: 8;
+    min-height: 16px;
+    align-items: center;
+    gap: 5px;
+}
+
+.pc-slot-heading strong {
+    color: #d4dadd;
+    font: 800 9px/1.2 Consolas, monospace;
+    letter-spacing: .09em;
+    text-shadow: 0 1px 3px #000;
+}
+
+.pc-slot-heading span {
+    color: #b6a17c;
+    font: 700 7px/1.2 Consolas, monospace;
+    letter-spacing: .04em;
+    text-shadow: 0 1px 3px #000;
+}
+
+.pc-slot.installed .pc-slot-heading span {
+    color: #9ab99f;
+}
+
+.pc-slot > p {
+    position: relative;
+    z-index: 7;
+    margin: 4px 0 0;
+    color: #aeb7ba;
+    font: 7px/1.25 Consolas, monospace;
+    text-shadow: 0 1px 3px #000;
+}
+
+.pc-slot > strong {
+    position: relative;
+    z-index: 7;
+    display: block;
+    margin-top: 3px;
+    color: #c8d3cc;
+    font: 700 8px/1.2 Consolas, monospace;
+    text-shadow: 0 1px 3px #000;
+}
+
+.pc-slot-outline {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 58px;
+    margin-top: 5px;
+    border: 1px solid #657075;
+    border-radius: 4px;
+    background: linear-gradient(145deg, #242b2f, #0a0e10 70%);
+    box-shadow:
+        inset 0 1px 3px rgba(255,255,255,.1),
+        inset 0 -5px 12px rgba(0,0,0,.72),
+        0 3px 7px rgba(0,0,0,.55);
+}
+
+.pc-slot.missing .pc-slot-outline {
+    border: 1px dashed #727a7e;
+    background: rgba(8,11,13,.44);
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.018);
+}
+
+.pc-slot.installed .pc-slot-outline {
+    border: 1px solid #747f82;
+    background: linear-gradient(145deg, #313a3d, #101517 76%);
+    box-shadow:
+        inset 0 1px 3px rgba(255,255,255,.13),
+        inset 0 -5px 12px rgba(0,0,0,.72),
+        0 3px 8px rgba(0,0,0,.6);
+}
+
+/* Motherboard: large dark PCB on the tray */
+#pc-motherboard {
+    z-index: 2;
+    left: 23%;
+    top: 8%;
+    width: 54%;
+    height: 84%;
+    padding: 12px;
+    border: 1px solid #68766d;
+    border-radius: 5px;
+    background:
+        radial-gradient(circle at 8% 10%, #a8aaa0 0 2px, #343c39 2.5px 5px, transparent 5.5px),
+        radial-gradient(circle at 92% 10%, #a8aaa0 0 2px, #343c39 2.5px 5px, transparent 5.5px),
+        radial-gradient(circle at 8% 90%, #a8aaa0 0 2px, #343c39 2.5px 5px, transparent 5.5px),
+        radial-gradient(circle at 92% 90%, #a8aaa0 0 2px, #343c39 2.5px 5px, transparent 5.5px),
+        repeating-linear-gradient(0deg, transparent 0 24px, rgba(132,157,133,.10) 25px, transparent 26px),
+        repeating-linear-gradient(90deg, transparent 0 28px, rgba(132,157,133,.08) 29px, transparent 30px),
+        linear-gradient(135deg, #263d32, #14251e 48%, #0c1814);
+    box-shadow:
+        inset 0 0 0 4px rgba(0,0,0,.28),
+        inset 0 0 30px rgba(0,0,0,.55),
+        0 5px 12px rgba(0,0,0,.55);
+}
+
+#pc-motherboard .pc-slot-heading {
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    right: 10px;
+}
+
+#pc-motherboard .pc-slot-outline {
+    position: absolute;
+    inset: 34px 9px 10px;
+    display: block;
+    height: auto;
+    margin: 0;
+    border: 1px solid rgba(153,177,154,.25);
+    border-radius: 2px;
+    background:
+        linear-gradient(90deg, transparent 49%, rgba(177,192,164,.16) 50%, transparent 51%),
+        linear-gradient(0deg, transparent 49%, rgba(177,192,164,.14) 50%, transparent 51%),
+        repeating-linear-gradient(90deg, transparent 0 21px, rgba(169,190,161,.12) 22px 23px, transparent 24px 37px),
+        repeating-linear-gradient(0deg, transparent 0 25px, rgba(169,190,161,.09) 26px 27px, transparent 28px 43px),
+        rgba(6,16,12,.34);
+    box-shadow: inset 0 0 25px rgba(0,0,0,.35);
+}
+
+#pc-motherboard .outline-chip {
+    position: absolute;
+    top: 33%;
+    left: 43%;
+    width: 60px;
+    height: 60px;
+    border: 4px solid #737d78;
+    border-radius: 3px;
+    background: linear-gradient(145deg, #161c1d, #333b3d 48%, #111617);
+    box-shadow: 0 2px 7px #050707, inset 0 0 0 3px #20282a;
+}
+
+#pc-motherboard .outline-chip::after {
+    position: absolute;
+    inset: 12px;
+    width: auto;
+    height: auto;
+    content: "SOCKET";
+    display: grid;
+    place-items: center;
+    color: #8e9b94;
+    border: 1px solid #65736b;
+    font: 6px Consolas, monospace;
+    transform: none;
+}
+
+#pc-motherboard .outline-line {
+    background: rgba(166,190,159,.28);
+}
+
+#pc-motherboard > p {
+    display: none;
+}
+
+#pc-motherboard.missing {
+    border-color: #656d70;
+    background:
+        radial-gradient(circle at 8% 10%, #9da3a4 0 2px, #343a3d 2.5px 5px, transparent 5.5px),
+        radial-gradient(circle at 92% 10%, #9da3a4 0 2px, #343a3d 2.5px 5px, transparent 5.5px),
+        repeating-linear-gradient(0deg, transparent 0 30px, rgba(160,170,174,.08) 31px, transparent 32px),
+        linear-gradient(135deg, #22282b, #121719 60%, #0d1113);
+}
+
+#pc-motherboard.missing .pc-slot-outline {
+    border-style: dashed;
+    background: repeating-linear-gradient(135deg, rgba(120,130,133,.04) 0 7px, transparent 7px 14px);
+}
+
+/* CPU mounted into its socket */
+#pc-cpu {
+    left: 37%;
+    top: 21%;
+    width: 145px;
+    height: 145px;
+}
+
+#pc-cpu .pc-slot-outline {
+    width: 91px;
+    height: 91px;
+    margin: 8px auto 0;
+    border: 5px solid #555e62;
+    border-radius: 5px;
+    background: repeating-linear-gradient(90deg, #9b854d 0 2px, #463d2d 2px 4px);
+    box-shadow: 0 3px 8px rgba(0,0,0,.75), inset 0 0 0 2px #202628;
+}
+
+.cpu-core {
+    position: relative;
+    width: 67px;
+    height: 67px;
+    border: 5px solid #778084;
+    border-radius: 3px;
+    background: linear-gradient(145deg, #c0c6c6, #747d80 42%, #353d40 78%, #a8afb0);
+    box-shadow: inset 0 0 0 2px #333b3e, 0 2px 5px #050707;
+}
+
+.cpu-core::after {
+    position: absolute;
+    inset: 13px;
+    display: grid;
+    place-items: center;
+    width: auto;
+    height: auto;
+    margin: 0;
+    content: "CPU";
+    color: #e0e4e3;
+    border: 1px solid rgba(29,35,37,.8);
+    border-radius: 2px;
+    background: linear-gradient(145deg, #626c70, #30383b);
+    font: 700 10px Consolas, monospace;
+}
+
+/* RAM DIMM seated in its slot */
+#pc-ram {
+    left: 61%;
+    top: 20%;
+    width: 150px;
+    height: 125px;
+}
+
+#pc-ram .pc-slot-outline {
+    height: 53px;
+    margin-top: 9px;
+    border: 0;
+    background: linear-gradient(180deg, transparent 0 65%, #a18a4d 66% 75%, transparent 76%);
+    box-shadow: none;
+}
+
+.ram-stick {
+    position: relative;
+    width: 91%;
+    height: 31px;
+    border: 2px solid #778185;
+    border-radius: 3px;
+    background:
+        linear-gradient(90deg, transparent 0 8%, rgba(255,255,255,.13) 8.5% 9%, transparent 9.5% 91%, rgba(255,255,255,.1) 91.5% 92%, transparent 92.5%),
+        linear-gradient(180deg, #6b7478, #30383b 48%, #171d1f);
+    box-shadow: 0 3px 6px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.22);
+}
+
+.ram-stick::before {
+    left: 8px;
+    right: 8px;
+    bottom: -5px;
+    height: 4px;
+    background: repeating-linear-gradient(90deg, #c2a75b 0 4px, transparent 4px 7px);
+}
+
+/* GPU: long expansion card with two fan hubs */
+#pc-gpu {
+    left: 16%;
+    bottom: 11%;
+    width: 53%;
+    height: 125px;
+}
+
+#pc-gpu .pc-slot-outline {
+    height: 73px;
+    margin-top: 8px;
+    border: 1px solid #697276;
+    background: linear-gradient(180deg, #31393d, #14191c 55%, #080b0c);
+}
+
+.gpu-core {
+    position: relative;
+    width: 92%;
+    height: 48px;
+    border: 2px solid #596267;
+    border-radius: 3px;
+    background:
+        radial-gradient(circle at 25% 50%, #111719 0 10px, #697276 10.5px 12px, #252c30 13px 16px, transparent 17px),
+        radial-gradient(circle at 75% 50%, #111719 0 10px, #697276 10.5px 12px, #252c30 13px 16px, transparent 17px),
+        linear-gradient(180deg, #515b5f, #1a2023 55%, #080b0c);
+    box-shadow: 0 3px 6px #050707, inset 0 1px 0 rgba(255,255,255,.14);
+}
+
+.gpu-core::after {
+    position: absolute;
+    right: 8px;
+    bottom: 4px;
+    width: auto;
+    height: auto;
+    margin: 0;
+    content: "GRAPHICS";
+    color: #aeb7b9;
+    border: 0;
+    border-radius: 0;
+    font: 6px Consolas, monospace;
+}
+
+/* Storage drive mounted in the lower-right cage */
+#pc-storage {
+    left: 66%;
+    bottom: 14%;
+    width: 140px;
+    height: 108px;
+}
+
+#pc-storage .pc-slot-outline {
+    height: 55px;
+    margin-top: 8px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.storage-core {
+    position: relative;
+    width: 83px;
+    height: 43px;
+    border: 2px solid #90989a;
+    border-radius: 4px;
+    background:
+        radial-gradient(circle at 8px 8px, #171c1e 0 2px, #9ba2a3 2.5px 3px, transparent 3.5px),
+        radial-gradient(circle at calc(100% - 8px) 8px, #171c1e 0 2px, #9ba2a3 2.5px 3px, transparent 3.5px),
+        linear-gradient(145deg, #b2b8b8, #60696d 55%, #31383b);
+    box-shadow: 0 3px 7px #050707, inset 0 1px 0 rgba(255,255,255,.32);
+}
+
+.storage-core::after {
+    width: 18px;
+    height: 18px;
+    margin: 10px auto;
+    border: 1px solid rgba(27,34,36,.75);
+    border-radius: 2px;
+    background: rgba(255,255,255,.06);
+}
+
+/* Cooling fan */
+#pc-cooling {
+    left: 4%;
+    top: 19%;
+    width: 130px;
+    height: 145px;
+}
+
+#pc-cooling .pc-slot-outline {
+    width: 91px;
+    height: 91px;
+    margin: 8px auto 0;
+    border: 4px solid #5e686d;
+    border-radius: 7px;
+    background: linear-gradient(145deg, #262e32, #0a0e10);
+}
+
+.cooling-fan {
+    position: relative;
+    width: 67px;
+    height: 67px;
+    border: 4px solid #8a9295;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #818b8e 0 5px, #20282b 5.5px 10px, transparent 10.5px),
+        conic-gradient(from 12deg, #576166 0deg 35deg, #20272a 36deg 62deg, #70797d 63deg 90deg, #20272a 91deg 125deg, #586166 126deg 160deg, #20272a 161deg 195deg, #778084 196deg 230deg, #20272a 231deg 270deg, #596267 271deg 310deg, #20272a 311deg 360deg);
+    box-shadow: inset 0 0 0 2px #111719, 0 2px 5px #050707;
+    animation: pc-fan-spin 2.8s linear infinite;
+}
+
+.cooling-fan::before {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 15px;
+    height: 15px;
+    content: "";
+    border: 2px solid #aeb5b6;
+    border-radius: 50%;
+    background: radial-gradient(circle, #242b2e, #646e72);
+    transform: translate(-50%,-50%);
+}
+
+.cooling-fan::after {
+    display: none;
+}
+
+.pc-slot.missing .cooling-fan {
+    opacity: .25;
+    animation-play-state: paused;
+}
+
+.pc-slot.missing .cpu-core,
+.pc-slot.missing .gpu-core,
+.pc-slot.missing .ram-stick,
+.pc-slot.missing .storage-core {
+    opacity: .23;
+    filter: grayscale(1);
+}
+
+.pc-slot.installed .cpu-core,
+.pc-slot.installed .gpu-core,
+.pc-slot.installed .ram-stick,
+.pc-slot.installed .storage-core {
+    opacity: 1;
+    filter: none;
+}
+
+/* Small neutral status LEDs instead of neon glow */
+.pc-slot.installed .pc-slot-heading span::before,
+.pc-slot.missing .pc-slot-heading span::before {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin-right: 4px;
+    content: "";
+    border-radius: 50%;
+    vertical-align: 1px;
+    background: #8da78f;
+    box-shadow: 0 0 3px rgba(141,167,143,.4);
+}
+
+.pc-slot.missing .pc-slot-heading span::before {
+    background: #a28a69;
+    box-shadow: none;
+}
+
+/* Memory stats and controls match the metal case theme */
+.computer-stat-grid {
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.computer-stat {
+    padding: 11px 10px;
+    border: 1px solid #485156;
+    border-radius: 6px;
+    background: linear-gradient(145deg, #252c30, #14191c);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 3px 8px rgba(0,0,0,.2);
+}
+
+.computer-stat span {
+    color: #a0aaae;
+}
+
+.computer-stat strong {
+    color: #dce2e3;
+}
+
+.ram-storage-bar {
+    border: 1px solid #596367;
+    border-radius: 2px;
+    background: #090c0e;
+}
+
+#ram-storage-fill {
+    background: linear-gradient(90deg, #687d70, #b2c2b5);
+    box-shadow: none;
+}
+
+.computer-status-message {
+    color: #b5c2b8;
+}
+
+.computer-shop-button {
+    color: #edf0f1;
+    border: 1px solid #758187;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #59646a, #343d42);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 4px 10px rgba(0,0,0,.28);
+    letter-spacing: .07em;
+}
+
+.computer-shop-button:hover {
+    color: white;
+    border-color: #a6b0b3;
+    background: linear-gradient(180deg, #68757b, #414b50);
+    box-shadow: 0 5px 15px rgba(0,0,0,.34);
+}
+
+@keyframes pc-fan-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive case layout */
+@media (max-width: 700px) {
+    .computer-panel {
+        width: calc(100vw - 20px);
+        padding: 14px;
+    }
+
+    .pc-board {
+        min-height: 485px;
+        border-width: 8px;
+    }
+
+    #pc-motherboard {
+        left: 22%;
+        top: 9%;
+        width: 57%;
+        height: 82%;
+        padding: 8px;
+    }
+
+    #pc-cooling {
+        left: 2%;
+        top: 19%;
+        width: 105px;
+        height: 125px;
+    }
+
+    #pc-cooling .pc-slot-outline {
+        width: 72px;
+        height: 72px;
+    }
+
+    .cooling-fan {
+        width: 54px;
+        height: 54px;
+    }
+
+    #pc-cpu {
+        left: 35%;
+        top: 22%;
+        width: 115px;
+        height: 125px;
+    }
+
+    #pc-cpu .pc-slot-outline {
+        width: 74px;
+        height: 74px;
+        border-width: 4px;
+    }
+
+    .cpu-core {
+        width: 54px;
+        height: 54px;
+    }
+
+    .cpu-core::after {
+        inset: 9px;
+        font-size: 8px;
+    }
+
+    #pc-ram {
+        left: 60%;
+        top: 21%;
+        width: 125px;
+        height: 112px;
+    }
+
+    #pc-gpu {
+        left: 12%;
+        bottom: 12%;
+        width: 57%;
+        height: 112px;
+    }
+
+    #pc-storage {
+        left: 64%;
+        bottom: 15%;
+        width: 120px;
+        height: 100px;
+    }
+
+    .pc-slot-heading strong {
+        font-size: 7px;
+    }
+
+    .pc-slot-heading span {
+        font-size: 6px;
+    }
+
+    .pc-slot > p,
+    .pc-slot > strong {
+        font-size: 6px;
+    }
+}
+
+@media (max-width: 420px) {
+    .pc-board {
+        min-height: 440px;
+        border-width: 6px;
+    }
+
+    .pc-board::before {
+        font-size: 6px;
+        padding: 7px 9px;
+    }
+
+    #pc-cooling {
+        left: 1%;
+        width: 88px;
+    }
+
+    #pc-cpu {
+        left: 32%;
+        width: 104px;
+    }
+
+    #pc-ram {
+        left: 59%;
+        width: 105px;
+    }
+
+    #pc-gpu {
+        left: 8%;
+        width: 59%;
+    }
+
+    #pc-storage {
+        left: 63%;
+        width: 108px;
+    }
+
+    #pc-motherboard {
+        left: 20%;
+        width: 61%;
+    }
+}
+
+/* Keep the CPU label centered inside its physical package */
+#pc-cpu .cpu-core {
+    position: relative;
+}/* ============================================
+   MISSING COMPONENTS — SOFT AMBER HIGHLIGHT
+============================================ */
+
+/* Missing component status */
+#computer-panel .pc-slot.missing .pc-slot-outline {
+    border-color: rgba(207, 159, 94, 0.65);
+    box-shadow:
+        inset 0 0 12px rgba(207, 159, 94, 0.08),
+        0 0 9px rgba(207, 159, 94, 0.12);
+}
+
+#computer-panel .pc-slot.missing .pc-slot-heading span {
+    color: #c9a477;
+    text-shadow: 0 0 7px rgba(207, 159, 94, 0.18);
+}
+
+#computer-panel .pc-slot.missing .pc-slot-heading span::before {
+    background: #c99a61;
+    box-shadow: 0 0 7px rgba(207, 159, 94, 0.38);
+}
+
+#computer-panel .pc-slot.missing .cpu-core,
+#computer-panel .pc-slot.missing .gpu-core,
+#computer-panel .pc-slot.missing .storage-core {
+    border-color: rgba(207, 159, 94, 0.55);
+    opacity: 0.34;
+    filter: none;
+    box-shadow: 0 0 9px rgba(207, 159, 94, 0.12);
+}
+
+#computer-panel .pc-slot.missing .cooling-fan {
+    border-color: rgba(207, 159, 94, 0.55);
+    opacity: 0.32;
+    box-shadow: 0 0 9px rgba(207, 159, 94, 0.12);
+    animation: none;
+}
+
+#computer-panel .pc-slot.missing .ram-stick {
+    border-color: rgba(207, 159, 94, 0.55);
+    opacity: 0.34;
+    box-shadow: 0 0 9px rgba(207, 159, 94, 0.12);
+}
+
+#computer-panel #pc-motherboard.missing {
+    border-color: rgba(207, 159, 94, 0.55);
+    box-shadow:
+        inset 0 0 25px rgba(207, 159, 94, 0.045),
+        0 0 12px rgba(207, 159, 94, 0.10);
+}
+
+
+/* =========================================================
+   MY COMPUTER — CLEAN HARDWARE LAYOUT
+   Removes decorative cable clutter and clarifies missing parts.
+========================================================= */
+
+.computer-panel .pc-board::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+}
+
+.computer-panel #pc-motherboard .pc-slot-outline {
+    background:
+        linear-gradient(90deg, transparent 49.7%, rgba(151,177,154,.10) 50%, transparent 50.3%),
+        linear-gradient(0deg, transparent 49.7%, rgba(151,177,154,.08) 50%, transparent 50.3%),
+        repeating-linear-gradient(90deg, transparent 0 34px, rgba(151,177,154,.07) 35px 36px, transparent 37px 54px),
+        repeating-linear-gradient(0deg, transparent 0 31px, rgba(151,177,154,.06) 32px 33px, transparent 34px 52px),
+        rgba(6,16,12,.24);
+}
+
+.computer-panel .pc-slot.missing .pc-slot-heading span {
+    display: none;
+}
+
+.computer-panel .pc-slot.missing .pc-slot-heading::after {
+    display: inline-block;
+    margin-left: auto;
+    color: #c9a477;
+    font: 700 7px/1.2 Consolas, monospace;
+    letter-spacing: .045em;
+    text-shadow: 0 0 7px rgba(207,159,94,.14);
+    white-space: nowrap;
+}
+
+.computer-panel #pc-motherboard.missing .pc-slot-heading::after {
+    content: "MISSING: MOTHERBOARD";
+}
+
+.computer-panel #pc-cpu.missing .pc-slot-heading::after {
+    content: "MISSING: CPU";
+}
+
+.computer-panel #pc-gpu.missing .pc-slot-heading::after {
+    content: "MISSING: GPU";
+}
+
+.computer-panel #pc-ram.missing .pc-slot-heading::after {
+    content: "MISSING: RAM";
+}
+
+.computer-panel #pc-storage.missing .pc-slot-heading::after {
+    content: "MISSING: STORAGE";
+}
+
+.computer-panel #pc-cooling.missing .pc-slot-heading::after {
+    content: "MISSING: COOLING";
+}
+
+.computer-panel .pc-slot.missing .pc-slot-outline {
+    border-color: rgba(207,159,94,.48);
+    box-shadow:
+        inset 0 0 10px rgba(207,159,94,.045),
+        0 0 7px rgba(207,159,94,.075);
+}
+
+.computer-panel .pc-slot.missing .pc-slot-heading::after {
+    text-shadow: 0 0 5px rgba(207,159,94,.12);
+}
+
+.computer-panel .pc-slot.missing .cpu-core,
+.computer-panel .pc-slot.missing .gpu-core,
+.computer-panel .pc-slot.missing .ram-stick,
+.computer-panel .pc-slot.missing .storage-core,
+.computer-panel .pc-slot.missing .cooling-fan {
+    opacity: .20;
+    filter: grayscale(.7);
+    box-shadow: none;
+}
+
+.computer-panel .pc-slot.installed .pc-slot-outline {
+    border-color: rgba(142,166,148,.72);
+    box-shadow:
+        inset 0 1px 3px rgba(255,255,255,.10),
+        inset 0 -5px 12px rgba(0,0,0,.68),
+        0 2px 6px rgba(0,0,0,.48);
+}
+
+.computer-panel .pc-slot.installed .pc-slot-heading span {
+    color: #a9c5ad;
+}
+
+.computer-panel .pc-slot.installed .pc-slot-heading span::before {
+    background: #8eae95;
+    box-shadow: 0 0 3px rgba(142,174,149,.28);
+}
+
+.computer-panel #pc-ram.installed .ram-stick {
+    filter: none;
+    opacity: 1;
+    box-shadow: 0 2px 5px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+@media (max-width: 700px) {
+    .computer-panel .pc-slot.missing .pc-slot-heading::after {
+        font-size: 6px;
+    }
+}
+
+@media (max-width: 420px) {
+    .computer-panel .pc-slot.missing .pc-slot-heading::after {
+        font-size: 5px;
+        letter-spacing: 0;
+    }
+}
+
+
+/* ============================================
+   CPU LOAD MONITOR — NEXT TO MY COMPUTER
+============================================ */
+
+.cpu-monitor {
+    position: fixed;
+    top: 24px;
+    right: 525px;
+    z-index: 8;
+    box-sizing: border-box;
+    width: 112px;
+    height: 43px;
+    padding: 6px 9px 5px;
+    border: 1px solid rgba(104,255,145,.25);
+    border-radius: 10px;
+    background: rgba(9,22,14,.84);
+    box-shadow:
+        0 8px 24px rgba(0,0,0,.2),
+        inset 0 1px 0 rgba(255,255,255,.035);
+    backdrop-filter: blur(12px);
+}
+
+.cpu-monitor-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    line-height: 12px;
+}
+
+.cpu-monitor-heading span {
+    color: #849b8c;
+    font: 8px Consolas, monospace;
+    letter-spacing: .06em;
+}
+
+.cpu-monitor-heading strong {
+    color: var(--green-bright);
+    font: 700 10px Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+}
+
+.cpu-monitor-track {
+    width: 100%;
+    height: 5px;
+    margin-top: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(103,255,145,.2);
+    border-radius: 20px;
+    background: rgba(0,0,0,.6);
+}
+
+#cpu-load-fill {
+    display: block;
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #31b95e, #9affb4);
+    box-shadow: 0 0 8px rgba(103,255,145,.22);
+    transition: width .25s ease, background .25s ease;
+}
+
+@media (max-width: 900px) {
+    .cpu-monitor {
+        right: 500px;
+        width: 104px;
+    }
+}
+
+@media (max-width: 700px) {
+    .cpu-monitor {
+        top: 108px;
+        right: 10px;
+        width: 126px;
+    }
+
+    #open-settings {
+        top: 108px;
+        right: 146px;
     }
 }
